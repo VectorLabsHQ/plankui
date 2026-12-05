@@ -13,7 +13,7 @@
 
 <a href="https://www.producthunt.com/products/plankui?utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-plankui"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1324147&theme=light" alt="PlankUI on Product Hunt" width="250" height="54"></a>
 
-**92 free React components and 21 ready-made blocks for Tailwind CSS v4.** Choose Radix UI or Base UI and copy the components into your project. Shared CSS variables power six themes, five styles, and light and dark mode.
+**97 free React components and 21 ready-made blocks for Tailwind CSS v4.** Choose Radix UI or Base UI and copy the components into your project. Shared CSS variables power six themes, five styles, and light and dark mode.
 
 [Website](https://plankui.com) · [Docs](https://plankui.com/docs) · [Component playground](https://plankui.com/docs/components) · [MCP setup](https://plankui.com/docs/mcp)
 
@@ -139,6 +139,7 @@ Select a component to see its live preview and usage examples. Run its CLI comma
 | [Dialog](https://plankui.com/docs/components/dialog) | A modal window that traps focus and returns it to the trigger when closed. | `npx plankui@latest add dialog` |
 | [Popover](https://plankui.com/docs/components/popover) | Rich, interactive content anchored to a trigger. | `npx plankui@latest add popover` |
 | [Tooltip](https://plankui.com/docs/components/tooltip) | A short label on hover or focus, with an optional key hint. Wrap your app in TooltipProvider. | `npx plankui@latest add tooltip` |
+| [Drawer](https://plankui.com/docs/components/drawer) | A sheet that rises from the bottom with a grab handle. Drag it down or flick it to close. | `npx plankui@latest add drawer` |
 | [Sheet](https://plankui.com/docs/components/sheet) | A panel that slides in from an edge, for forms and details that keep page context. | `npx plankui@latest add sheet` |
 | [Alert dialog](https://plankui.com/docs/components/alert-dialog) | A modal that interrupts to confirm an important or irreversible action. | `npx plankui@latest add alert-dialog` |
 | [Hover card](https://plankui.com/docs/components/hover-card) | A preview of a linked person or page, shown on hover or focus. | `npx plankui@latest add hover-card` |
@@ -182,6 +183,8 @@ Select a component to see its live preview and usage examples. Run its CLI comma
 | [Badge](https://plankui.com/docs/components/badge) | A compact label for status, version or category. | `npx plankui@latest add badge` |
 | [Kbd](https://plankui.com/docs/components/kbd) | A keyboard key, for shortcuts in menus, tooltips and docs. | `npx plankui@latest add kbd` |
 | [Separator](https://plankui.com/docs/components/separator) | A hairline between groups of content, horizontal or vertical. | `npx plankui@latest add separator` |
+| [Marquee](https://plankui.com/docs/components/marquee) | A row of logos, cards or words that scrolls on its own and loops without a seam. Pauses on hover, stands still under reduced motion. | `npx plankui@latest add marquee` |
+| [Read more](https://plankui.com/docs/components/read-more) | Long text clamped to a few lines, with a Read more button that only shows when the text is cut off. | `npx plankui@latest add read-more` |
 | [Collapsible](https://plankui.com/docs/components/collapsible) | Shows and hides one section, growing smoothly to its height. For a list of sections, use Accordion. | `npx plankui@latest add collapsible` |
 | [Aspect ratio](https://plankui.com/docs/components/aspect-ratio) | Keeps media at a fixed shape as the width changes. Images and video inside crop to fill it. | `npx plankui@latest add aspect-ratio` |
 | [Table](https://plankui.com/docs/components/table) | Ruled data table parts with selectable rows and a sortable header button. | `npx plankui@latest add table` |
@@ -198,6 +201,8 @@ Select a component to see its live preview and usage examples. Run its CLI comma
 | [Skip link](https://plankui.com/docs/components/skip-link) | Let keyboard users bypass repeated navigation and jump to content. | `npx plankui@latest add skip-link` |
 | [Tabs](https://plankui.com/docs/components/tabs) | Switch between views in place. Two variants: a tray with a sliding pill, and a line. | `npx plankui@latest add tabs` |
 | [Accordion](https://plankui.com/docs/components/accordion) | Stacked sections that expand one or many at a time. | `npx plankui@latest add accordion` |
+| [Navigation menu](https://plankui.com/docs/components/navigation-menu) | A site's top bar of links, where an item can open a panel of links with icons and descriptions. | `npx plankui@latest add navigation-menu` |
+| [Bottom nav](https://plankui.com/docs/components/bottom-nav) | The tab bar a phone web app keeps at the bottom: icons with labels, badges and room for the home indicator. | `npx plankui@latest add bottom-nav` |
 | [Breadcrumb](https://plankui.com/docs/components/breadcrumb) | Where the current page sits in the hierarchy, with links back up. | `npx plankui@latest add breadcrumb` |
 | [Pagination](https://plankui.com/docs/components/pagination) | Move through pages of results, with gaps for long ranges. | `npx plankui@latest add pagination` |
 | [Stepper](https://plankui.com/docs/components/stepper) | Progress through a multi-step flow, horizontal or vertical. | `npx plankui@latest add stepper` |

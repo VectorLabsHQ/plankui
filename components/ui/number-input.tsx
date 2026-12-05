@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { MinusIcon, PlusIcon } from "@plankui/icons";
 import { cn } from "@/lib/cn";

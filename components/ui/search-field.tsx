@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { LoaderIcon, SearchIcon, XIcon } from "@plankui/icons";
 import { cn } from "@/lib/cn";

@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { CalendarIcon, GridIcon, ListIcon, MailIcon, MapPinIcon, PlusIcon, XIcon } from "@plankui/icons";
 import { Avatar } from "@/components/ui/avatar";

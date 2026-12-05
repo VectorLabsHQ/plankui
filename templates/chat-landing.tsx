@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpIcon, BarChartIcon, FileTextIcon, LightbulbIcon, MailIcon, PlusIcon } from "@plankui/icons";
 import { Button } from "@/components/ui/button";

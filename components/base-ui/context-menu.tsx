@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { ContextMenu as Menu } from "@base-ui/react/context-menu";
 import { CheckIcon, ChevronRightIcon } from "@plankui/icons";

@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { BookIcon, ClockIcon } from "@plankui/icons";
 import { Avatar } from "@/components/ui/avatar";

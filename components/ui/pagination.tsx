@@ -1,3 +1,5 @@
+"use client";
+
 import { ChevronLeftIcon, ChevronRightIcon } from "@plankui/icons";
 import { cn } from "@/lib/cn";
 

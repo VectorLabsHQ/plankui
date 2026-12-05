@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { KeyIcon, PlusIcon, TrashIcon } from "@plankui/icons";
 import { cn } from "@/lib/cn";

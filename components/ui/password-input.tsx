@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { CheckIcon, EyeIcon, EyeOffIcon, LockIcon, XIcon } from "@plankui/icons";
 import { cn } from "@/lib/cn";

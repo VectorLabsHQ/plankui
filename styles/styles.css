@@ -233,7 +233,12 @@ code, kbd, pre { font-family: var(--ff-code); }
 .vx-marquee-track { animation: vx-marquee-up var(--marquee-dur, 40s) linear infinite; will-change: transform; }
 .vx-marquee-track[data-reverse] { animation-name: vx-marquee-down; }
 .vx-marquee:hover .vx-marquee-track { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) { .vx-marquee-track { animation: none !important; } }
+@keyframes vx-marquee-left { to { transform: translateX(-50%); } }
+@keyframes vx-marquee-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+.vx-marquee-row { animation: vx-marquee-left var(--marquee-dur, 30s) linear infinite; will-change: transform; }
+.vx-marquee-row[data-reverse] { animation-name: vx-marquee-right; }
+.vx-marquee:hover .vx-marquee-row[data-pause], .vx-marquee:focus-within .vx-marquee-row[data-pause] { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .vx-marquee-track, .vx-marquee-row { animation: none !important; } }
 
 /* Scoped themes need their own body face */
 [data-theme] { font-family: var(--ff-body); }

@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { ArrowLeftIcon } from "@plankui/icons";
 import { cn } from "@/lib/cn";
@@ -30,6 +32,8 @@ export interface AuthCardProps {
   onProvider?: (id: string) => void;
   /** Where the code was sent, shown on the verify screen. */
   email?: string;
+  /** Where "Forgot password?" links to. Without it the link is a plain button with nothing wired. */
+  forgotHref?: string;
   className?: string;
 }
 
@@ -39,7 +43,7 @@ const copy = {
 };
 
 /** Sign in, sign up and a one-time code step in one card. The form is uncontrolled and hands you FormData. */
-export function AuthCard({ mode: controlled, onModeChange, title, description, providers = [], providerLayout = "stacked", onSubmit, onVerify, onProvider, email = "you@company.com", className }: AuthCardProps) {
+export function AuthCard({ mode: controlled, onModeChange, title, description, providers = [], providerLayout = "stacked", onSubmit, onVerify, onProvider, email = "you@company.com", forgotHref, className }: AuthCardProps) {
   const [inner, setInner] = React.useState<"sign-in" | "sign-up" | "verify">("sign-in");
   const mode = controlled ?? inner;
   const setMode = (m: typeof mode) => {
@@ -103,7 +107,11 @@ export function AuthCard({ mode: controlled, onModeChange, title, description, p
         {mode === "sign-in" && (
           <div className="flex items-center justify-between text-sm">
             <label className="flex items-center gap-2 text-ink-2"><Checkbox name="remember" defaultChecked /> Remember me</label>
-            <button type="button" className="font-medium text-accent hover:underline focus-visible:outline-2 focus-visible:outline-focus">Forgot password?</button>
+            {forgotHref ? (
+              <a href={forgotHref} className="font-medium text-accent hover:underline focus-visible:outline-2 focus-visible:outline-focus">Forgot password?</a>
+            ) : (
+              <button type="button" className="font-medium text-accent hover:underline focus-visible:outline-2 focus-visible:outline-focus">Forgot password?</button>
+            )}
           </div>
         )}
         <Button type="submit" loading={busy}>{c.cta}</Button>

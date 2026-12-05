@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group";
 import { Radio } from "@base-ui/react/radio";

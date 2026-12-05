@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { cn } from "@/lib/cn";
 import { blendFrom, niceMax, smoothPath, type Point } from "./bar-chart";
@@ -18,6 +20,8 @@ export interface LineChartProps {
   curved?: boolean;
   /** Show the legend above the plot. */
   legend?: boolean;
+  /** Most x-axis labels to show; longer ranges show every nth label so they never overlap. */
+  maxLabels?: number;
   format?: (n: number) => string;
   className?: string;
   "aria-label"?: string;
@@ -30,7 +34,7 @@ function toPath(pts: Point[], curved: boolean) {
 }
 
 /** Lines with a y axis, a legend and dashed comparison series. Hover or arrow through points. */
-export function LineChart({ labels, series, height = 240, curved = true, legend = true, format = (n) => n.toLocaleString(), className, ...rest }: LineChartProps) {
+export function LineChart({ labels, series, height = 240, curved = true, legend = true, maxLabels = 12, format = (n) => n.toLocaleString(), className, ...rest }: LineChartProps) {
   const W = 600;
   const H = height;
   const top = niceMax(Math.max(...series.flatMap((s) => s.values), 1));
@@ -144,7 +148,7 @@ export function LineChart({ labels, series, height = 240, curved = true, legend 
             </>
           )}
           <div className="mt-2 flex justify-between text-[11px] text-muted" aria-hidden>
-            {labels.map((l, i) => <span key={i}>{l}</span>)}
+            {labels.map((l, i) => <span key={i} className={i % Math.ceil(labels.length / maxLabels) ? "invisible" : undefined}>{l}</span>)}
           </div>
         </div>
       </div>

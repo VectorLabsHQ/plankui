@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { CheckCircleIcon, ClockIcon, MailIcon, MapPinIcon } from "@plankui/icons";
 import { Button } from "@/components/ui/button";

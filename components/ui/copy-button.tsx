@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { CheckIcon, CopyIcon } from "@plankui/icons";
 import { Button, type ButtonProps } from "./button";

@@ -28,7 +28,10 @@ export function TableCaption({ className, ...props }: React.ComponentProps<"capt
   return <caption className={cn("border-t border-rule px-4 py-3 text-left text-sm text-muted", className)} {...props} />;
 }
 
-/** A header button that cycles sort direction. */
+/** The `aria-sort` value for a sortable column. Put it on the `TableHead`, which is where screen readers read it. */
+export const ariaSort = (direction: "asc" | "desc" | false) => (direction ? (direction === "asc" ? "ascending" : "descending") : undefined);
+
+/** A header button that cycles sort direction. Give its `TableHead` `aria-sort={ariaSort(direction)}`. */
 export function TableSortButton({
   direction,
   onClick,
@@ -41,8 +44,8 @@ export function TableSortButton({
   const Icon = direction === "asc" ? ArrowUpIcon : direction === "desc" ? ArrowDownIcon : ChevronsUpDownIcon;
   return (
     <button
+      type="button"
       onClick={onClick}
-      aria-sort={direction ? (direction === "asc" ? "ascending" : "descending") : undefined}
       className="-mx-1.5 inline-flex items-center gap-1 rounded-sm px-1.5 py-1 hover:bg-paper-3 hover:text-ink focus-visible:outline-2 focus-visible:outline-focus"
     >
       {children}

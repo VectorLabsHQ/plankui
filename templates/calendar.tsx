@@ -1,3 +1,5 @@
+"use client";
+
 import { useMemo, useState } from "react";
 import { ChevronLeftIcon, ChevronRightIcon, ClockIcon, MapPinIcon, PlusIcon, UsersIcon, VideoIcon, XIcon } from "@plankui/icons";
 import { AvatarGroup, Avatar } from "@/components/ui/avatar";

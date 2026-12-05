@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { PreviewCard as HC } from "@base-ui/react/preview-card";
 import { cn } from "@/lib/cn";

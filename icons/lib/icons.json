@@ -1,5 +1,5 @@
 {
- "version": "0.5.1",
+ "version": "0.6.0",
  "strokeWidth": 1.5,
  "categories": [
   "Arrows",
@@ -13729,6 +13729,3933 @@
      "path",
      {
       "d": "M2.82 2.82l18.36 18.36"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "sort-asc",
+   "component": "SortAscIcon",
+   "category": "Arrows",
+   "tags": [
+    "sort",
+    "ascending",
+    "order",
+    "small",
+    "to",
+    "large"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M6.6 3.9v16.2"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M3.09 16.59L6.6 20.1l3.51 -3.51"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M12.54 5.52h3.24"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M12.54 12h5.94"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M12.54 18.48h8.64"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "sort-desc",
+   "component": "SortDescIcon",
+   "category": "Arrows",
+   "tags": [
+    "sort",
+    "descending",
+    "order",
+    "large",
+    "to",
+    "small"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M6.6 3.9v16.2"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M3.09 16.59L6.6 20.1l3.51 -3.51"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M12.54 5.52h8.64"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M12.54 12h5.94"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M12.54 18.48h3.24"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "list-filter",
+   "component": "ListFilterIcon",
+   "category": "Interface",
+   "tags": [
+    "filter",
+    "refine",
+    "list",
+    "narrow"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M3.36 6.6h17.28"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M6.6 12h10.8"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M9.84 17.4h4.32"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "filter-x",
+   "component": "FilterXIcon",
+   "category": "Interface",
+   "tags": [
+    "clear",
+    "filter",
+    "remove"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M2.82 4.71h14.04l-5.4 6.75v5.94l-3.24 1.89v-7.83z"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M16.32 15.24l4.86 4.86M21.18 15.24L16.32 20.1"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "fingerprint",
+   "component": "FingerprintIcon",
+   "category": "Interface",
+   "tags": [
+    "identity",
+    "touch",
+    "biometric"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M6.06 19.02c-0.972 -2.052 -1.35 -4.32 -1.35 -7.02a7.29 7.29 0 0 1 12.528 -5.076"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M19.128 10.164c0.108 0.594 0.162 1.188 0.162 1.836c0 1.512 -0.108 2.916 -0.378 4.212"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M8.76 20.64c-0.972 -2.484 -1.35 -5.4 -1.35 -8.64a4.59 4.59 0 0 1 9.18 0c0 2.484 -0.216 4.644 -0.648 6.48"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M12 12c0 3.24 0.486 6.21 1.512 8.91"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "crop",
+   "component": "CropIcon",
+   "category": "Interface",
+   "tags": [
+    "trim",
+    "cut",
+    "image",
+    "frame"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M6.6 2.82V15.24a2.16 2.16 0 0 0 2.16 2.16h12.42"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M2.82 6.6H15.24a2.16 2.16 0 0 1 2.16 2.16v12.42"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "focus",
+   "component": "FocusIcon",
+   "category": "Interface",
+   "tags": [
+    "frame",
+    "target",
+    "centre"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M3.36 8.76V6.06A2.7 2.7 0 0 1 6.06 3.36H8.76"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M15.24 3.36h2.7A2.7 2.7 0 0 1 20.64 6.06V8.76"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M20.64 15.24v2.7a2.7 2.7 0 0 1 -2.7 2.7H15.24"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M8.76 20.64H6.06A2.7 2.7 0 0 1 3.36 17.94V15.24"
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 12,
+      "cy": 12,
+      "r": 3.24
+     }
+    ]
+   ]
+  },
+  {
+   "name": "grip",
+   "component": "GripIcon",
+   "category": "Interface",
+   "tags": [
+    "drag",
+    "handle",
+    "move",
+    "dots"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "circle",
+     {
+      "cx": 6.6,
+      "cy": 6.6,
+      "r": 0.432
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 12,
+      "cy": 6.6,
+      "r": 0.432
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 17.4,
+      "cy": 6.6,
+      "r": 0.432
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 6.6,
+      "cy": 12,
+      "r": 0.432
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 12,
+      "cy": 12,
+      "r": 0.432
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 17.4,
+      "cy": 12,
+      "r": 0.432
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 6.6,
+      "cy": 17.4,
+      "r": 0.432
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 12,
+      "cy": 17.4,
+      "r": 0.432
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 17.4,
+      "cy": 17.4,
+      "r": 0.432
+     }
+    ]
+   ]
+  },
+  {
+   "name": "languages",
+   "component": "LanguagesIcon",
+   "category": "Interface",
+   "tags": [
+    "translate",
+    "language",
+    "locale"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M3.36 5.52h8.64"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M7.68 3.36v2.16"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M10.38 5.52c-0.864 3.888 -3.24 7.02 -6.48 8.64"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M6.06 9.3c1.08 1.944 2.808 3.456 4.86 4.32"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M12.54 20.64l4.05 -9.72l4.05 9.72"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M13.89 17.4h5.4"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "thumbs-up",
+   "component": "ThumbsUpIcon",
+   "category": "Status",
+   "tags": [
+    "like",
+    "approve",
+    "good",
+    "vote"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "rect",
+     {
+      "x": 2.82,
+      "y": 10.38,
+      "width": 4.32,
+      "height": 9.99,
+      "rx": 1.35
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M7.14 10.38L10.92 3.09a2.16 2.16 0 0 1 2.43 2.268l-0.54 3.672h5.508a2.16 2.16 0 0 1 2.106 2.646l-1.566 6.912a2.16 2.16 0 0 1 -2.106 1.674H7.14"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "thumbs-down",
+   "component": "ThumbsDownIcon",
+   "category": "Status",
+   "tags": [
+    "dislike",
+    "reject",
+    "bad",
+    "vote"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "rect",
+     {
+      "x": 2.82,
+      "y": 3.63,
+      "width": 4.32,
+      "height": 9.99,
+      "rx": 1.35
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M7.14 13.62L10.92 20.91a2.16 2.16 0 0 0 2.43 -2.268l-0.54 -3.672h5.508a2.16 2.16 0 0 0 2.106 -2.646l-1.566 -6.912a2.16 2.16 0 0 0 -2.106 -1.674H7.14"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "smile",
+   "component": "SmileIcon",
+   "category": "Status",
+   "tags": [
+    "happy",
+    "face",
+    "emoji",
+    "feedback"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "circle",
+     {
+      "cx": 12,
+      "cy": 12,
+      "r": 9.45
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 8.76,
+      "cy": 9.84,
+      "r": 0.432
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 15.24,
+      "cy": 9.84,
+      "r": 0.432
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M8.49 14.16a4.32 4.32 0 0 0 7.02 0"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "frown",
+   "component": "FrownIcon",
+   "category": "Status",
+   "tags": [
+    "sad",
+    "face",
+    "emoji",
+    "feedback"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "circle",
+     {
+      "cx": 12,
+      "cy": 12,
+      "r": 9.45
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 8.76,
+      "cy": 9.84,
+      "r": 0.432
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 15.24,
+      "cy": 9.84,
+      "r": 0.432
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M8.49 16.59a4.32 4.32 0 0 1 7.02 0"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "meh",
+   "component": "MehIcon",
+   "category": "Status",
+   "tags": [
+    "neutral",
+    "face",
+    "emoji",
+    "feedback"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "circle",
+     {
+      "cx": 12,
+      "cy": 12,
+      "r": 9.45
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 8.76,
+      "cy": 9.84,
+      "r": 0.432
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 15.24,
+      "cy": 9.84,
+      "r": 0.432
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M8.76 15.24h6.48"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "user-cog",
+   "component": "UserCogIcon",
+   "category": "Users",
+   "tags": [
+    "account",
+    "settings",
+    "person",
+    "preferences"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "circle",
+     {
+      "cx": 9.947,
+      "cy": 7.382,
+      "r": 3.592
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M3.276 20.724a6.671 6.671 0 0 1 13.342 0"
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 18.414,
+      "cy": 8.408,
+      "r": 1.796
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M18.414 5.072v1.539M18.414 10.204v1.539M15.079 8.408h1.539M20.211 8.408h1.539"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "user-search",
+   "component": "UserSearchIcon",
+   "category": "Users",
+   "tags": [
+    "find",
+    "person",
+    "lookup"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "circle",
+     {
+      "cx": 9.892,
+      "cy": 7.257,
+      "r": 3.689
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M3.041 20.959a6.851 6.851 0 0 1 13.703 0"
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 17.797,
+      "cy": 7.784,
+      "r": 2.635
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "m19.695 9.681l2.055 2.055"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "file-image",
+   "component": "FileImageIcon",
+   "category": "Files",
+   "tags": [
+    "picture",
+    "photo",
+    "document"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M13.89 2.82H7.14A2.7 2.7 0 0 0 4.44 5.52v12.96a2.7 2.7 0 0 0 2.7 2.7h9.72A2.7 2.7 0 0 0 19.56 18.48V8.49z"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M13.89 2.82v4.05a1.62 1.62 0 0 0 1.62 1.62H19.56"
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 9.3,
+      "cy": 12,
+      "r": 1.35
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M4.44 18.48l3.78 -3.78a1.62 1.62 0 0 1 2.268 0L15.24 19.452"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "file-audio",
+   "component": "FileAudioIcon",
+   "category": "Files",
+   "tags": [
+    "sound",
+    "music",
+    "document"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M13.89 2.82H7.14A2.7 2.7 0 0 0 4.44 5.52v12.96a2.7 2.7 0 0 0 2.7 2.7h9.72A2.7 2.7 0 0 0 19.56 18.48V8.49z"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M13.89 2.82v4.05a1.62 1.62 0 0 0 1.62 1.62H19.56"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M10.38 17.4v-5.94l4.32 -1.08v5.4"
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 9.03,
+      "cy": 17.4,
+      "r": 1.35
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 13.35,
+      "cy": 15.78,
+      "r": 1.35
+     }
+    ]
+   ]
+  },
+  {
+   "name": "file-video",
+   "component": "FileVideoIcon",
+   "category": "Files",
+   "tags": [
+    "movie",
+    "clip",
+    "document"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M13.89 2.82H7.14A2.7 2.7 0 0 0 4.44 5.52v12.96a2.7 2.7 0 0 0 2.7 2.7h9.72A2.7 2.7 0 0 0 19.56 18.48V8.49z"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M13.89 2.82v4.05a1.62 1.62 0 0 0 1.62 1.62H19.56"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M9.84 11.568a0.648 0.648 0 0 1 0.972 -0.54l3.888 2.592a0.648 0.648 0 0 1 0 1.08l-3.888 2.592a0.648 0.648 0 0 1 -0.972 -0.54z"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "file-archive",
+   "component": "FileArchiveIcon",
+   "category": "Files",
+   "tags": [
+    "zip",
+    "compressed",
+    "document"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M13.89 2.82H7.14A2.7 2.7 0 0 0 4.44 5.52v12.96a2.7 2.7 0 0 0 2.7 2.7h9.72A2.7 2.7 0 0 0 19.56 18.48V8.49z"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M13.89 2.82v4.05a1.62 1.62 0 0 0 1.62 1.62H19.56"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M9.84 3.9h1.62M8.22 6.06H9.84M9.84 8.22h1.62M8.22 10.38H9.84"
+     }
+    ],
+    [
+     "rect",
+     {
+      "x": 8.49,
+      "y": 13.08,
+      "width": 2.7,
+      "height": 3.78,
+      "rx": 1.08
+     }
+    ]
+   ]
+  },
+  {
+   "name": "notebook",
+   "component": "NotebookIcon",
+   "category": "Files",
+   "tags": [
+    "notes",
+    "journal",
+    "book"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "rect",
+     {
+      "x": 4.44,
+      "y": 2.82,
+      "width": 15.12,
+      "height": 18.36,
+      "rx": 2.7
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M8.76 2.82v18.36"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M2.82 7.68h3.24M2.82 12h3.24M2.82 16.32h3.24"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "sticky-note",
+   "component": "StickyNoteIcon",
+   "category": "Files",
+   "tags": [
+    "note",
+    "memo",
+    "post-it"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M15.78 20.91H5.79a2.7 2.7 0 0 1 -2.7 -2.7V5.79a2.7 2.7 0 0 1 2.7 -2.7h12.42a2.7 2.7 0 0 1 2.7 2.7v9.99z"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M15.78 20.91V17.4a1.62 1.62 0 0 1 1.62 -1.62h3.51"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "rss",
+   "component": "RssIcon",
+   "category": "Communication",
+   "tags": [
+    "feed",
+    "subscribe",
+    "blog"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M4.44 10.92a8.64 8.64 0 0 1 8.64 8.64"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M4.44 4.44a15.12 15.12 0 0 1 15.12 15.12"
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 5.52,
+      "cy": 18.48,
+      "r": 0.432
+     }
+    ]
+   ]
+  },
+  {
+   "name": "share-nodes",
+   "component": "ShareNodesIcon",
+   "category": "Communication",
+   "tags": [
+    "share",
+    "network",
+    "connect"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "circle",
+     {
+      "cx": 17.94,
+      "cy": 5.52,
+      "r": 2.7
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 6.06,
+      "cy": 12,
+      "r": 2.7
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 17.94,
+      "cy": 18.48,
+      "r": 2.7
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M8.436 10.704l7.128 -3.888"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M8.436 13.296l7.128 3.888"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "mail-x",
+   "component": "MailXIcon",
+   "category": "Communication",
+   "tags": [
+    "email",
+    "failed",
+    "remove"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M21.18 12.54v-4.32a3.24 3.24 0 0 0 -3.24 -3.24h-11.88a3.24 3.24 0 0 0 -3.24 3.24v7.56a3.24 3.24 0 0 0 3.24 3.24h7.56"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M3.63 7.14L12 13.08l8.37 -5.94"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M16.86 16.32l4.32 4.32M21.18 16.32l-4.32 4.32"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "skip-forward",
+   "component": "SkipForwardIcon",
+   "category": "Media",
+   "tags": [
+    "next",
+    "track"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M4.98 5.628a1.08 1.08 0 0 1 1.674 -0.896l8.64 6.372a1.08 1.08 0 0 1 0 1.793l-8.64 6.372a1.08 1.08 0 0 1 -1.674 -0.896z"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M19.02 4.98v14.04"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "skip-back",
+   "component": "SkipBackIcon",
+   "category": "Media",
+   "tags": [
+    "previous",
+    "track"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M19.02 5.628a1.08 1.08 0 0 0 -1.674 -0.896l-8.64 6.372a1.08 1.08 0 0 0 0 1.793l8.64 6.372a1.08 1.08 0 0 0 1.674 -0.896z"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M4.98 4.98v14.04"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "fast-forward",
+   "component": "FastForwardIcon",
+   "category": "Media",
+   "tags": [
+    "skip",
+    "ahead",
+    "speed"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M2.82 6.708a0.972 0.972 0 0 1 1.512 -0.81l6.588 5.292a0.972 0.972 0 0 1 0 1.62l-6.588 5.292a0.972 0.972 0 0 1 -1.512 -0.81z"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M12 6.708a0.972 0.972 0 0 1 1.512 -0.81l6.588 5.292a0.972 0.972 0 0 1 0 1.62l-6.588 5.292a0.972 0.972 0 0 1 -1.512 -0.81z"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "rewind",
+   "component": "RewindIcon",
+   "category": "Media",
+   "tags": [
+    "back",
+    "skip",
+    "speed"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M21.18 6.708a0.972 0.972 0 0 0 -1.512 -0.81l-6.588 5.292a0.972 0.972 0 0 0 0 1.62l6.588 5.292a0.972 0.972 0 0 0 1.512 -0.81z"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M12 6.708a0.972 0.972 0 0 0 -1.512 -0.81l-6.588 5.292a0.972 0.972 0 0 0 0 1.62l6.588 5.292a0.972 0.972 0 0 0 1.512 -0.81z"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "image-off",
+   "component": "ImageOffIcon",
+   "category": "Media",
+   "tags": [
+    "no",
+    "picture",
+    "missing",
+    "photo"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "rect",
+     {
+      "x": 3.09,
+      "y": 3.09,
+      "width": 17.82,
+      "height": 17.82,
+      "rx": 4.86
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 8.76,
+      "cy": 8.76,
+      "r": 1.89
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M20.91 14.7l-3.996 -3.888a1.62 1.62 0 0 0 -2.268 0L3.9 20.64"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M2.28 2.28l19.44 19.44"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "hard-drive",
+   "component": "HardDriveIcon",
+   "category": "Devices",
+   "tags": [
+    "disk",
+    "storage",
+    "drive"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "rect",
+     {
+      "x": 2.82,
+      "y": 12.54,
+      "width": 18.36,
+      "height": 8.1,
+      "rx": 2.7
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M4.98 12.54l2.16 -6.912A2.7 2.7 0 0 1 9.732 3.9h4.536a2.7 2.7 0 0 1 2.592 1.728l2.16 6.912"
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 7.14,
+      "cy": 16.59,
+      "r": 0.432
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M12 16.59h4.86"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "mouse",
+   "component": "MouseIcon",
+   "category": "Devices",
+   "tags": [
+    "pointer",
+    "computer",
+    "click"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "rect",
+     {
+      "x": 6.06,
+      "y": 2.82,
+      "width": 11.88,
+      "height": 18.36,
+      "rx": 5.94
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M12 6.6v3.24"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "gamepad",
+   "component": "GamepadIcon",
+   "category": "Devices",
+   "tags": [
+    "game",
+    "controller",
+    "play"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M7.548 7.054h8.904a4.452 4.452 0 0 1 4.353 3.561l0.89 4.551a2.473 2.473 0 0 1 -4.254 2.176L14.968 14.968H9.032l-2.473 2.374a2.473 2.473 0 0 1 -4.254 -2.176l0.89 -4.551A4.452 4.452 0 0 1 7.548 7.054z"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M8.043 9.774v2.968M6.559 11.258h2.968"
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 14.968,
+      "cy": 10.516,
+      "r": 0.396
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 16.946,
+      "cy": 12,
+      "r": 0.396
+     }
+    ]
+   ]
+  },
+  {
+   "name": "router",
+   "component": "RouterIcon",
+   "category": "Devices",
+   "tags": [
+    "network",
+    "modem",
+    "internet"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "rect",
+     {
+      "x": 2.82,
+      "y": 12.54,
+      "width": 18.36,
+      "height": 7.56,
+      "rx": 2.7
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 7.14,
+      "cy": 16.32,
+      "r": 0.432
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 10.38,
+      "cy": 16.32,
+      "r": 0.432
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M15.24 16.32h2.16"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M16.32 12.54V9.84"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M12.648 6.168a5.13 5.13 0 0 1 7.344 0"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M14.43 8.112a2.592 2.592 0 0 1 3.78 0"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "chart-area",
+   "component": "ChartAreaIcon",
+   "category": "Charts",
+   "tags": [
+    "stats",
+    "graph",
+    "trend",
+    "filled"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M3.36 3.36v15.39A1.89 1.89 0 0 0 5.25 20.64H20.64"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M7.14 16.32v-4.32l3.78 -3.78l3.24 2.7l4.86 -4.86V16.32z"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "gauge",
+   "component": "GaugeIcon",
+   "category": "Charts",
+   "tags": [
+    "speed",
+    "meter",
+    "dial",
+    "performance"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M3.63 16.86a8.91 8.91 0 1 1 16.74 0"
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 12,
+      "cy": 14.16,
+      "r": 1.62
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M13.188 13.08L16.86 9.3"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "chart-scatter",
+   "component": "ChartScatterIcon",
+   "category": "Charts",
+   "tags": [
+    "stats",
+    "plot",
+    "points",
+    "correlation"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M3.36 3.36v15.39A1.89 1.89 0 0 0 5.25 20.64H20.64"
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 8.22,
+      "cy": 15.24,
+      "r": 1.08
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 10.92,
+      "cy": 10.38,
+      "r": 1.08
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 14.7,
+      "cy": 13.08,
+      "r": 1.08
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 17.4,
+      "cy": 7.14,
+      "r": 1.08
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 17.94,
+      "cy": 12.54,
+      "r": 1.08
+     }
+    ]
+   ]
+  },
+  {
+   "name": "briefcase",
+   "component": "BriefcaseIcon",
+   "category": "Commerce",
+   "tags": [
+    "work",
+    "job",
+    "business",
+    "bag"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "rect",
+     {
+      "x": 2.82,
+      "y": 6.6,
+      "width": 18.36,
+      "height": 14.04,
+      "rx": 3.24
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M8.22 6.6V4.98A1.62 1.62 0 0 1 9.84 3.36h4.32a1.62 1.62 0 0 1 1.62 1.62V6.6"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M2.82 12.54h18.36"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M10.38 12.54V14.16h3.24v-1.62"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "shopping-basket",
+   "component": "ShoppingBasketIcon",
+   "category": "Commerce",
+   "tags": [
+    "shop",
+    "groceries",
+    "buy"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M2.82 9.84h18.36"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M4.44 9.84l1.566 8.748A2.7 2.7 0 0 0 8.652 20.91h6.696a2.7 2.7 0 0 0 2.646 -2.322L19.56 9.84"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M8.22 9.84L10.92 3.9M15.78 9.84L13.08 3.9"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M9.84 13.62V17.4M14.16 13.62V17.4"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "braces",
+   "component": "BracesIcon",
+   "category": "Development",
+   "tags": [
+    "code",
+    "json",
+    "object",
+    "curly"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M8.22 3.36H7.68a2.16 2.16 0 0 0 -2.16 2.16v3.78a2.7 2.7 0 0 1 -2.7 2.7A2.7 2.7 0 0 1 5.52 14.7V18.48a2.16 2.16 0 0 0 2.16 2.16h0.54"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M15.78 3.36h0.54a2.16 2.16 0 0 1 2.16 2.16v3.78a2.7 2.7 0 0 0 2.7 2.7a2.7 2.7 0 0 0 -2.7 2.7V18.48a2.16 2.16 0 0 1 -2.16 2.16h-0.54"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "git-commit",
+   "component": "GitCommitIcon",
+   "category": "Development",
+   "tags": [
+    "version",
+    "save",
+    "change"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "circle",
+     {
+      "cx": 12,
+      "cy": 12,
+      "r": 3.51
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M2.28 12h6.21M15.51 12H21.72"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "git-fork",
+   "component": "GitForkIcon",
+   "category": "Development",
+   "tags": [
+    "version",
+    "copy",
+    "repository"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "circle",
+     {
+      "cx": 6.06,
+      "cy": 4.98,
+      "r": 2.43
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 17.94,
+      "cy": 4.98,
+      "r": 2.43
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 12,
+      "cy": 19.02,
+      "r": 2.43
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M6.06 7.41v1.62a2.7 2.7 0 0 0 2.7 2.7h6.48a2.7 2.7 0 0 0 2.7 -2.7v-1.62"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M12 11.73v4.86"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "flask",
+   "component": "FlaskIcon",
+   "category": "Development",
+   "tags": [
+    "lab",
+    "test",
+    "experiment",
+    "science"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M9.3 2.82h5.4"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M10.11 2.82v5.67L4.44 17.832a2.16 2.16 0 0 0 1.836 3.348h11.448a2.16 2.16 0 0 0 1.836 -3.348l-5.67 -9.342V2.82"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M7.248 14.7h9.504"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "puzzle",
+   "component": "PuzzleIcon",
+   "category": "Development",
+   "tags": [
+    "plugin",
+    "extension",
+    "integration"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M4.98 8.22h3.24a2.16 2.16 0 1 1 4.32 0H16.32V12a2.16 2.16 0 1 1 0 4.32v3.78h-3.78a2.16 2.16 0 1 0 -4.32 0h-3.24V16.32a2.16 2.16 0 1 0 0 -4.32z"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "plane",
+   "component": "PlaneIcon",
+   "category": "Places",
+   "tags": [
+    "flight",
+    "travel",
+    "airport"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M10.38 13.62L3.36 16.32v-2.16l7.02 -4.86V4.44a1.62 1.62 0 0 1 3.24 0v4.86L20.64 14.16v2.16l-7.02 -2.7v4.32l2.16 1.62v1.62l-3.78 -1.08l-3.78 1.08V19.56l2.16 -1.62z"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "train",
+   "component": "TrainIcon",
+   "category": "Places",
+   "tags": [
+    "rail",
+    "travel",
+    "transport"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "rect",
+     {
+      "x": 4.98,
+      "y": 2.82,
+      "width": 14.04,
+      "height": 14.58,
+      "rx": 3.78
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M4.98 10.92h14.04"
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 8.76,
+      "cy": 14.16,
+      "r": 0.432
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 15.24,
+      "cy": 14.16,
+      "r": 0.432
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M8.22 21.18l1.62 -3.78M15.78 21.18L14.16 17.4"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "bike",
+   "component": "BikeIcon",
+   "category": "Places",
+   "tags": [
+    "bicycle",
+    "cycle",
+    "ride"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "circle",
+     {
+      "cx": 5.79,
+      "cy": 15.78,
+      "r": 3.51
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 18.21,
+      "cy": 15.78,
+      "r": 3.51
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M5.79 15.78h6.21l3.78 -7.02"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M8.76 7.14l3.24 8.64"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M15.78 8.76l2.43 7.02"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M7.14 7.14h3.24"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M14.16 6.06h2.7"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "graduation-cap",
+   "component": "GraduationCapIcon",
+   "category": "Places",
+   "tags": [
+    "school",
+    "education",
+    "learn",
+    "university"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M12 4.622L2.25 9.365L12 14.108l9.75 -4.743z"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M6.203 11.736v4.216c1.581 1.581 3.584 2.372 5.797 2.372s4.216 -0.791 5.797 -2.372v-4.216"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M21.75 9.365v5.27"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "cloud-snow",
+   "component": "CloudSnowIcon",
+   "category": "Nature",
+   "tags": [
+    "weather",
+    "snow",
+    "winter"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M7.076 15.939a3.939 3.939 0 0 1 -0.591 -7.83A5.663 5.663 0 0 1 17.515 6.879A4.53 4.53 0 0 1 16.924 15.939z"
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 8.061,
+      "cy": 19.14,
+      "r": 0.394
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 12,
+      "cy": 20.371,
+      "r": 0.394
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 15.939,
+      "cy": 19.14,
+      "r": 0.394
+     }
+    ]
+   ]
+  },
+  {
+   "name": "flower",
+   "component": "FlowerIcon",
+   "category": "Nature",
+   "tags": [
+    "plant",
+    "garden",
+    "spring",
+    "bloom"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M7.14 3.9c1.62 1.08 3.24 1.62 4.86 3.78c1.62 -2.16 3.24 -2.7 4.86 -3.78v4.59a4.86 4.86 0 0 1 -9.72 0z"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M12 13.35v7.83"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M12 17.94c-1.62 -1.89 -3.78 -2.43 -5.94 -2.43c0.27 2.16 2.43 4.05 5.94 4.05"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M12 16.32c1.62 -1.62 3.51 -2.16 5.4 -2.16c-0.27 2.16 -2.16 3.78 -5.4 3.78"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "paw",
+   "component": "PawIcon",
+   "category": "Nature",
+   "tags": [
+    "pet",
+    "animal",
+    "dog",
+    "cat"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "ellipse",
+     {
+      "cx": 12,
+      "cy": 16.05,
+      "rx": 3.78,
+      "ry": 3.24
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 5.52,
+      "cy": 10.38,
+      "r": 1.89
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 9.3,
+      "cy": 6.06,
+      "r": 1.89
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 14.7,
+      "cy": 6.06,
+      "r": 1.89
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 18.48,
+      "cy": 10.38,
+      "r": 1.89
+     }
+    ]
+   ]
+  },
+  {
+   "name": "scissors",
+   "component": "ScissorsIcon",
+   "category": "Interface",
+   "tags": [
+    "cut",
+    "trim",
+    "clip"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "circle",
+     {
+      "cx": 6.06,
+      "cy": 6.06,
+      "r": 2.7
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 6.06,
+      "cy": 17.94,
+      "r": 2.7
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M8.328 7.572L20.64 16.86"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M8.328 16.428L20.64 7.14"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "clipboard-paste",
+   "component": "ClipboardPasteIcon",
+   "category": "Files",
+   "tags": [
+    "paste",
+    "insert",
+    "board"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M8.22 4.17H7.68a3.24 3.24 0 0 0 -3.24 3.24V18.48a3.24 3.24 0 0 0 3.24 3.24h8.64a3.24 3.24 0 0 0 3.24 -3.24V7.41a3.24 3.24 0 0 0 -3.24 -3.24h-0.54"
+     }
+    ],
+    [
+     "rect",
+     {
+      "x": 8.22,
+      "y": 2.28,
+      "width": 7.56,
+      "height": 3.78,
+      "rx": 1.35
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M12 10.38v6.48"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "m9.3 14.16l2.7 2.7l2.7 -2.7"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "flip-horizontal",
+   "component": "FlipHorizontalIcon",
+   "category": "Interface",
+   "tags": [
+    "mirror",
+    "reflect",
+    "transform"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M12 2.82v2.16M12 8.76v2.16M12 13.08v2.16M12 19.02v2.16"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M8.76 6.06L2.82 17.94H8.76z"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M15.24 6.06l5.94 11.88H15.24z"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "flip-vertical",
+   "component": "FlipVerticalIcon",
+   "category": "Interface",
+   "tags": [
+    "mirror",
+    "reflect",
+    "transform"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M2.82 12h2.16M8.76 12h2.16M13.08 12h2.16M19.02 12h2.16"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M6.06 8.76L17.94 2.82V8.76z"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M6.06 15.24l11.88 5.94V15.24z"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "bring-to-front",
+   "component": "BringToFrontIcon",
+   "category": "Interface",
+   "tags": [
+    "arrange",
+    "order",
+    "layer",
+    "up"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "rect",
+     {
+      "x": 7.68,
+      "y": 7.68,
+      "width": 8.64,
+      "height": 8.64,
+      "rx": 2.16
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M7.68 9.84H4.98a2.16 2.16 0 0 1 -2.16 -2.16V4.98a2.16 2.16 0 0 1 2.16 -2.16H7.68a2.16 2.16 0 0 1 2.16 2.16V7.68"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M16.32 14.16h2.7a2.16 2.16 0 0 1 2.16 2.16v2.7a2.16 2.16 0 0 1 -2.16 2.16H16.32a2.16 2.16 0 0 1 -2.16 -2.16V16.32"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "send-to-back",
+   "component": "SendToBackIcon",
+   "category": "Interface",
+   "tags": [
+    "arrange",
+    "order",
+    "layer",
+    "down"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "rect",
+     {
+      "x": 2.82,
+      "y": 2.82,
+      "width": 7.56,
+      "height": 7.56,
+      "rx": 2.16
+     }
+    ],
+    [
+     "rect",
+     {
+      "x": 13.62,
+      "y": 13.62,
+      "width": 7.56,
+      "height": 7.56,
+      "rx": 2.16
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M10.38 6.6h4.86a2.16 2.16 0 0 1 2.16 2.16v4.86"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M13.62 17.4H8.76a2.16 2.16 0 0 1 -2.16 -2.16v-4.86"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "group",
+   "component": "GroupIcon",
+   "category": "Interface",
+   "tags": [
+    "combine",
+    "select",
+    "layers"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M2.82 6.6V4.98a2.16 2.16 0 0 1 2.16 -2.16H6.6"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M17.4 2.82h1.62a2.16 2.16 0 0 1 2.16 2.16V6.6"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M21.18 17.4v1.62a2.16 2.16 0 0 1 -2.16 2.16H17.4"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M6.6 21.18H4.98a2.16 2.16 0 0 1 -2.16 -2.16V17.4"
+     }
+    ],
+    [
+     "rect",
+     {
+      "x": 6.6,
+      "y": 6.6,
+      "width": 6.48,
+      "height": 4.86,
+      "rx": 1.62
+     }
+    ],
+    [
+     "rect",
+     {
+      "x": 10.92,
+      "y": 12.54,
+      "width": 6.48,
+      "height": 4.86,
+      "rx": 1.62
+     }
+    ]
+   ]
+  },
+  {
+   "name": "ungroup",
+   "component": "UngroupIcon",
+   "category": "Interface",
+   "tags": [
+    "split",
+    "separate",
+    "layers"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "rect",
+     {
+      "x": 2.82,
+      "y": 3.9,
+      "width": 10.8,
+      "height": 7.56,
+      "rx": 2.16
+     }
+    ],
+    [
+     "rect",
+     {
+      "x": 10.38,
+      "y": 12.54,
+      "width": 10.8,
+      "height": 7.56,
+      "rx": 2.16
+     }
+    ]
+   ]
+  },
+  {
+   "name": "frame",
+   "component": "FrameIcon",
+   "category": "Interface",
+   "tags": [
+    "artboard",
+    "canvas",
+    "design"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M7.68 2.82v18.36M16.32 2.82v18.36M2.82 7.68h18.36M2.82 16.32h18.36"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "crosshair",
+   "component": "CrosshairIcon",
+   "category": "Interface",
+   "tags": [
+    "target",
+    "aim",
+    "locate",
+    "precise"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "circle",
+     {
+      "cx": 12,
+      "cy": 12,
+      "r": 9.45
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M12 2.55v4.86M12 16.59v4.86M2.55 12h4.86M16.59 12h4.86"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "magnet",
+   "component": "MagnetIcon",
+   "category": "Interface",
+   "tags": [
+    "attract",
+    "snap",
+    "pull"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M4.98 3.9v7.56a7.02 7.02 0 0 0 14.04 0v-7.56h-4.32v7.56a2.7 2.7 0 0 1 -5.4 0v-7.56z"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M4.98 7.68h4.32M14.7 7.68h4.32"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "stamp",
+   "component": "StampIcon",
+   "category": "Interface",
+   "tags": [
+    "approve",
+    "seal",
+    "mark"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M4.44 16.86V15.24a2.16 2.16 0 0 1 2.16 -2.16h3.24v-2.592a3.78 3.78 0 1 1 4.32 0V13.08h3.24a2.16 2.16 0 0 1 2.16 2.16v1.62z"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M4.98 21.18h14.04"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "calendar-range",
+   "component": "CalendarRangeIcon",
+   "category": "Interface",
+   "tags": [
+    "date",
+    "period",
+    "span",
+    "schedule"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "rect",
+     {
+      "x": 3.09,
+      "y": 4.44,
+      "width": 17.82,
+      "height": 16.74,
+      "rx": 4.32
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M7.68 2.28v4.32M16.32 2.28v4.32M3.09 9.84h17.82"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M7.14 14.16h5.4"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M11.46 17.94h5.4"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "library",
+   "component": "LibraryIcon",
+   "category": "Files",
+   "tags": [
+    "books",
+    "shelf",
+    "collection"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M3.9 3.36v17.82M8.22 3.36v17.82"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "m12.54 4.332l3.672 -0.972l4.428 16.848l-3.672 0.972z"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "newspaper",
+   "component": "NewspaperIcon",
+   "category": "Files",
+   "tags": [
+    "news",
+    "article",
+    "press"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M4.71 21.18A1.89 1.89 0 0 0 6.6 19.29V5.52a2.7 2.7 0 0 1 2.7 -2.7H18.48A2.7 2.7 0 0 1 21.18 5.52v12.96a2.7 2.7 0 0 1 -2.7 2.7H4.71A1.89 1.89 0 0 1 2.82 19.29V10.38H6.6"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M10.38 7.14h7.02M10.38 10.92h7.02M10.38 14.7h4.32"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "folder-tree",
+   "component": "FolderTreeIcon",
+   "category": "Files",
+   "tags": [
+    "structure",
+    "hierarchy",
+    "nested"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M3.9 2.82v13.5a1.08 1.08 0 0 0 1.08 1.08H10.92"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M3.9 6.6H10.92"
+     }
+    ],
+    [
+     "rect",
+     {
+      "x": 10.92,
+      "y": 3.36,
+      "width": 10.26,
+      "height": 6.48,
+      "rx": 2.16
+     }
+    ],
+    [
+     "rect",
+     {
+      "x": 10.92,
+      "y": 14.16,
+      "width": 10.26,
+      "height": 6.48,
+      "rx": 2.16
+     }
+    ]
+   ]
+  },
+  {
+   "name": "podcast",
+   "component": "PodcastIcon",
+   "category": "Media",
+   "tags": [
+    "audio",
+    "show",
+    "broadcast"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "circle",
+     {
+      "cx": 12,
+      "cy": 10.38,
+      "r": 2.16
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M12 14.7v6.48"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M8.177 14.203a5.4 5.4 0 1 1 7.646 0"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M6.276 16.104a8.1 8.1 0 1 1 11.448 0"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "radio",
+   "component": "RadioIcon",
+   "category": "Media",
+   "tags": [
+    "fm",
+    "station",
+    "broadcast"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "rect",
+     {
+      "x": 2.82,
+      "y": 8.22,
+      "width": 18.36,
+      "height": 12.96,
+      "rx": 3.24
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M7.68 8.22l9.72 -4.86"
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 15.78,
+      "cy": 14.7,
+      "r": 2.7
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M6.6 12.54h3.78M6.6 16.32h3.78"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "disc",
+   "component": "DiscIcon",
+   "category": "Media",
+   "tags": [
+    "cd",
+    "album",
+    "record"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "circle",
+     {
+      "cx": 12,
+      "cy": 12,
+      "r": 9.45
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 12,
+      "cy": 12,
+      "r": 2.43
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M7.14 12a4.86 4.86 0 0 1 4.86 -4.86"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "headset",
+   "component": "HeadsetIcon",
+   "category": "Media",
+   "tags": [
+    "support",
+    "call",
+    "audio"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M3.36 14.7V12a8.64 8.64 0 0 1 17.28 0v2.7"
+     }
+    ],
+    [
+     "rect",
+     {
+      "x": 3.36,
+      "y": 12.54,
+      "width": 4.32,
+      "height": 6.48,
+      "rx": 1.89
+     }
+    ],
+    [
+     "rect",
+     {
+      "x": 16.32,
+      "y": 12.54,
+      "width": 4.32,
+      "height": 6.48,
+      "rx": 1.89
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M18.48 19.02a2.7 2.7 0 0 1 -2.7 2.7H12.54"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "dice",
+   "component": "DiceIcon",
+   "category": "Media",
+   "tags": [
+    "game",
+    "random",
+    "chance",
+    "roll"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "rect",
+     {
+      "x": 3.09,
+      "y": 3.09,
+      "width": 17.82,
+      "height": 17.82,
+      "rx": 4.86
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 8.22,
+      "cy": 8.22,
+      "r": 0.432
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 15.78,
+      "cy": 8.22,
+      "r": 0.432
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 12,
+      "cy": 12,
+      "r": 0.432
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 8.22,
+      "cy": 15.78,
+      "r": 0.432
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 15.78,
+      "cy": 15.78,
+      "r": 0.432
+     }
+    ]
+   ]
+  },
+  {
+   "name": "presentation",
+   "component": "PresentationIcon",
+   "category": "Charts",
+   "tags": [
+    "slides",
+    "board",
+    "talk"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M2.82 3.36h18.36"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M3.9 3.36v9.72a2.16 2.16 0 0 0 2.16 2.16h11.88a2.16 2.16 0 0 0 2.16 -2.16V3.36"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M12 15.24v3.24"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M8.76 21.18l3.24 -2.7l3.24 2.7"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "chart-gantt",
+   "component": "ChartGanttIcon",
+   "category": "Charts",
+   "tags": [
+    "timeline",
+    "schedule",
+    "plan"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M3.36 2.82v18.36"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M7.14 7.14h6.48"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M10.38 12h8.64"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M8.22 16.86h5.4"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "chart-donut",
+   "component": "ChartDonutIcon",
+   "category": "Charts",
+   "tags": [
+    "ring",
+    "share",
+    "proportion"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "circle",
+     {
+      "cx": 12,
+      "cy": 12,
+      "r": 9.45
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 12,
+      "cy": 12,
+      "r": 4.32
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M12 2.55V7.68"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M15.92 13.825l4.644 2.171"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "webcam",
+   "component": "WebcamIcon",
+   "category": "Devices",
+   "tags": [
+    "camera",
+    "video",
+    "call"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "circle",
+     {
+      "cx": 12,
+      "cy": 9.84,
+      "r": 7.02
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 12,
+      "cy": 9.84,
+      "r": 2.7
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M8.22 21.18h7.56"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M12 16.86v4.32"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "usb",
+   "component": "UsbIcon",
+   "category": "Devices",
+   "tags": [
+    "plug",
+    "cable",
+    "connector"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M7.68 10.38v-6.48h8.64v6.48"
+     }
+    ],
+    [
+     "rect",
+     {
+      "x": 5.52,
+      "y": 10.38,
+      "width": 12.96,
+      "height": 6.48,
+      "rx": 2.16
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M12 16.86v4.32"
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 10.38,
+      "cy": 7.14,
+      "r": 0.432
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 13.62,
+      "cy": 7.14,
+      "r": 0.432
+     }
+    ]
+   ]
+  },
+  {
+   "name": "euro",
+   "component": "EuroIcon",
+   "category": "Commerce",
+   "tags": [
+    "money",
+    "currency",
+    "eur",
+    "price"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M18.048 7.032a7.02 7.02 0 1 0 0 9.936"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M3.9 10.11h9.18M3.9 13.89h9.18"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "pound",
+   "component": "PoundIcon",
+   "category": "Commerce",
+   "tags": [
+    "money",
+    "currency",
+    "gbp",
+    "sterling"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M17.94 20.1h-11.88c1.89 -1.35 2.7 -3.24 2.7 -5.4V7.95a4.32 4.32 0 0 1 8.208 -1.89"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M6.06 12.54h8.1"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "shirt",
+   "component": "ShirtIcon",
+   "category": "Commerce",
+   "tags": [
+    "clothing",
+    "fashion",
+    "tee"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M8.311 3.568L3.568 5.939L2.25 10.946l3.426 1.318V20.959h12.649V12.264L21.75 10.946L20.432 5.939L15.689 3.568c0 1.845 -1.581 3.162 -3.689 3.162S8.311 5.412 8.311 3.568z"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "network",
+   "component": "NetworkIcon",
+   "category": "Development",
+   "tags": [
+    "nodes",
+    "topology",
+    "connect"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "rect",
+     {
+      "x": 9.3,
+      "y": 2.82,
+      "width": 5.4,
+      "height": 5.4,
+      "rx": 1.62
+     }
+    ],
+    [
+     "rect",
+     {
+      "x": 2.82,
+      "y": 15.78,
+      "width": 5.4,
+      "height": 5.4,
+      "rx": 1.62
+     }
+    ],
+    [
+     "rect",
+     {
+      "x": 15.78,
+      "y": 15.78,
+      "width": 5.4,
+      "height": 5.4,
+      "rx": 1.62
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M12 8.22V12"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M5.52 15.78V14.16a2.16 2.16 0 0 1 2.16 -2.16h8.64a2.16 2.16 0 0 1 2.16 2.16v1.62"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "variable",
+   "component": "VariableIcon",
+   "category": "Development",
+   "tags": [
+    "code",
+    "math",
+    "formula",
+    "x"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M7.68 3.9c-2.16 2.16 -3.24 4.86 -3.24 8.1s1.08 5.94 3.24 8.1"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M16.32 3.9c2.16 2.16 3.24 4.86 3.24 8.1s-1.08 5.94 -3.24 8.1"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M9.3 8.76l5.4 6.48M14.7 8.76l-5.4 6.48"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "git-compare",
+   "component": "GitCompareIcon",
+   "category": "Development",
+   "tags": [
+    "version",
+    "diff",
+    "changes"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "circle",
+     {
+      "cx": 6.06,
+      "cy": 5.52,
+      "r": 2.43
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 17.94,
+      "cy": 18.48,
+      "r": 2.43
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M17.94 16.05V8.76a2.7 2.7 0 0 0 -2.7 -2.7h-3.78"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "m13.62 3.9l-2.16 2.16l2.16 2.16"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M6.06 7.95V15.24a2.7 2.7 0 0 0 2.7 2.7h3.78"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "m10.38 20.1l2.16 -2.16l-2.16 -2.16"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "brackets",
+   "component": "BracketsIcon",
+   "category": "Development",
+   "tags": [
+    "code",
+    "array",
+    "square"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M7.68 3.36H4.98v17.28H7.68"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M16.32 3.36h2.7v17.28H16.32"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "list-plus",
+   "component": "ListPlusIcon",
+   "category": "Text",
+   "tags": [
+    "add",
+    "item",
+    "bullets"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M3.36 6.06h11.88M3.36 12h11.88M3.36 17.94h7.56"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M18.48 14.7v6.48M15.24 17.94h6.48"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "list-x",
+   "component": "ListXIcon",
+   "category": "Text",
+   "tags": [
+    "remove",
+    "clear",
+    "items"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M3.36 6.06h11.88M3.36 12h11.88M3.36 17.94h7.56"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "m15.78 15.24l4.86 4.86M20.64 15.24l-4.86 4.86"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "superscript",
+   "component": "SuperscriptIcon",
+   "category": "Text",
+   "tags": [
+    "exponent",
+    "power",
+    "format"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "m3.36 6.6l7.56 10.8M10.92 6.6L3.36 17.4"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M15.24 6.87a2.16 2.16 0 0 1 4.32 0c0 1.89 -4.32 2.7 -4.32 5.13h4.32"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "subscript",
+   "component": "SubscriptIcon",
+   "category": "Text",
+   "tags": [
+    "index",
+    "chemical",
+    "format"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "m3.36 4.44l7.56 10.8M10.92 4.44L3.36 15.24"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M15.24 15.51a2.16 2.16 0 0 1 4.32 0c0 1.89 -4.32 2.7 -4.32 5.13h4.32"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "scan-face",
+   "component": "ScanFaceIcon",
+   "category": "Users",
+   "tags": [
+    "face",
+    "id",
+    "recognition",
+    "unlock"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M3.36 8.76V6.06A2.7 2.7 0 0 1 6.06 3.36H8.76"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M15.24 3.36h2.7A2.7 2.7 0 0 1 20.64 6.06V8.76"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M20.64 15.24v2.7a2.7 2.7 0 0 1 -2.7 2.7H15.24"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M8.76 20.64H6.06A2.7 2.7 0 0 1 3.36 17.94V15.24"
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 9.3,
+      "cy": 9.84,
+      "r": 0.432
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 14.7,
+      "cy": 9.84,
+      "r": 0.432
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M9.3 14.43a3.78 3.78 0 0 0 5.4 0"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "coffee",
+   "component": "CoffeeIcon",
+   "category": "Places",
+   "tags": [
+    "cafe",
+    "drink",
+    "cup",
+    "break"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M3.9 9.3h12.96V15.24a5.4 5.4 0 0 1 -5.4 5.4h-2.16a5.4 5.4 0 0 1 -5.4 -5.4z"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M16.86 10.38h1.35a2.7 2.7 0 0 1 0 5.4H16.644"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M8.22 2.82V5.52M12.54 2.82V5.52"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "pizza",
+   "component": "PizzaIcon",
+   "category": "Places",
+   "tags": [
+    "food",
+    "slice",
+    "restaurant"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M12 21.18L3.36 6.33a15.66 15.66 0 0 1 17.28 0z"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M5.088 9.3a12.42 12.42 0 0 1 13.824 0"
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 9.84,
+      "cy": 12,
+      "r": 0.432
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 13.62,
+      "cy": 14.7,
+      "r": 0.432
+     }
+    ]
+   ]
+  },
+  {
+   "name": "cake",
+   "component": "CakeIcon",
+   "category": "Places",
+   "tags": [
+    "birthday",
+    "party",
+    "celebrate"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M3.36 21.18h17.28"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M4.44 21.18v-7.56a2.16 2.16 0 0 1 2.16 -2.16h10.8a2.16 2.16 0 0 1 2.16 2.16v7.56"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M4.44 15.78c1.35 1.08 2.43 1.08 3.78 0s2.43 -1.08 3.78 0s2.43 1.08 3.78 0s2.43 -1.08 3.78 0"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M12 11.46V8.22"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M12 6.06c-0.972 0 -1.62 -0.648 -1.62 -1.512c0 -0.972 1.62 -2.268 1.62 -2.268s1.62 1.296 1.62 2.268c0 0.864 -0.648 1.512 -1.62 1.512z"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "bus",
+   "component": "BusIcon",
+   "category": "Places",
+   "tags": [
+    "transport",
+    "travel",
+    "transit"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "rect",
+     {
+      "x": 4.44,
+      "y": 2.82,
+      "width": 15.12,
+      "height": 15.12,
+      "rx": 3.78
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M4.44 10.38h15.12"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M9.3 6.33h5.4"
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 8.22,
+      "cy": 14.16,
+      "r": 0.432
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 15.78,
+      "cy": 14.16,
+      "r": 0.432
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M7.14 17.94v3.24M16.86 17.94v3.24"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "ship",
+   "component": "ShipIcon",
+   "category": "Places",
+   "tags": [
+    "boat",
+    "sea",
+    "cruise",
+    "travel"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M2.82 13.62h18.36l-2.43 5.67a2.16 2.16 0 0 1 -1.998 1.35H7.248a2.16 2.16 0 0 1 -1.998 -1.35z"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M6.06 13.62v-4.32A1.62 1.62 0 0 1 7.68 7.68h8.64a1.62 1.62 0 0 1 1.62 1.62v4.32"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M9.84 7.68V3.9h4.32V7.68"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "anchor",
+   "component": "AnchorIcon",
+   "category": "Places",
+   "tags": [
+    "harbour",
+    "sea",
+    "marine"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "circle",
+     {
+      "cx": 12,
+      "cy": 5.25,
+      "r": 2.43
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M12 7.68v13.5"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M3.9 13.08a8.1 8.1 0 0 0 16.2 0"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M8.22 11.46h7.56"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M2.55 14.97L3.9 13.08l1.89 1.35"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M21.45 14.97L20.1 13.08l-1.89 1.35"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "landmark",
+   "component": "LandmarkIcon",
+   "category": "Places",
+   "tags": [
+    "bank",
+    "museum",
+    "government"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M2.82 7.68L12 2.82L21.18 7.68z"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M5.52 10.92v7.02M9.84 10.92v7.02M14.16 10.92v7.02M18.48 10.92v7.02"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M2.82 21.18h18.36"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "factory",
+   "component": "FactoryIcon",
+   "category": "Places",
+   "tags": [
+    "industry",
+    "plant",
+    "manufacturing"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M2.82 21.18V10.92l5.4 3.51V10.92l5.4 3.51V10.92l3.78 2.43V3.9h3.78v17.28z"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M6.6 17.94h1.62M10.92 17.94h1.62M15.24 17.94h1.62"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "bed",
+   "component": "BedIcon",
+   "category": "Places",
+   "tags": [
+    "hotel",
+    "sleep",
+    "room",
+    "stay"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M2.82 4.44v16.74"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M2.82 16.86h18.36"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M21.18 21.18V14.16a3.24 3.24 0 0 0 -3.24 -3.24h-7.56v5.94"
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 6.6,
+      "cy": 12.81,
+      "r": 1.89
+     }
+    ]
+   ]
+  },
+  {
+   "name": "door-open",
+   "component": "DoorOpenIcon",
+   "category": "Places",
+   "tags": [
+    "enter",
+    "exit",
+    "room"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M2.82 21.18h18.36"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M13.62 3.09H17.4a1.62 1.62 0 0 1 1.62 1.62V21.18"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M4.98 21.18V4.008a1.08 1.08 0 0 1 1.296 -1.08l6.048 1.08a1.62 1.62 0 0 1 1.296 1.62v15.552"
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 10.38,
+      "cy": 12.54,
+      "r": 0.432
+     }
+    ]
+   ]
+  },
+  {
+   "name": "tent",
+   "component": "TentIcon",
+   "category": "Places",
+   "tags": [
+    "camp",
+    "outdoor",
+    "trip"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M3.041 20.959L12 4.095l8.959 16.865"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M8.838 20.959l3.162 -5.797l3.162 5.797"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M2.25 20.959h19.5"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "route",
+   "component": "RouteIcon",
+   "category": "Places",
+   "tags": [
+    "path",
+    "journey",
+    "directions"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "circle",
+     {
+      "cx": 5.52,
+      "cy": 18.48,
+      "r": 2.7
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 18.48,
+      "cy": 5.52,
+      "r": 2.7
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M8.22 18.48H16.32a3.24 3.24 0 0 0 0 -6.48H7.68a3.24 3.24 0 0 1 0 -6.48h8.1"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "signpost",
+   "component": "SignpostIcon",
+   "category": "Places",
+   "tags": [
+    "direction",
+    "way",
+    "sign"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M12 2.82v18.36"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M12 4.44h6.21L20.64 6.87L18.21 9.3H12"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M12 12H5.79L3.36 14.43L5.79 16.86H12"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M8.76 21.18h6.48"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "fish",
+   "component": "FishIcon",
+   "category": "Nature",
+   "tags": [
+    "animal",
+    "sea",
+    "food"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M21.18 12c-1.89 -3.78 -5.13 -5.94 -8.64 -5.94c-2.97 0 -5.4 1.35 -7.56 3.78L2.82 7.68v8.64l2.16 -2.16c2.16 2.43 4.59 3.78 7.56 3.78c3.51 0 6.75 -2.16 8.64 -5.94z"
+     }
+    ],
+    [
+     "circle",
+     {
+      "cx": 16.32,
+      "cy": 10.65,
+      "r": 0.432
+     }
+    ]
+   ]
+  },
+  {
+   "name": "rainbow",
+   "component": "RainbowIcon",
+   "category": "Nature",
+   "tags": [
+    "weather",
+    "colour",
+    "arc"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M2.82 17.94a9.18 9.18 0 0 1 18.36 0"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M6.6 17.94a5.4 5.4 0 0 1 10.8 0"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M10.38 17.94a1.62 1.62 0 0 1 3.24 0"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "sprout",
+   "component": "SproutIcon",
+   "category": "Nature",
+   "tags": [
+    "plant",
+    "grow",
+    "seedling"
+   ],
+   "since": "0.6.0",
+   "nodes": [
+    [
+     "path",
+     {
+      "d": "M12 21.18v-8.64"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M12 12.54c0 -3.78 -2.7 -6.48 -7.02 -6.48c0 3.78 2.7 6.48 7.02 6.48z"
+     }
+    ],
+    [
+     "path",
+     {
+      "d": "M12 10.38c0 -3.24 2.16 -5.94 7.02 -5.94c0 3.78 -2.7 5.94 -7.02 5.94z"
      }
     ]
    ]

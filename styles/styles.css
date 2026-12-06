@@ -102,6 +102,8 @@ html[data-style="glass"] body { background-attachment: fixed; }
 .dark { --glass-glow: 24%; }
 ::selection { background: color-mix(in oklab, var(--accent) 22%, transparent); color: var(--ink); }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+/* Menu items show focus with their highlight background; a ring there gets clipped by the menu's scroll area. */
+[role="option"]:focus-visible, [role^="menuitem"]:focus-visible { outline: none; }
 h1, h2, h3, h4 {
   font-family: var(--ff-display);
   font-weight: var(--display-weight);

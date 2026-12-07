@@ -253,6 +253,10 @@
   --graphite: oklch(from var(--paper-2) calc(l - 0.035) c h);
   --graphite-2: oklch(from var(--paper-2) calc(l + 0.01) c h);
   --graphite-rule: var(--rule);
+  /* Keys on near-black need a clearly lighter face and edge, or they melt into the page. */
+  --dark-key: oklch(from var(--paper-2) calc(l + 0.085) c h);
+  --dark-key-edge: oklch(from var(--rule-2) calc(l + 0.06) c h);
+  --dark-key-hover: oklch(from var(--paper-2) calc(l + 0.13) c h);
 }
 
 /* ───────── 4. Accent formulas ─────────
@@ -309,8 +313,9 @@
   --field: var(--field-c);
   --field-border: var(--field-edge);
   --elev-field: 0 1px 2px oklch(0% 0 0 / var(--sh-a));
-  --key-face: var(--raised);
-  --key-border: var(--soft-key-edge, var(--rule));
+  --key-face: var(--dark-key, var(--raised));
+  --key-border: var(--dark-key-edge, var(--soft-key-edge, var(--rule)));
+  --key-hover: var(--dark-key-hover, var(--paper-2));
   --elev-key: inset 0 1px 0 oklch(100% 0 0 / var(--soft-hi-a, 0)), 0 1px 2px oklch(0% 0 0 / var(--sh-a));
   --btn-bg: var(--accent);
   --btn-image: linear-gradient(oklch(calc(var(--l) + 5%) var(--c) var(--h)), oklch(calc(var(--l) - 4%) var(--c) calc(var(--h) + 6)));
@@ -338,8 +343,9 @@
   --field: var(--paper-2);
   --field-border: var(--field-edge);
   --elev-field: none;
-  --key-face: var(--paper-2);
-  --key-border: var(--paper-2);
+  --key-face: var(--dark-key, var(--paper-2));
+  --key-border: var(--dark-key-edge, var(--paper-2));
+  --key-hover: var(--dark-key-hover, var(--paper-2));
   --elev-key: none;
   --btn-bg: var(--accent);
   --btn-image: none;

@@ -18,7 +18,7 @@ export const buttonVariants = cva(
         primary:
           "vx-glass border border-[color:var(--btn-border)] bg-[color:var(--btn-bg)] [background-image:var(--btn-image)] text-accent-ink shadow-key-accent hover:translate-y-[var(--lift)] hover:brightness-110 active:translate-y-[var(--press)] active:shadow-key-press",
         secondary:
-          "vx-glass border border-[color:var(--key-border)] bg-key-face text-ink shadow-key hover:translate-y-[var(--lift)] hover:bg-paper-2 active:translate-y-[var(--press)] active:shadow-key-press",
+          "vx-glass border border-[color:var(--key-border)] bg-key-face text-ink shadow-key hover:translate-y-[var(--lift)] hover:bg-[color:var(--key-hover,var(--paper-2))] active:translate-y-[var(--press)] active:shadow-key-press",
         soft: "bg-accent-wash text-accent-wash-ink hover:bg-accent-wash/70",
         outline: "border border-[color:var(--key-border)] text-ink hover:bg-paper-2",
         ghost: "text-ink-2 hover:bg-paper-3 hover:text-ink",

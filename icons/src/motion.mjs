@@ -10,7 +10,7 @@
  * a lid lifts, a check draws itself. Keep it small: 2 to 3 units of travel, under 0.7 s, played once per hover.
  */
 
-export const MOTIONS = ["nudge-r", "nudge-l", "nudge-u", "nudge-d", "nudge-ur", "nudge-dr", "spin", "swing", "pop", "wiggle", "lift", "draw", "blink", "bob", "shake"];
+export const MOTIONS = ["nudge-r", "nudge-l", "nudge-u", "nudge-d", "nudge-ur", "nudge-dr", "nudge-ul", "nudge-dl", "spin", "swing", "pop", "wiggle", "lift", "draw", "blink", "bob", "shake", "flip", "tilt", "grow", "shrink", "rise"];
 
 export const motion = {
   /* Arrows step the way they point. */
@@ -95,3 +95,46 @@ export const motion = {
   "alert-circle": ["shake"],
   warning: ["shake"],
 };
+
+/*
+ * Every other icon moves as a whole. groups: motion → [names, origin?, turn?], read top to bottom;
+ * an icon named in motion above keeps its own entry. Anything left takes its category's motion.
+ */
+const groups = [
+  ["nudge-r", ["arrow-right-circle arrow-right-square chevron-right-circle forward skip-forward fast-forward redo indent align-right truck car bus train bike ship wind waves route activity git-commit toggle-left"]],
+  ["nudge-l", ["arrow-left-circle arrow-left-square chevron-left-circle skip-back rewind undo reply reply-all outdent align-left toggle-right"]],
+  ["nudge-u", ["arrow-up-circle arrow-up-square chevron-up-circle chevrons-up arrow-up-from-line sort-asc superscript sunrise bring-to-front footprints graduation-cap plug usb receipt"]],
+  ["nudge-d", ["arrow-down-circle arrow-down-square chevron-down-circle chevrons-down arrow-down-to-line sort-desc subscript sunset send-to-back inbox-arrow droplet droplets stamp thumbs-down printer"]],
+  ["nudge-ur", ["arrow-up-right-circle corner-up-right rocket-launch plane navigation line-chart chart-spline chart-scatter"]],
+  ["nudge-dr", ["arrow-down-right corner-down-right trending-down shooting-star"]],
+  ["nudge-ul", ["arrow-up-left corner-up-left"]],
+  ["nudge-dl", ["arrow-down-left corner-down-left"]],
+  ["bob", ["arrow-up-down chevrons-up-down"]],
+  ["shake", ["arrow-left-right"]],
+  ["grow", ["maximize expand focus scan crop move frame"]],
+  ["shrink", ["minimize shrink minus"]],
+  ["spin", ["repeat disc life-buoy orbit"], null, 360],
+  ["spin", ["hourglass contrast sun-moon"], null, 180],
+  ["spin", ["history"], null, -180],
+  ["spin", ["blend radar dice chart-donut pie-chart compass crosshair user-cog"], null, 90],
+  ["spin", ["snowflake flower sun-dim"], null, 60],
+  ["flip", ["flip-horizontal shuffle contact id-card credit-card banknote dollar dollar-circle euro pound coins"]],
+  ["blink", ["flip-vertical eye-off scan-face webcam camera camera-off"]],
+  ["draw", ["check-check"]],
+  ["swing", ["bell-off bell-dot"], [12, 3.5]],
+  ["swing", ["medal award tag tag-plus anchor"], [12, 3]],
+  ["wiggle", ["key scissors wrench hammer brush brush-vertical paintbrush pen-tool pipette eraser wand wand-sparkles spray-can ruler megaphone paint-roller paint-bucket pin pin-off mouse-pointer mouse-pointer-click magnet signpost umbrella flask utensils pizza gamepad mouse thermometer leaf tree sprout fish flame satellite-dish music radio watch scale help-circle bot user-search link-2 shirt gauge"]],
+  ["tilt", ["italic globe telescope planet clock timer meh map"]],
+  ["shake", ["alarm phone-call smartphone alert-octagon alert-square badge-alert shield-alert x-circle x-square ban mail-x file-x folder-x user-x calendar-x list-x filter-x shield-x heart-crack frown lock-keyhole phone-off wifi-off cloud-off zap-off power-off mic-off volume-off video-off image-off lightbulb-off star-off heart-off shield-off cloud-lightning bug unlink strikethrough battery-charging"]],
+  ["lift", ["map-pin map-pin-check map-pin-off trophy crown keyboard"]],
+  ["rise", ["bar-chart chart-column chart-area chart-bar chart-gantt signal sprout"], [12, 21]],
+];
+
+/** Each category's motion, for icons no group names. */
+export const categoryMotion = {
+  Arrows: "pop", Interface: "pop", Status: "pop", Users: "bob", Text: "pop", Files: "bob", Communication: "bob",
+  Media: "pop", Devices: "bob", Charts: "pop", Commerce: "bob", Development: "pop", Places: "bob", Nature: "bob",
+};
+
+for (const [fx, [names], origin, turn] of groups)
+  for (const name of names.split(" ")) if (!motion[name]) motion[name] = [fx, null, origin ?? null, turn ?? null];

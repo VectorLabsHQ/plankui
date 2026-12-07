@@ -45,8 +45,9 @@ SVGs and the JSON without pulling in React.
 
 ### Hover motion
 
-72 icons act out what they are when pointed at: arrows step the way they point, a bell swings, a bin lifts
-its lid, a check draws itself, a gear turns. Import the stylesheet once and add `animated`:
+Every icon acts out what it is when pointed at: arrows step the way they point, a bell swings, a bin lifts
+its lid, a check draws itself, a gear turns,
+a chart rises, a coin flips. Import the stylesheet once and add `animated`:
 
 ```tsx
 import "@plankui/icons/motion.css";
@@ -56,7 +57,7 @@ import { ArrowRightIcon } from "@plankui/icons";
 ```
 
 The motion plays once when the icon, or the link, button, tab or menu item around it, is hovered or focused
-from the keyboard, and never with reduced motion. Icons without a motion stay still. `icons.json` lists each
+from the keyboard, and never with reduced motion. `icons.json` lists each
 icon's motion.
 
 ## How it works

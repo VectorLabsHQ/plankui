@@ -43,6 +43,22 @@ Plain SVGs are in `svg/` (`@plankui/icons/svg/arrow-right.svg`), and `icons.json
 React is an optional peer, so Vue, Svelte or plain HTML projects can install the package for the
 SVGs and the JSON without pulling in React.
 
+### Hover motion
+
+72 icons act out what they are when pointed at: arrows step the way they point, a bell swings, a bin lifts
+its lid, a check draws itself, a gear turns. Import the stylesheet once and add `animated`:
+
+```tsx
+import "@plankui/icons/motion.css";
+import { ArrowRightIcon } from "@plankui/icons";
+
+<button>Continue <ArrowRightIcon className="size-4" animated /></button>
+```
+
+The motion plays once when the icon, or the link, button, tab or menu item around it, is hovered or focused
+from the keyboard, and never with reduced motion. Icons without a motion stay still. `icons.json` lists each
+icon's motion.
+
 ## How it works
 
 The drawings live in `src/icons.mjs` as plain path data on the 24 px grid, with a few helpers for circles,
@@ -52,6 +68,8 @@ checks them and writes:
 - `svg/<name>.svg`, one file per icon
 - `lib/index.js`, `lib/index.d.ts` and `lib/icons.json`, the package (ESM, React 18 and 19, no JSX at runtime)
 - `../src/icons/index.tsx`, the same set for the PlankUI site
+- `lib/motion.css` and `../src/icons/motion.css`, the hover keyframes, from the motion map in `src/motion.mjs`
+- `../../plankui-mobile/src/icons.tsx`, the same set for PlankUI Mobile (react-native-svg)
 
 Drawing rules, so new icons match: live area 3 to 21; square containers 16.5 wide with a 4.5 radius; circles
 r 8.75 on the centre; cards and screens a 2.5 to 3.5 radius; arrowheads and chevrons open at 90 degrees with

@@ -1,6 +1,7 @@
 /* PlankUI base styles, v0.1.0. Import this once; it imports Tailwind and tokens.css. */
 @import "tailwindcss";
 @import "./tokens.css";
+@import "./icons/motion.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 

@@ -1,6 +1,6 @@
 {
   "name": "@plankui/icons",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "PlankUI Icons: soft, rounded outline icons on a 24 px grid, drawn for PlankUI. React components and raw SVGs.",
   "type": "module",
   "main": "./lib/index.js",
@@ -12,9 +12,12 @@
       "default": "./lib/index.js"
     },
     "./icons.json": "./lib/icons.json",
+    "./motion.css": "./lib/motion.css",
     "./svg/*": "./svg/*"
   },
-  "sideEffects": false,
+  "sideEffects": [
+    "*.css"
+  ],
   "files": [
     "lib",
     "svg",

@@ -41,7 +41,8 @@ export function BillingHistory({ invoices, title = "Billing history", emptyText 
       {invoices.length === 0 ? (
         <p className="py-6 text-center text-sm text-muted">{emptyText}</p>
       ) : (
-        <div className="overflow-x-auto">
+        // relative keeps the sr-only label inside the scroller, so it cannot widen the page.
+        <div className="relative overflow-x-auto">
           <Table>
             <TableHeader>
               <TableRow>

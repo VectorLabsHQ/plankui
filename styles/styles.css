@@ -20,6 +20,11 @@
   --color-accent-ink: var(--accent-ink);
   --color-accent-wash: var(--accent-wash);
   --color-accent-wash-ink: var(--accent-wash-ink);
+  /* Text utilities read --text-color-* first, so text-accent gets the text-safe shade and bg-accent keeps the fill. */
+  --text-color-accent: var(--accent-text, var(--accent));
+  --text-color-success: var(--success-wash-ink);
+  --text-color-warning: var(--warning-wash-ink);
+  --text-color-danger: var(--danger-wash-ink);
   --color-accent-2: var(--accent-2);
   --color-graphite: var(--graphite);
   --color-graphite-2: var(--graphite-2);

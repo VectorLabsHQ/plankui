@@ -7,7 +7,7 @@ export const badgeVariants = cva(
   {
     variants: {
       variant: {
-        neutral: "border-transparent bg-paper-3 text-muted",
+        neutral: "border-transparent bg-paper-3 text-ink-2",
         accent: "border-transparent bg-accent-wash text-accent-wash-ink",
         success: "border-transparent bg-success-wash text-success-wash-ink",
         warning: "border-transparent bg-warning-wash text-warning-wash-ink",

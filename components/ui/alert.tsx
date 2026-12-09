@@ -35,6 +35,7 @@ export function Alert({ className, variant = "info", title, action, onDismiss, c
       </div>
       {onDismiss && (
         <button
+          type="button"
           onClick={onDismiss}
           aria-label="Dismiss"
           className="-m-1 grid size-6 place-items-center rounded-sm opacity-70 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-focus"

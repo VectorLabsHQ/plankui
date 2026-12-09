@@ -70,6 +70,7 @@ export function Command({ groups, placeholder = "Type a command or search", empt
             if (e.key === "Enter") { e.preventDefault(); choose(activeItem); }
           }}
           placeholder={placeholder}
+          aria-label={placeholder}
           role="combobox"
           aria-expanded
           aria-controls={listId}

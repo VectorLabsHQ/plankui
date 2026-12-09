@@ -13,7 +13,7 @@
 
 <a href="https://www.producthunt.com/products/plankui?utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-plankui"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1324147&theme=light" alt="PlankUI on Product Hunt" width="250" height="54"></a>
 
-**98 free React components and 21 ready-made blocks for Tailwind CSS v4.** Choose Radix UI or Base UI and copy the components into your project. Shared CSS variables power six themes, five styles, and light and dark mode.
+**99 free React components and 23 ready-made blocks for Tailwind CSS v4.** Choose Radix UI or Base UI and copy the components into your project. Shared CSS variables power six themes, five styles, and light and dark mode.
 
 [Website](https://plankui.com) · [Docs](https://plankui.com/docs) · [Component playground](https://plankui.com/docs/components) · [MCP setup](https://plankui.com/docs/mcp)
 
@@ -243,10 +243,12 @@ Select a component to see its live preview and usage examples. Run its CLI comma
 | [Changelog](https://plankui.com/docs/components/changelog) | Release notes, newest first: version and date beside what is new, improved and fixed. | `npx plankui@latest add changelog` |
 | [Account menu](https://plankui.com/docs/components/account-menu) | The signed-in user's menu: name and plan, a dark mode switch, links, another account and sign out. | `npx plankui@latest add account-menu` |
 | [Applied filters](https://plankui.com/docs/components/applied-filters) | The filters in effect as removable chips, with clear all and a button to add more. | `npx plankui@latest add applied-filters` |
+| [Billing history](https://plankui.com/docs/components/billing-history) | Past invoices in a table with date, what was billed, amount, a status badge and a PDF link. | `npx plankui@latest add billing-history` |
+| [File list](https://plankui.com/docs/components/file-list) | A list of files with a type icon, a readable size, a note and a remove button. | `npx plankui@latest add file-list` |
 | [Auth card](https://plankui.com/docs/components/auth-card) | Sign in, sign up and a one-time code step in one card. Uncontrolled, it hands you FormData. | `npx plankui@latest add auth-card` |
 | [Stat cards](https://plankui.com/docs/components/stat-cards) | KPI cards: a grey shell, a lit icon tile, the number and a white footer with the change. | `npx plankui@latest add stat-cards` |
 | [Agent limits](https://plankui.com/docs/components/agent-limits) | Usage against plan limits. Bars turn amber at 80% and red at the limit, with a note. | `npx plankui@latest add agent-limits` |
 
-**Templates** · [People](https://plankui.com/docs/templates/people) · [Calendar](https://plankui.com/docs/templates/calendar) · [Contact form](https://plankui.com/docs/templates/contact-form) · [Card grid](https://plankui.com/docs/templates/card-grid) · [Chat landing](https://plankui.com/docs/templates/chat-landing) · [Sign in](https://plankui.com/docs/templates/sign-in)
+**Templates** · [People](https://plankui.com/docs/templates/people) · [Calendar](https://plankui.com/docs/templates/calendar) · [Contact form](https://plankui.com/docs/templates/contact-form) · [Card grid](https://plankui.com/docs/templates/card-grid) · [Chat landing](https://plankui.com/docs/templates/chat-landing) · [Sign in](https://plankui.com/docs/templates/sign-in) · [Pricing](https://plankui.com/docs/templates/pricing) · [Inbox](https://plankui.com/docs/templates/inbox)
 
 [MIT license](LICENSE) · Built by Vector Labs

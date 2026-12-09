@@ -241,12 +241,16 @@
 /* Surfaces derived from the palette, recomputed wherever a theme re-tints it */
 :root, [data-theme] {
   --raised: var(--paper);
+  --accent-text-min: 0%;
+  --accent-text-max: 50%;
   --inset-c: var(--paper);
   --pop-c: var(--paper);
   --field-c: var(--paper);
 }
 .dark, .dark [data-theme] {
   --raised: oklch(from var(--paper-2) calc(l + 0.035) c h);
+  --accent-text-min: 72%;
+  --accent-text-max: 100%;
   --inset-c: oklch(from var(--paper-2) calc(l + 0.045) c h);
   --pop-c: oklch(from var(--paper-2) calc(l - 0.02) c h);
   --field-c: oklch(from var(--paper) calc(l + 0.06) c h);
@@ -268,6 +272,8 @@
   --accent-ink: var(--accent-ink-override, oklch(100% 0 0));
   --accent-wash: oklch(var(--wash-l) calc(var(--c) * var(--wash-c)) var(--h));
   --accent-wash-ink: oklch(var(--wash-ink-l) var(--c) var(--h));
+  /* The accent as text: held dark enough on light paper and light enough on dark paper to pass 4.5:1. */
+  --accent-text: oklch(clamp(var(--accent-text-min), var(--l), var(--accent-text-max)) var(--c) var(--h));
   --accent-2: oklch(80% calc(var(--c) * 0.55) var(--h));
   --focus: oklch(calc(var(--l) + var(--focus-d)) var(--c) var(--h));
   --ring: oklch(calc(var(--l) + var(--focus-d)) var(--c) var(--h) / 0.28);
@@ -293,6 +299,7 @@
   --accent-ink: var(--paper);
   --accent-wash: var(--paper-3);
   --accent-wash-ink: var(--ink);
+  --accent-text: var(--ink);
   --accent-2: var(--graphite-ink);
   --focus: var(--ink);
   --ring: oklch(55% 0 0 / 0.3);

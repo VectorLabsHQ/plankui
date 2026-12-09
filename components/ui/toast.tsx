@@ -67,6 +67,7 @@ export function Toaster({ className }: { className?: string }) {
             </div>
             {t.action && (
               <button
+                type="button"
                 onClick={() => {
                   t.action!.onClick();
                   dismissToast(t.id);
@@ -77,6 +78,7 @@ export function Toaster({ className }: { className?: string }) {
               </button>
             )}
             <button
+              type="button"
               onClick={() => dismissToast(t.id)}
               aria-label="Dismiss"
               className="-m-1 grid size-6 place-items-center rounded-sm text-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-focus"

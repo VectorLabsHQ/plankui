@@ -1,7 +1,10 @@
 # PlankUI Icons
 
-543 outline icons drawn for [PlankUI](https://plankui.com) on a 24 px grid: one stroke weight, round caps and
-joins, and the same soft corners as the components. React components and plain SVG. MIT licence, by Vector Labs.
+6,039 outline icons for [PlankUI](https://plankui.com) on a 24 px grid: one stroke weight, round caps and joins.
+React components and plain SVG. MIT licence, by Vector Labs.
+
+The drawings are from [Hugeicons](https://hugeicons.com)' free Stroke Rounded set (MIT, © Hugeicons). PlankUI picks
+one for each name and adds the components and hover motion.
 
 Browse, search and copy them at [plankui.com/docs/icons](https://plankui.com/docs/icons).
 
@@ -10,6 +13,9 @@ Browse, search and copy them at [plankui.com/docs/icons](https://plankui.com/doc
 ```bash
 npm i @plankui/icons
 ```
+
+For React Native, install [`@plankui/icons-native`](../icons-native): the same icons and names, drawn with
+`react-native-svg`.
 
 ## Use
 
@@ -62,28 +68,28 @@ icon's motion.
 
 ## How it works
 
-The drawings live in `src/icons.mjs` as plain path data on the 24 px grid, with a few helpers for circles,
-rounded rectangles and dots. `node scripts/build-icons.mjs` (from the PlankUI root, also run by `npm run build`)
-checks them and writes:
+The set is every drawing in Hugeicons' free Stroke Rounded set, in Hugeicons' own 59 categories and with its
+search words. `src/icons.mjs` lists the 543 names of our own that stay stable across releases, and
+`src/huge-map.mjs` says which Hugeicons icon each takes (unlisted names take the same name). Every other
+Hugeicons icon joins under its Hugeicons name; one whose name is already ours with another drawing comes in as
+`<name>-alt`. `node scripts/import-hugeicons.mjs <unpacked @hugeicons/core-free-icons>` reads the package and
+Hugeicons' icon index (categories and search words, from `https://hugeicons.com/api/icons`, or a saved copy as
+the second argument) and writes `src/hugeicons.mjs`. `node scripts/build-icons.mjs` (from the PlankUI root,
+also run by `npm run build`) checks it and writes:
 
 - `svg/<name>.svg`, one file per icon
 - `lib/index.js`, `lib/index.d.ts` and `lib/icons.json`, the package (ESM, React 18 and 19, no JSX at runtime)
-- `../src/icons/index.tsx`, the same set for the PlankUI site
+- `../src/icons/index.tsx`, the same components for the PlankUI site, and `../src/icons/list.ts`, the Icons page's data
 - `lib/motion.css` and `../src/icons/motion.css`, the hover keyframes, from the motion map in `src/motion.mjs`
-- `../../plankui-mobile/src/icons.tsx`, the same set for PlankUI Mobile (react-native-svg)
+- `../icons-native/lib/`, the React Native package `@plankui/icons-native`: one file per icon, drawn with react-native-svg
+- `../../plankui-mobile/src/icons.tsx`, the 21 glyphs PlankUI Mobile's own components draw
 
-Drawing rules, so new icons match: live area 3 to 21; square containers 16.5 wide with a 4.5 radius; circles
-r 8.75 on the centre; cards and screens a 2.5 to 3.5 radius; arrowheads and chevrons open at 90 degrees with
-5.5 long arms; dots are `dot()` (tiny stroked circles that grow with the stroke); stars and polygons use
-`star()` and `poly()`, which round their points off.
-
-The build then scales each icon to one optical size (`src/fit.mjs`): up to 8% larger, about the centre, and
-never past 9.75 from it, so drawings in the 3 to 21 live area end up filling about 2.5 to 21.5. The geometry
-is scaled, not transformed, so the stroke width stays true.
+To add an icon: add its row to `src/icons.mjs`, map it in `src/huge-map.mjs` if the Hugeicons name differs,
+then run the import and the build.
 
 ## Publish an update
 
-1. Edit `src/icons.mjs`, then run `npm run icons` in the PlankUI root and check `/docs/icons`.
+1. Edit `src/icons.mjs` and `src/huge-map.mjs`, run the import, then run `npm run icons` in the PlankUI root and check `/docs/icons`.
 2. Bump `version` in `icons/package.json` and run `npm run icons` again (the version is stamped into `lib/`).
 3. From `icons/`: `npm publish --access public`.
 4. The first time, set `ICONS_PUBLISHED = true` in `src/site/config.ts`. PlankUI's components import `@plankui/icons`, so until then `npm run deploy` and `scripts/export-public.mjs` stop with a reminder (`scripts/check-icons-published.mjs`): a deploy before the package exists would break `plankui add`.

@@ -130,11 +130,11 @@ const groups = [
   ["rise", ["bar-chart chart-column chart-area chart-bar chart-gantt signal sprout"], [12, 21]],
 ];
 
-/** Each category's motion, for icons no group names. */
-export const categoryMotion = {
-  Arrows: "pop", Interface: "pop", Status: "pop", Users: "bob", Text: "pop", Files: "bob", Communication: "bob",
-  Media: "pop", Devices: "bob", Charts: "pop", Commerce: "bob", Development: "pop", Places: "bob", Nature: "bob",
-};
+/** Categories of things rather than signs: their icons bob, where every other icon with no motion of its own pops. */
+export const categoryMotion = Object.fromEntries(
+  "users files-folders communications devices e-commerce buildings maps weather foods furnitures clothing games medical logistics kitchen gym education energy space islamic home crypto award emojis hands logos"
+    .split(" ").map((c) => [c, "bob"]),
+);
 
 for (const [fx, [names], origin, turn] of groups)
   for (const name of names.split(" ")) if (!motion[name]) motion[name] = [fx, null, origin ?? null, turn ?? null];

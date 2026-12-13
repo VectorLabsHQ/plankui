@@ -81,6 +81,7 @@ Try asking your agent to build a settings panel with PlankUI's Tabs, Switch, and
 | [templates](templates) | Complete screens built from PlankUI components |
 | [cli](cli) | The `plankui` installer |
 | [icons](icons) | PlankUI Icons, the `@plankui/icons` package: React components and SVGs |
+| [icons-native](icons-native) | The same icons for React Native, the `@plankui/icons-native` package |
 | [mcp](mcp) | The `@plankui/mcp` server and component registry |
 | [skills/plankui](skills/plankui/SKILL.md) | The agent skill, also served as [AGENTS.md](AGENTS.md) |
 

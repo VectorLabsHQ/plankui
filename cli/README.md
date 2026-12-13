@@ -60,7 +60,7 @@ export function Save() {
 
 | Command | Description |
 | --- | --- |
-| `plankui init` | Asks Radix UI or Base UI (saved in `plankui.json`), writes `tokens.css`, `styles.css` and the `cn` helper, and installs `clsx` and `tailwind-merge` |
+| `plankui init` | Asks Radix UI or Base UI (saved in `plankui.json`), writes `tokens.css`, `styles.css` and the `cn` helper, installs `clsx` and `tailwind-merge`, and asks whether to add the icons package `@plankui/icons` (`--yes` adds it) |
 | `plankui add <names…>` | Copies components and the PlankUI files they build on, then installs their npm packages |
 | `plankui list` | Lists every component you can add |
 

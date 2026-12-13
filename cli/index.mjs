@@ -13,7 +13,7 @@ import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { spawnSync } from "node:child_process";
 import { createInterface } from "node:readline/promises";
 
-const VERSION = "0.1.7";
+const VERSION = "0.1.8";
 const DEFAULT_REGISTRY = "https://plankui.com/r";
 
 /* ── Arguments ── */
@@ -245,7 +245,9 @@ async function init() {
   const spec = await fetchJson("init");
   if (!spec) fail("The registry has no init file.");
   for (const [state, file] of await writeFiles(base, spec.files)) say(`${state} ${file}`);
-  install(pm, spec.dependencies, deps);
+  // Components that draw an icon install @plankui/icons themselves; this offers it up front for the app's own icons.
+  const icons = !deps["@plankui/icons"] && (yes || !process.stdin.isTTY || (await confirm("Add PlankUI Icons too? (@plankui/icons, for your own buttons and menus)", true)));
+  install(pm, [...spec.dependencies, ...(icons ? ["@plankui/icons"] : [])], deps);
   const css = relative(cwd, join(base, "styles.css"));
   say();
   say(bold("Two lines left to add:"));
@@ -318,6 +320,7 @@ const help = () => {
 
 ${bold("Commands")}
   init                 Choose Radix UI or Base UI, write tokens.css, styles.css and the cn helper
+                       and offer the icons package, @plankui/icons
   add <names...>       Copy components and every PlankUI file they build on, install their packages
   list                 Show every component
   login <key>          Save your PlankUI Pro licence key (once per machine)

@@ -1,0 +1,53 @@
+{
+  "name": "@plankui/icons-native",
+  "version": "0.9.0",
+  "description": "PlankUI Icons for React Native: rounded outline icons on a 24 px grid, drawn with react-native-svg, with the same names as @plankui/icons. Drawings from Hugeicons' free set.",
+  "type": "module",
+  "main": "./lib/index.js",
+  "module": "./lib/index.js",
+  "react-native": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./icons/*": {
+      "types": "./lib/icon.d.ts",
+      "default": "./lib/icons/*.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "files": [
+    "lib",
+    "README.md",
+    "LICENSE"
+  ],
+  "peerDependencies": {
+    "react": ">=18",
+    "react-native": ">=0.72",
+    "react-native-svg": ">=13"
+  },
+  "keywords": [
+    "icons",
+    "react-native",
+    "expo",
+    "react-native-svg",
+    "icon-set",
+    "outline-icons",
+    "plankui",
+    "design-system"
+  ],
+  "homepage": "https://plankui.com/docs/icons",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VectorLabsHQ/plankui.git",
+    "directory": "icons-native"
+  },
+  "bugs": {
+    "url": "https://github.com/VectorLabsHQ/plankui/issues"
+  },
+  "author": "Vector Labs (https://plankui.com)"
+}

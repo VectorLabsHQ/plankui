@@ -56,7 +56,7 @@ For Cursor and other clients that use an `mcpServers` config, add the following 
 }
 ```
 
-To teach any agent (Claude Code, Codex, Cursor, Copilot and others) how to use PlankUI, add the skill:
+To teach any agent (Claude Code, Codex, Cursor, Copilot and others) how to use PlankUI, add the skills. They install two: `plankui` for React and Tailwind, and `plankui-mobile` for React Native and Expo apps built with [PlankUI Mobile](https://plankui.com/mobile):
 
 ```bash
 npx skills add VectorLabsHQ/plankui
@@ -68,6 +68,8 @@ In Claude Code, the plugin installs the skill and the MCP server together:
 /plugin marketplace add VectorLabsHQ/plankui
 /plugin install plankui@plankui
 ```
+
+The MCP server also serves PlankUI Mobile: its components, nine ready-made screens and the setup for an Expo app.
 
 Try asking your agent to build a settings panel with PlankUI's Tabs, Switch, and Button. See the [MCP guide](https://plankui.com/docs/mcp) for setup in Codex, VS Code, and other clients.
 

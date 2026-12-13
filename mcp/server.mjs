@@ -48,6 +48,13 @@ function componentDoc(c, withSource = true, lib = "radix") {
   return out;
 }
 
+/* ── PlankUI Mobile: an npm package (plankui-mobile), so components come as docs and screens as whole files ── */
+const mob = reg.mobile ?? { components: [], screens: [] };
+const propRows = (props) => props.map(([n, t, d, desc]) => `| \`${n}\` | \`${t}\` | ${d ? `\`${d}\`` : ""} | ${desc} |`).join("\n");
+const propTable = (props) => (props.length ? `| Prop | Type | Default | Description |\n| --- | --- | --- | --- |\n${propRows(props)}\n\n` : "");
+const MOBILE_SETUP = () =>
+  `# Set up PlankUI Mobile\n\nReact Native components for Expo apps (SDK 53 or later). They are imported from the npm package, not copied in.\n\n1. Install:\n\n\`\`\`bash\n${mob.install}\n\`\`\`\n\n2. Wrap the app once:\n\n\`\`\`tsx\nimport { PlankProvider, ToastProvider } from "${mob.package}";\n\nexport default function App() {\n  return (\n    <PlankProvider theme="volt" look="soft">\n      <ToastProvider>{/* your navigator or screens */}</ToastProvider>\n    </PlankProvider>\n  );\n}\n\`\`\`\n\n3. Icons are optional and separate: \`${mob.iconsInstall}\`, then \`import Bell from "@plankui/icons-native/icons/bell"\`.\n\n## Rules\n\n- Every page is a <Screen> with a <NavBar>: variant "large" for tab roots, "standard" for pushed screens, "modal" inside sheets.\n- Settings and forms: <ListSection> with <ListItem>, <Switch>, <TextField>.\n- <Sheet> instead of a custom modal, a toast to confirm, <Dialog> only before something destructive.\n- Never hard-code colours, radii or sizes: read them from useTheme().\n\nNext: list_mobile_components, list_mobile_screens.`;
+
 const tools = {
   list_components: {
     description: "List every PlankUI component with its slug, category and one-line description. Call this first to see what exists.",
@@ -99,6 +106,39 @@ const tools = {
       return head + (t.source ? `## src/templates/${t.slug}.tsx\n\n\`\`\`tsx\n${t.source}\n\`\`\`` : PRO_NOTE);
     },
   },
+  list_mobile_components: {
+    description: "List the PlankUI Mobile (React Native, Expo) components with slug, group and one-line summary. Use these for iOS and Android apps, not the web components.",
+    inputSchema: { type: "object", properties: { group: { type: "string", description: "Optional: Foundations, Navigation, Inputs, Lists and layout, Overlays, Feedback or Display." } } },
+    run: ({ group }) => mob.components.filter((c) => !group || c.group.toLowerCase() === String(group).toLowerCase()).map((c) => `- ${c.slug} (${c.group}): ${c.summary}`).join("\n") || "No mobile components in that group.",
+  },
+  get_mobile_component: {
+    description: "Get one PlankUI Mobile component: what to import from plankui-mobile, a usage example and every prop.",
+    inputSchema: { type: "object", properties: { slug: { type: "string", description: "Slug from list_mobile_components, such as nav-bar or sheet." } }, required: ["slug"] },
+    run: ({ slug }) => {
+      const c = bySlug(mob.components, slug);
+      if (!c) return `No mobile component "${slug}". Call list_mobile_components to see the slugs.`;
+      return `# ${c.name}\n\n${c.summary}\n\nGroup: ${c.group}. Package: ${mob.package} (run get_mobile_setup once per app).\n\n## Usage\n\n\`\`\`tsx\nimport { ${c.imports.join(", ")} } from "${mob.package}";\n\n${c.usage}\n\`\`\`\n\n## Props\n\n${propTable(c.props)}${(c.more ?? []).map((m) => `### ${m.name}\n\n${propTable(m.props)}`).join("")}`;
+    },
+  },
+  list_mobile_screens: {
+    description: "List the ready-made PlankUI Mobile screens, such as sign-in, onboarding, settings, chat and checkout. Each is one file built only from the components.",
+    inputSchema: { type: "object", properties: {} },
+    run: () => mob.screens.map((s) => `- ${s.slug} (${s.group}): ${s.summary}`).join("\n") || "No mobile screens yet.",
+  },
+  get_mobile_screen: {
+    description: "Get one ready-made PlankUI Mobile screen: the install commands, the whole file and how to fit it into the app.",
+    inputSchema: { type: "object", properties: { slug: { type: "string", description: "Slug from list_mobile_screens, such as sign-in." } }, required: ["slug"] },
+    run: ({ slug }) => {
+      const s = bySlug(mob.screens, slug);
+      if (!s) return `No mobile screen "${slug}". Call list_mobile_screens.`;
+      return `# ${s.name} screen\n\n${s.summary}\n\n## Install\n\n\`\`\`bash\n${mob.install}${s.icons.length ? `\n${mob.iconsInstall}` : ""}\n\`\`\`\n\nThe app root must be wrapped once in <PlankProvider> and <ToastProvider> (get_mobile_setup).\n\n## screens/${s.slug}.tsx\n\n\`\`\`tsx\n${s.source}\`\`\`\n\n## Fitting it in\n\n- Show it from the route or navigator the app already uses.\n- Keep the PlankUI components as they are. Change the copy and sample data, and replace each toast(...) placeholder and comment marked "Replace" with the app's real calls.\n- Components used: ${s.imports.join(", ")}. Fetch any with get_mobile_component.`;
+    },
+  },
+  get_mobile_setup: {
+    description: "Set PlankUI Mobile up in an Expo app: the install command, the provider wrapper, icons and the rules for choosing components.",
+    inputSchema: { type: "object", properties: {} },
+    run: MOBILE_SETUP,
+  },
   get_setup: {
     description: "Set PlankUI up in a React + Tailwind CSS v4 project: dependencies, tokens.css, styles.css and the cn helper.",
     inputSchema: { type: "object", properties: {} },
@@ -127,7 +167,7 @@ function handle({ id, method, params = {} }) {
         protocolVersion: params.protocolVersion ?? "2025-06-18",
         capabilities: { tools: {} },
         serverInfo: { name: "plankui", version: pkg.version },
-        instructions: "PlankUI is a copy-paste React + Tailwind CSS v4 component library on Radix. Run get_setup once per project, then list_components or search_components, then get_component for each component you use. Import from @/components/ui/<slug>.",
+        instructions: "PlankUI is a copy-paste React + Tailwind CSS v4 component library on Radix. For React Native and Expo apps use the mobile tools instead (get_mobile_setup, list_mobile_components, list_mobile_screens): PlankUI Mobile is imported from the npm package plankui-mobile. For the web: run get_setup once per project, then list_components or search_components, then get_component for each component you use. Import from @/components/ui/<slug>.",
       };
     case "ping":
       return {};

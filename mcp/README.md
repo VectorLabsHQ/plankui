@@ -118,6 +118,11 @@ The server returns source and setup instructions that your agent can use to add 
 | `get_template` | A template's full page source and the components it is built from |
 | `get_setup` | The tokens, styles and `cn` helper every project needs |
 | `get_theming` | Themes, styles, accents and how to change them |
+| `get_mobile_setup` | PlankUI Mobile (React Native, Expo): install command, provider and rules |
+| `list_mobile_components` | Mobile component slugs, groups and summaries. Filter by group |
+| `get_mobile_component` | A mobile component's imports, usage and props |
+| `list_mobile_screens` | Ready-made mobile screens, such as sign-in, settings, chat and checkout |
+| `get_mobile_screen` | A screen's whole file, its install commands and how to fit it in |
 
 ## How it runs
 

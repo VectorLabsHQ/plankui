@@ -15,7 +15,7 @@ PlankUI Mobile is a set of React Native components for Expo apps. They are impor
 
 ## Finding the API
 - With the PlankUI MCP server (`npx -y @plankui/mcp`): `list_mobile_components`, then `get_mobile_component` for the imports, usage and props of each one you use.
-- For a whole screen (sign-in, onboarding, settings, profile, chat, checkout, wallet, paywall, empty and error states): `list_mobile_screens`, then `get_mobile_screen`. Save the file it returns and change only the copy, the sample data and the placeholder calls.
+- For a whole screen (sign-in, onboarding, settings, profile, chat, checkout, wallet, paywall, empty and error states): `list_mobile_screens`, then `get_mobile_screen`. Save the file it returns and change only the copy, the sample data and the placeholder calls. A screen used unchanged can be imported instead: `import { SettingsScreen } from 'plankui-mobile/screens'` (plankui-mobile 0.4.0 or later; screens with icons need `@plankui/icons-native`).
 - Without the server, read https://plankui.com/docs/mobile and https://plankui.com/docs/mobile/blocks.
 - Do not guess a prop. Read the component's page first.
 

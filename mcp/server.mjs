@@ -131,7 +131,7 @@ const tools = {
     run: ({ slug }) => {
       const s = bySlug(mob.screens, slug);
       if (!s) return `No mobile screen "${slug}". Call list_mobile_screens.`;
-      return `# ${s.name} screen\n\n${s.summary}\n\n## Install\n\n\`\`\`bash\n${mob.install}${s.icons.length ? `\n${mob.iconsInstall}` : ""}\n\`\`\`\n\nThe app root must be wrapped once in <PlankProvider> and <ToastProvider> (get_mobile_setup).\n\n## screens/${s.slug}.tsx\n\n\`\`\`tsx\n${s.source}\`\`\`\n\n## Fitting it in\n\n- Show it from the route or navigator the app already uses.\n- Keep the PlankUI components as they are. Change the copy and sample data, and replace each toast(...) placeholder and comment marked "Replace" with the app's real calls.\n- Components used: ${s.imports.join(", ")}. Fetch any with get_mobile_component.`;
+      return `# ${s.name} screen\n\n${s.summary}\n\n## Install\n\n\`\`\`bash\n${mob.install}${s.icons.length ? `\n${mob.iconsInstall}` : ""}\n\`\`\`\n\nThe app root must be wrapped once in <PlankProvider> and <ToastProvider> (get_mobile_setup).\n\nTo use it unchanged, import it instead of saving the file: import { ${s.slug.replace(/(^|-)(\w)/g, (_, __, c) => c.toUpperCase())}Screen } from "plankui-mobile/screens" (plankui-mobile 0.4.0 or later).\n\n## screens/${s.slug}.tsx\n\n\`\`\`tsx\n${s.source}\`\`\`\n\n## Fitting it in\n\n- Show it from the route or navigator the app already uses.\n- Keep the PlankUI components as they are. Change the copy and sample data, and replace each toast(...) placeholder and comment marked "Replace" with the app's real calls.\n- Components used: ${s.imports.join(", ")}. Fetch any with get_mobile_component.`;
     },
   },
   get_mobile_setup: {

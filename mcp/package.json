@@ -1,6 +1,6 @@
 {
   "name": "@plankui/mcp",
-  "version": "0.1.13",
+  "version": "0.1.14",
   "description": "MCP server for PlankUI: gives Cursor, Claude Code, VS Code, Codex and other AI agents the real source, props and usage of every component, and the PlankUI Mobile (React Native) components and screens.",
   "mcpName": "io.github.VectorLabsHQ/plankui",
   "type": "module",

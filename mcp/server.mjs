@@ -58,7 +58,7 @@ const MOBILE_SETUP = () =>
 const tools = {
   list_components: {
     description: "List every PlankUI component with its slug, category and one-line description. Call this first to see what exists.",
-    inputSchema: { type: "object", properties: { category: { type: "string", description: "Optional: Actions, Forms, Overlays, Feedback, Display, Charts or Navigation." } } },
+    inputSchema: { type: "object", properties: { category: { type: "string", description: "Optional: Actions, Forms, Overlays, Feedback, Display, Charts, Navigation, Blocks, AI or Marketing." } } },
     run: ({ category }) => {
       const list = reg.components.filter((c) => !category || c.category.toLowerCase() === String(category).toLowerCase());
       return list.map((c) => `- ${c.slug} (${c.category}${c.pro ? ", Pro" : ""}): ${c.description}`).join("\n") || "No components in that category.";

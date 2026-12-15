@@ -20,7 +20,7 @@ export function Avatar({ src, alt, fallback, size = "md", status, className, ...
     <span className="relative inline-flex shrink-0">
       <AvatarPrimitive.Root
         className={cn(
-          "relative inline-flex shrink-0 overflow-hidden rounded-full border border-rule bg-paper-3 ring-2 ring-paper",
+          "vx-avatar relative inline-flex shrink-0 overflow-hidden rounded-full border border-rule bg-paper-3 ring-2 ring-paper",
           sizes[size],
           className,
         )}

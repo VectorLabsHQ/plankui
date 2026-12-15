@@ -6,7 +6,7 @@ import { cn } from "@/lib/cn";
 export const Accordion = AccordionPrimitive.Root;
 
 export function AccordionItem({ className, ...props }: React.ComponentProps<typeof AccordionPrimitive.Item>) {
-  return <AccordionPrimitive.Item className={cn("border-b border-rule last:border-b-0", className)} {...props} />;
+  return <AccordionPrimitive.Item className={cn("vx-acc border-b border-rule last:border-b-0", className)} {...props} />;
 }
 
 export function AccordionTrigger({ className, children, ...props }: React.ComponentProps<typeof AccordionPrimitive.Trigger>) {

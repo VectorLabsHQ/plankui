@@ -21,13 +21,13 @@ export function Tooltip({ content, children, side = "top", shortcut, className }
           side={side}
           sideOffset={6}
           className={cn(
-            "vx-pop z-[600] flex items-center gap-2 rounded-input bg-graphite px-2 py-1 text-xs font-medium text-graphite-ink shadow-pop",
+            "vx-pop vx-tip z-[600] flex items-center gap-2 rounded-input bg-graphite px-2 py-1 text-xs font-medium text-graphite-ink shadow-pop",
             className,
           )}
         >
           {content}
-          {shortcut && <span className="font-mono text-graphite-muted">{shortcut}</span>}
-          <TooltipPrimitive.Arrow className="fill-graphite" />
+          {shortcut && <span className="vx-tip-key font-mono text-graphite-muted">{shortcut}</span>}
+          <TooltipPrimitive.Arrow className="vx-tip-arrow fill-graphite" />
         </TooltipPrimitive.Content>
       </TooltipPrimitive.Portal>
     </TooltipPrimitive.Root>

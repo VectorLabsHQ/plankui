@@ -33,7 +33,7 @@ export function ActiveDaysCard({ values = [62, 78, 96, 84, 70, 34, 28], unit = "
             onMouseLeave={() => setHover(null)}
             onFocus={() => setHover(i)}
             onBlur={() => setHover(null)}
-            className="group relative flex h-full flex-1 items-end rounded-[8px] bg-paper-2 focus-visible:outline-2 focus-visible:outline-focus"
+            className="group relative flex h-full flex-1 items-end rounded-[8px] bg-[var(--chart-track,var(--paper-2))] focus-visible:outline-2 focus-visible:outline-focus"
           >
             <span
               className={cn("vx-rise w-full rounded-[8px] transition-colors duration-[var(--dur-micro)]", i === shown ? "bg-accent [background-image:var(--control-on-image)]" : "bg-accent/20 group-hover:bg-accent/35")}

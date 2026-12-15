@@ -5,10 +5,11 @@
  * 3. Themes: [data-theme] tints the palette and sets fonts and the accent.
  * 4. Accent formulas, recomputed wherever a theme or accent is set.
  * 5. Accent presets: [data-accent].
- * 6. Component styles: [data-style] = soft | flat | glass | keycap | brutal. */
+ * 6. Component styles: [data-style] = soft | flat | glass | keycap | brutal. Glass takes data-glass="frost" for its frosted preset. */
 
 /* ───────── 1. Knobs ───────── */
-:root {
+/* Volt is the base: [data-theme="volt"] restores it inside another theme. */
+:root, [data-theme="volt"] {
   --h: 262;
   --c: 0.22;
   --l: 55%;
@@ -24,7 +25,7 @@
 }
 
 /* ───────── 2. Palette ───────── */
-:root {
+:root, [data-theme="volt"] {
   color-scheme: light;
   --paper: oklch(100% 0 0);
   --paper-2: oklch(97% 0 0);
@@ -38,6 +39,11 @@
 
   --glass-edge: oklch(100% 0 0 / 0.65);
   --glass-hi: oklch(100% 0 0 / 0.8);
+  /* Glass rims: how bright the hairline and the lit edge are in this mode. The glass dials scale them. */
+  --glass-edge-a: 0.65;
+  --glass-hi-a: 0.8;
+  /* How dark the scrim behind a glass dialog is in this mode. */
+  --glass-scrim: 40%;
   --sh-a: 0.06;
 
   --wash-l: 96.5%;
@@ -74,7 +80,7 @@
   --chart-5: oklch(70% 0.15 165);
 }
 
-.dark {
+.dark, .dark[data-theme="volt"], .dark [data-theme="volt"] {
   color-scheme: dark;
   --paper: oklch(0% 0 0);
   --paper-2: oklch(15.5% 0 0);
@@ -88,6 +94,9 @@
 
   --glass-edge: oklch(100% 0 0 / 0.13);
   --glass-hi: oklch(100% 0 0 / 0.1);
+  --glass-edge-a: 0.13;
+  --glass-hi-a: 0.1;
+  --glass-scrim: 70%;
   --sh-a: 0.5;
 
   --wash-l: 25%;
@@ -325,9 +334,11 @@
   --key-hover: var(--dark-key-hover, var(--paper-2));
   --elev-key: inset 0 1px 0 oklch(100% 0 0 / var(--soft-hi-a, 0)), 0 1px 2px oklch(0% 0 0 / var(--sh-a));
   --btn-bg: var(--accent);
-  --btn-image: linear-gradient(oklch(calc(var(--l) + 5%) var(--c) var(--h)), oklch(calc(var(--l) - 4%) var(--c) calc(var(--h) + 6)));
-  --btn-border: transparent;
-  --elev-key-accent: inset 0 1px 0 oklch(100% 0 0 / 0.2), 0 1px 2px oklch(0% 0 0 / calc(var(--sh-a) * 1.6));
+  /* A clean fill: a touch lighter at the top, never darker or hue-shifted at the foot, inside a slightly lighter edge. */
+  --btn-image: linear-gradient(oklch(calc(var(--l) + 4%) var(--c) var(--h)), oklch(var(--l) var(--c) var(--h)));
+  --btn-border: oklch(calc(var(--l) + 8%) var(--c) var(--h));
+  --btn-danger-border: transparent; /* the accent edge above is for accent fills only */
+  --elev-key-accent: inset 0 1px 0 oklch(100% 0 0 / 0.24), 0 1px 2px oklch(0% 0 0 / calc(var(--sh-a) * 1.6));
   --elev-key-danger: inset 0 1px 0 oklch(100% 0 0 / 0.2), 0 1px 2px oklch(0% 0 0 / calc(var(--sh-a) * 1.6));
   --elev-key-press: inset 0 1px 2px oklch(0% 0 0 / calc(var(--sh-a) * 2.5));
   --lift: 0px;
@@ -336,23 +347,31 @@
   --tray-border: var(--rule);
   --surface-filter: none;
   --stage: none;
+  /* Chart cards: a white card with a hairline and a soft lift; the chart sits on it, its empty tracks light grey. */
+  --chart-shell: var(--card);
+  --chart-panel: var(--card);
+  --chart-panel-border: transparent;
+  --elev-chart-panel: none;
+  --chart-track: var(--paper-2);
 }
 
 [data-style="flat"],
 :where([data-style="flat"]) :where([data-theme], .dark) {
-  --card: var(--paper);
-  --card-border: var(--rule-2);
+  /* No borders and no shadows: surfaces part by tone alone. Cards are grey on the white page, and what sits
+   * inside them (insets, tiles, menus' rows) goes back to white, so layers alternate white, grey, white. */
+  --card: var(--paper-2);
+  --card-border: transparent;
   --elev-card: none;
-  --inset: var(--paper-2);
-  --pop: var(--pop-c);
-  --pop-border: var(--rule-2);
+  --inset: var(--paper);
+  --pop: var(--paper-2);
+  --pop-border: transparent;
   --elev-pop: none;
-  --field: var(--paper-2);
-  --field-border: var(--field-edge);
+  --field: color-mix(in oklab, var(--ink) 6%, var(--paper-2));
+  --field-border: transparent;
   --elev-field: none;
-  --key-face: var(--dark-key, var(--paper-2));
-  --key-border: var(--dark-key-edge, var(--paper-2));
-  --key-hover: var(--dark-key-hover, var(--paper-2));
+  --key-face: var(--dark-key, var(--paper-3));
+  --key-border: transparent;
+  --key-hover: var(--dark-key-hover, color-mix(in oklab, var(--ink) 6%, var(--paper-3)));
   --elev-key: none;
   --btn-bg: var(--accent);
   --btn-image: none;
@@ -362,42 +381,148 @@
   --elev-key-press: none;
   --lift: 0px;
   --press: 0px;
-  --tray: var(--paper-2);
-  --tray-border: var(--paper-2);
+  --tray: var(--paper-3);
+  --tray-border: transparent;
   --surface-filter: none;
   --stage: none;
+  /* Chart cards: grey with no edge, the chart drawn straight on the grey; tracks, tiles and controls on it turn white (below). */
+  --chart-shell: var(--paper-2);
+  --chart-panel: var(--paper-2);
+  --chart-panel-border: transparent;
+  --elev-chart-panel: none;
+  --chart-track: var(--paper-2);
 }
 
+/* Glass dials, read by both glass presets (liquid, the default, and data-glass="frost"). Set any of them on <html> (or a subtree) to tune the glass:
+ *   --glass-blur       how much the page behind softens (px)
+ *   --glass-fill       how opaque panels are (%)
+ *   --glass-saturate   colour of what shows through (1 is as is)
+ *   --glass-shine      strength of the lit edge (0 to 1.5)
+ *   --glass-angle      where the light comes from (0deg is straight above)
+ *   --glass-shade      the darker edge opposite the light (0 to 1)
+ *   --glass-hairline   strength of the outline (0 to 1.5)
+ *   --glass-bezel      width of the soft light inside the edge (px)
+ *   --glass-brightness lightens or darkens what shows through (1 is as is)
+ *   --glass-tint       how much of the tint colours the panes (%)
+ *   --glass-tint-c     the tint colour (the accent if unset)
+ *   --glass-hover      how strong the hover wash on glass is (%), --glass-hover-c its colour (the text colour if unset)
+ *   --glass-scrim      how dark the scrim behind a dialog is (%), --glass-scrim-c its colour (black if unset)
+ *   --glass-profile    corner shape of glass surfaces: round or squircle (browsers without corner-shape keep round)
+ * Each style sets its own starting values; the rules below only read them. */
+[data-style="glass"] {
+  --glass-blur: 10px;
+  --glass-fill: 28%;
+  --glass-saturate: 2;
+  --glass-shine: 1;
+  --glass-angle: 0deg;
+  --glass-shade: 0;
+  --glass-hairline: 1;
+  --glass-bezel: 18px;
+  --glass-brightness: 1.04;
+  --glass-tint: 0%;
+  --glass-hover: 9%;
+}
+/* data-glass="frost": the frosted preset of glass, on the same element as data-style or above it. */
+[data-style="glass"][data-glass="frost"],
+[data-glass="frost"] [data-style="glass"] {
+  --glass-blur: 28px;
+  --glass-fill: 62%;
+  --glass-saturate: 1.3;
+  --glass-shine: 0.55;
+  --glass-angle: 0deg;
+  --glass-shade: 0;
+  --glass-hairline: 0.75;
+  --glass-bezel: 0px;
+  --glass-brightness: 1;
+  --glass-tint: 0%;
+}
+/* data-glass="clear": the clear preset, thin panes that barely blur, with a strong rim. */
+[data-style="glass"][data-glass="clear"],
+[data-glass="clear"] [data-style="glass"] {
+  --glass-blur: 3px;
+  --glass-fill: 12%;
+  --glass-saturate: 1.6;
+  --glass-shine: 1.25;
+  --glass-angle: 0deg;
+  --glass-shade: 0.2;
+  --glass-hairline: 1.2;
+  --glass-bezel: 24px;
+  --glass-brightness: 1.06;
+  --glass-tint: 0%;
+  /* Popups stay dense even on thin panes: their text lands on whatever is behind. */
+  --glass-pop-boost: 72%;
+}
+:is([data-style="glass"][data-glass="clear"], [data-glass="clear"] [data-style="glass"]) .vx-pop { -webkit-backdrop-filter: blur(18px) saturate(var(--glass-saturate)); backdrop-filter: blur(18px) saturate(var(--glass-saturate)); }
 [data-style="glass"],
 :where([data-style="glass"]) :where([data-theme], .dark) {
-  --card: color-mix(in oklab, var(--paper) 42%, transparent);
-  --card-border: var(--glass-edge);
-  --elev-card: inset 0 1px 0 var(--glass-hi), 0 10px 40px -14px oklch(0% 0 0 / calc(var(--sh-a) * 4));
-  --inset: color-mix(in oklab, var(--paper) 55%, transparent);
-  --pop: color-mix(in oklab, var(--pop-c) 66%, transparent);
-  --pop-border: var(--glass-edge);
-  --elev-pop: inset 0 1px 0 var(--glass-hi), 0 18px 48px -14px oklch(0% 0 0 / calc(var(--sh-a) * 5));
-  --field: color-mix(in oklab, var(--paper) 40%, transparent);
-  --field-border: var(--glass-edge);
-  --elev-field: inset 0 1px 3px oklch(0% 0 0 / var(--sh-a));
-  --key-face: color-mix(in oklab, var(--paper) 38%, transparent);
-  --key-border: var(--glass-edge);
-  --elev-key: inset 0 1px 0 var(--glass-hi), 0 4px 14px -6px oklch(0% 0 0 / calc(var(--sh-a) * 3));
-  --btn-bg: transparent;
-  --btn-image: linear-gradient(oklch(calc(var(--l) + 8%) var(--c) var(--h) / 0.85), oklch(var(--l) var(--c) var(--h) / 0.9));
-  --btn-border: oklch(100% 0 0 / 0.28);
-  --elev-key-accent: inset 0 1px 0 oklch(100% 0 0 / 0.4), 0 6px 18px -6px oklch(var(--l) var(--c) var(--h) / 0.65);
-  --elev-key-danger: inset 0 1px 0 oklch(100% 0 0 / 0.4), 0 6px 18px -6px oklch(57% 0.2 27 / 0.6);
-  --elev-key-press: inset 0 2px 6px oklch(0% 0 0 / calc(var(--sh-a) * 2));
+  /* The lit edge sits on the side the light comes from, the shade on the side opposite. */
+  --glass-x: calc(sin(var(--glass-angle)) * 1px);
+  --glass-y: calc(cos(var(--glass-angle)) * 1px);
+  --glass-rim:
+    inset var(--glass-x) var(--glass-y) 0 oklch(100% 0 0 / calc(var(--glass-hi-a) * var(--glass-shine))),
+    inset calc(var(--glass-x) * -1) calc(var(--glass-y) * -1) 1px oklch(0% 0 0 / calc(var(--glass-shade) * 0.35)),
+    inset 0 0 var(--glass-bezel) oklch(100% 0 0 / calc(0.06 * var(--glass-shine)));
+  /* The page colour each pane is mixed from, with the accent's share of it. */
+  --glass-paper: color-mix(in oklab, var(--glass-tint-c, var(--accent)) var(--glass-tint), var(--paper));
+  --glass-paper-2: color-mix(in oklab, var(--glass-tint-c, var(--accent)) var(--glass-tint), var(--paper-2));
+  --glass-line: oklch(100% 0 0 / calc(var(--glass-edge-a) * var(--glass-hairline)));
+  --card-border: var(--glass-line);
+  --pop-border: var(--glass-line);
+  --field-border: var(--glass-line);
+  --key-border: var(--glass-line);
+  --tray-border: var(--glass-line);
+  --surface-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate)) brightness(var(--glass-brightness));
   --lift: 0px;
   --press: 0.5px;
-  --tray: color-mix(in oklab, var(--paper) 30%, transparent);
-  --tray-border: var(--glass-edge);
-  --surface-filter: blur(22px) saturate(1.8);
-  /* One soft wash of the accent on the page colour: enough behind the glass to show the frost, no rainbow. */
+  --elev-key-press: inset 0 2px 6px oklch(0% 0 0 / calc(var(--sh-a) * 2));
+  /* One soft wash of the accent on the page colour: enough behind the glass to show it, no rainbow. */
   --stage:
-    radial-gradient(60% 80% at 25% 15%, color-mix(in oklab, var(--accent) 22%, transparent), transparent 70%),
-    linear-gradient(160deg, color-mix(in oklab, var(--paper) 94%, var(--accent)), var(--paper-2));
+    radial-gradient(60% 80% at 25% 15%, color-mix(in oklab, var(--accent) 22%, transparent), transparent 70%), /* taste-skill-ignore */
+    linear-gradient(160deg, color-mix(in oklab, var(--paper) 94%, var(--accent)), var(--paper-2)); /* taste-skill-ignore */
+}
+
+/* Glass, its liquid preset (the default): clear panes, a lit rim and a faint light along the inside, glassy accent keys. */
+[data-style="glass"],
+:where([data-style="glass"]) :where([data-theme], .dark) {
+  --card: color-mix(in oklab, var(--glass-paper) var(--glass-fill), transparent);
+  --elev-card: var(--glass-rim), 0 10px 40px -14px oklch(0% 0 0 / calc(var(--sh-a) * 4));
+  --inset: color-mix(in oklab, var(--glass-paper) calc(var(--glass-fill) + 12%), transparent);
+  --pop: color-mix(in oklab, var(--pop-c) calc(var(--glass-fill) + var(--glass-pop-boost, 38%)), transparent);
+  --elev-pop: var(--glass-rim), 0 18px 48px -14px oklch(0% 0 0 / calc(var(--sh-a) * 5));
+  --field: color-mix(in oklab, var(--glass-paper) var(--glass-fill), transparent);
+  --elev-field: inset 0 1px 3px oklch(0% 0 0 / var(--sh-a));
+  --key-face: color-mix(in oklab, var(--glass-paper) var(--glass-fill), transparent);
+  --elev-key: var(--glass-rim), 0 4px 14px -6px oklch(0% 0 0 / calc(var(--sh-a) * 3));
+  /* Accent keys are a solid fill, not a tinted lens: a brand button looks the same on any backdrop. */
+  --btn-bg: oklch(var(--l) var(--c) var(--h));
+  --btn-image: none;
+  --btn-border: oklch(100% 0 0 / 0.28);
+  --btn-danger-border: oklch(100% 0 0 / 0.28);
+  --elev-key-accent: inset var(--glass-x) var(--glass-y) 0 oklch(100% 0 0 / calc(0.4 * var(--glass-shine))), 0 6px 18px -6px oklch(var(--l) var(--c) var(--h) / 0.65);
+  --elev-key-danger: inset var(--glass-x) var(--glass-y) 0 oklch(100% 0 0 / calc(0.4 * var(--glass-shine))), 0 6px 18px -6px oklch(57% 0.2 27 / 0.6);
+  --tray: color-mix(in oklab, var(--glass-paper) calc(var(--glass-fill) - 8%), transparent);
+}
+
+/* The frosted preset: dense, heavily blurred panes with a soft hairline; accent keys are frosted tints of the accent. */
+[data-style="glass"][data-glass="frost"],
+[data-glass="frost"] [data-style="glass"],
+:where([data-style="glass"][data-glass="frost"], [data-glass="frost"] [data-style="glass"]) :where([data-theme], .dark) {
+  --card: color-mix(in oklab, var(--glass-paper) var(--glass-fill), transparent);
+  --elev-card: var(--glass-rim), 0 12px 32px -16px oklch(0% 0 0 / calc(var(--sh-a) * 3));
+  --inset: color-mix(in oklab, var(--glass-paper-2) calc(var(--glass-fill) + 8%), transparent);
+  --pop: color-mix(in oklab, var(--pop-c) calc(var(--glass-fill) + 16%), transparent);
+  --elev-pop: var(--glass-rim), 0 18px 40px -16px oklch(0% 0 0 / calc(var(--sh-a) * 4));
+  --field: color-mix(in oklab, var(--glass-paper-2) var(--glass-fill), transparent);
+  --elev-field: none;
+  --key-face: color-mix(in oklab, var(--glass-paper-2) var(--glass-fill), transparent);
+  --elev-key: var(--glass-rim), 0 2px 8px -4px oklch(0% 0 0 / calc(var(--sh-a) * 2));
+  --btn-bg: oklch(var(--l) var(--c) var(--h) / 0.68);
+  --btn-image: none;
+  --btn-border: oklch(calc(var(--l) + 14%) var(--c) var(--h) / 0.55);
+  --btn-danger-border: oklch(70% 0.17 27 / 0.55);
+  --elev-key-accent: inset var(--glass-x) var(--glass-y) 0 oklch(100% 0 0 / calc(0.4 * var(--glass-shine))), 0 4px 14px -6px oklch(var(--l) var(--c) var(--h) / 0.5);
+  --elev-key-danger: inset var(--glass-x) var(--glass-y) 0 oklch(100% 0 0 / calc(0.4 * var(--glass-shine))), 0 4px 14px -6px oklch(57% 0.2 27 / 0.45);
+  --tray: color-mix(in oklab, var(--glass-paper-2) calc(var(--glass-fill) - 7%), transparent);
 }
 
 [data-style="keycap"],
@@ -418,6 +543,7 @@
   --btn-bg: var(--accent);
   --btn-image: none;
   --btn-border: var(--accent-edge);
+  --btn-danger-border: var(--accent-edge);
   --elev-key-accent: 0 2px 0 0 var(--accent-edge), 0 5px 8px -5px oklch(30% 0.12 var(--h) / 0.45), inset 0 1px 0 oklch(100% 0 0 / 0.22);
   --elev-key-danger: 0 2px 0 0 var(--danger-edge), 0 5px 8px -5px oklch(30% 0.12 27 / 0.45), inset 0 1px 0 oklch(100% 0 0 / 0.22);
   --elev-key-press: inset 0 1px 2px oklch(0% 0 0 / calc(var(--sh-a) * 2.5));
@@ -447,6 +573,7 @@
   --btn-bg: var(--accent);
   --btn-image: none;
   --btn-border: var(--ink);
+  --btn-danger-border: var(--ink);
   --elev-key-accent: 3px 3px 0 0 var(--ink);
   --elev-key-danger: 3px 3px 0 0 var(--ink);
   --elev-key-press: 0 0 0 0 var(--ink);
@@ -486,13 +613,14 @@
 :root:not([data-style]),
 [data-style="soft"],
 :where([data-style="soft"]) :where([data-theme], .dark) {
-  --field: var(--field-soft);
-  --field-border: transparent;
-  --elev-field: none;
-  --field-hover: var(--field-soft-hover);
-  --field-hover-border: transparent;
-  --field-focus-border: transparent;
-  --field-focus-ring: inset 0 0 0 2px var(--accent);
+  /* Soft draws its edges: white fields with a hairline and a 1px shadow, the accent edge and ring on focus. */
+  --field: var(--raised);
+  --field-border: var(--rule-2);
+  --elev-field: 0 1px 2px oklch(0% 0 0 / var(--sh-a));
+  --field-hover: var(--raised);
+  --field-hover-border: color-mix(in oklab, var(--rule-2), var(--field-edge) 40%);
+  --field-focus-border: var(--accent);
+  --field-focus-ring: 0 0 0 3px var(--ring), 0 1px 2px oklch(0% 0 0 / var(--sh-a));
   --control: var(--raised);
   --control-border: var(--rule-2);
   --elev-control: 0 1px 2px oklch(0% 0 0 / var(--sh-a));
@@ -525,6 +653,39 @@
   --float-border: var(--tray-border);
   --pill-radius: var(--radius-input);
 }
+[data-style="flat"], :where([data-style="flat"]) :where([data-theme], .dark) {
+  --field-hover: color-mix(in oklab, var(--ink) 9%, var(--paper-2));
+  --field-hover-border: transparent;
+  --field-focus-border: transparent;
+  --field-focus-ring: inset 0 0 0 2px var(--accent);
+  --track-off: var(--paper-3);
+  --float-border: transparent;
+}
+/* Flat alternates by depth: inside a grey card, fields, keys and cards turn white; one level further, grey again.
+ * Counted from the nearest style root, so a flat preview inside another style starts at its own top. */
+@scope ([data-style="flat"]) to ([data-style]) {
+  :where(.bg-card, .bg-inset, [data-surface]) > * {
+    --card: var(--paper);
+    --chart-track: var(--paper);
+    --field: var(--paper);
+    --field-hover: color-mix(in oklab, var(--ink) 3%, var(--paper));
+    --key-face: var(--paper);
+    --key-hover: color-mix(in oklab, var(--ink) 4%, var(--paper));
+    --track-off: var(--paper-3);
+  }
+  :where(.bg-card, .bg-inset, [data-surface]) :where(.bg-card, .bg-inset, [data-surface]) > * {
+    --card: var(--paper-2);
+    --chart-track: var(--paper-3);
+    --field: color-mix(in oklab, var(--ink) 6%, var(--paper-2));
+    --field-hover: color-mix(in oklab, var(--ink) 9%, var(--paper-2));
+    --key-face: var(--paper-3);
+    --key-hover: color-mix(in oklab, var(--ink) 6%, var(--paper-3));
+  }
+  /* Trays and switch tracks stay grey at every depth, so the pill or thumb in them is white (a lighter grey in dark). */
+  :where(.bg-tray, [role="switch"]) > * {
+    --key-face: var(--dark-key, var(--paper));
+  }
+}
 [data-style="keycap"], :where([data-style="keycap"]) :where([data-theme], .dark) {
   --control-on-image: var(--control-on-soft);
   --elev-control-on: inset 0 1px 0 oklch(100% 0 0 / 0.25), 0 1px 0 var(--accent-edge);
@@ -551,13 +712,13 @@
 
 /* Chart colour, per style. Each series blends from a neighbouring hue (shifted by --chart-shift degrees and
  * lifted by --chart-lift) into its own colour, and areas fade down from --chart-area-a.
- * Soft and Keycap: a gentle blend. Glass: a wider, brighter blend. Flat: solid colour, light wash. Brutal: solid, no wash. */
+ * Soft and Keycap: a gentle blend. Glass: a wider, brighter blend. Flat: solid colour, a fuller wash. Brutal: solid, no wash. */
 :root,
 [data-style="soft"], :where([data-style="soft"]) :where([data-theme], .dark),
 [data-style="keycap"], :where([data-style="keycap"]) :where([data-theme], .dark) {
-  --chart-shift: -50;
-  --chart-lift: 0.08;
-  --chart-area-a: 0.34;
+  --chart-shift: -60;
+  --chart-lift: 0.1;
+  --chart-area-a: 0.38;
 }
 [data-style="glass"], :where([data-style="glass"]) :where([data-theme], .dark) {
   --chart-shift: -70;
@@ -567,7 +728,7 @@
 [data-style="flat"], :where([data-style="flat"]) :where([data-theme], .dark) {
   --chart-shift: 0;
   --chart-lift: 0;
-  --chart-area-a: 0.14;
+  --chart-area-a: 0.24;
 }
 [data-style="brutal"], :where([data-style="brutal"]) :where([data-theme], .dark) {
   --chart-shift: 0;
@@ -581,9 +742,10 @@
 
 /* ───────── 8. Brand ─────────
  * The PlankUI mark on the site takes the visitor's accent: planks in the accent's ink on an accent tile.
- * Files outside the site (favicon, badges, social card) keep the fixed blue below. */
-:root {
-  --brand-blue: oklch(56% 0.22 263);
+ * Files outside the site (favicon, badges, social card) keep the fixed blue below. Declared on every theme
+ * and accent scope so the mark recomputes from the nearest accent, not :root's. */
+:root { --brand-blue: oklch(56% 0.22 263); }
+:root, [data-theme], [data-accent] {
   --brand-tile: var(--accent, var(--brand-blue));
   --brand-plank: var(--accent-ink, oklch(100% 0 0));
 }

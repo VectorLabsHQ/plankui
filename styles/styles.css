@@ -1,7 +1,7 @@
 /* PlankUI base styles, v0.1.0. Import this once; it imports Tailwind and tokens.css. */
 @import "tailwindcss";
 @import "./tokens.css";
-@import "./icons/motion.css";
+@import "@plankui/icons/motion.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -95,16 +95,45 @@ body {
   -webkit-font-smoothing: antialiased;
   caret-color: var(--accent);
 }
-/* Glass needs something to frost: a faint glow of the accent and two chart colours behind the page and the previews. */
-html[data-style="glass"] body,
-:is([data-style="glass"] .vx-stage, .vx-stage[data-style="glass"]) {
+@scope ([data-style="glass"]) to ([data-style]:not([data-style="glass"])) {
+/* Glass needs something to frost: a faint glow of the accent and two chart colours behind the previews (never the page). */
+.vx-stage:is(:scope, :scope *) {
   background:
     radial-gradient(55% 45% at 8% 0%, color-mix(in oklab, var(--accent) var(--glass-glow, 16%), transparent), transparent 70%),
     radial-gradient(45% 40% at 96% 12%, color-mix(in oklab, var(--chart-3) var(--glass-glow, 16%), transparent), transparent 70%),
     radial-gradient(50% 45% at 50% 100%, color-mix(in oklab, var(--chart-2) calc(var(--glass-glow, 16%) * 0.8), transparent), transparent 70%),
     var(--paper);
 }
-html[data-style="glass"] body { background-attachment: fixed; }
+/* Backdrops for glass previews (.vx-stage only, never the page), picked in the theme editor. */
+html[data-backdrop="aurora"] .vx-stage:is(:scope, :scope *) {
+  background: /* taste-skill-ignore */
+    radial-gradient(40% 50% at 15% 10%, color-mix(in oklab, var(--accent) 55%, transparent), transparent 70%), /* taste-skill-ignore */
+    radial-gradient(35% 45% at 85% 20%, color-mix(in oklab, var(--chart-3) 50%, transparent), transparent 70%), /* taste-skill-ignore */
+    radial-gradient(45% 50% at 55% 90%, color-mix(in oklab, var(--chart-2) 45%, transparent), transparent 70%), /* taste-skill-ignore */
+    var(--paper);
+}
+html[data-backdrop="beams"] .vx-stage:is(:scope, :scope *) {
+  background: /* taste-skill-ignore */
+    linear-gradient(90deg, transparent 18%, color-mix(in oklab, var(--accent) 45%, transparent) 21%, transparent 24%, /* taste-skill-ignore */
+      transparent 46%, color-mix(in oklab, var(--chart-3) 40%, transparent) 49%, transparent 52%,
+      transparent 72%, color-mix(in oklab, var(--chart-2) 40%, transparent) 76%, transparent 80%),
+    var(--paper);
+}
+/* The photo sits under a soft scrim of the page colour, so text that sits straight on it still reads. */
+html[data-backdrop="photo"] .vx-stage:is(:scope, :scope *) {
+  --scrim: linear-gradient(color-mix(in oklab, var(--paper) 32%, transparent), color-mix(in oklab, var(--paper) 32%, transparent)); /* taste-skill-ignore */
+  background: var(--scrim), url("/backdrops/waves-light.webp") center / cover, var(--paper-2);
+}
+html.dark[data-backdrop="photo"] .vx-stage:is(:scope, :scope *) { background-image: var(--scrim), url("/backdrops/waves-dark.webp"); }
+html[data-backdrop="grid"] .vx-stage:is(:scope, :scope *) {
+  background: /* taste-skill-ignore */
+    linear-gradient(color-mix(in oklab, var(--ink) 14%, transparent) 1px, transparent 1px) 0 0 / 32px 32px, /* taste-skill-ignore */
+    linear-gradient(90deg, color-mix(in oklab, var(--ink) 14%, transparent) 1px, transparent 1px) 0 0 / 32px 32px, /* taste-skill-ignore */
+    radial-gradient(40% 50% at 30% 30%, color-mix(in oklab, var(--accent) 40%, transparent), transparent 70%), /* taste-skill-ignore */
+    var(--paper);
+}
+html[data-backdrop="plain"] .vx-stage:is(:scope, :scope *) { background: var(--paper); }
+}
 .dark { --glass-glow: 24%; }
 ::selection { background: color-mix(in oklab, var(--accent) 22%, transparent); color: var(--ink); }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
@@ -134,10 +163,31 @@ code, kbd, pre { font-family: var(--ff-code); }
 /* Radix enter/exit motion: opacity and transform only */
 @keyframes vx-pop-in { from { opacity: 0; transform: translateY(-4px) scale(0.98); } }
 @keyframes vx-pop-out { to { opacity: 0; transform: translateY(-4px) scale(0.98); } }
+/* The landing heroes' ground (src/site/hero-shader.tsx): the picked theme's accent as a soft glow at the top
+   centre and two fainter ones at the corners, over the raised surface fading into the page. */
+.vx-hero-shader {
+  position: absolute; inset: 0 0 auto; z-index: -10; height: 820px; pointer-events: none;
+  background:
+    radial-gradient(50% 55% at 50% -8%, color-mix(in oklch, var(--accent) 22%, transparent), transparent 70%),
+    radial-gradient(30% 40% at 18% 10%, color-mix(in oklch, var(--accent) 9%, transparent), transparent 70%),
+    radial-gradient(30% 40% at 82% 10%, color-mix(in oklch, var(--accent) 9%, transparent), transparent 70%),
+    linear-gradient(to bottom, var(--paper-2), var(--paper));
+  mask-image: linear-gradient(to bottom, #000 60%, transparent);
+}
+/* The footer's big name: the ink at low strength fading to nothing at its foot, so it reads in every theme and mode. */
+.vx-footer-name {
+  color: transparent;
+  background: linear-gradient(to bottom, color-mix(in oklch, var(--ink) 14%, transparent) 30%, transparent 92%);
+  -webkit-background-clip: text; background-clip: text;
+}
+/* Set by the site after a click or tap (src/main.tsx): no focus outline then; the keyboard brings it back. */
+html[data-input="pointer"] :focus-visible { outline: none; }
 @keyframes vx-fade-in { from { opacity: 0; } }
 @keyframes vx-fade-out { to { opacity: 0; } }
-@keyframes vx-dialog-in { from { opacity: 0; transform: translate(-50%, -48%) scale(0.97); } }
-@keyframes vx-dialog-out { to { opacity: 0; transform: translate(-50%, -48%) scale(0.97); } }
+/* Centring is the dialog's own translate property (Tailwind's -translate-1/2), so these move it only by a small rise and scale:
+   a translate(-50%, …) here would add to it and the dialog would fly in from the top left. */
+@keyframes vx-dialog-in { from { opacity: 0; transform: translateY(2%) scale(0.97); } }
+@keyframes vx-dialog-out { to { opacity: 0; transform: translateY(2%) scale(0.97); } }
 @keyframes vx-toast-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
 @keyframes vx-spin { to { transform: rotate(360deg); } }
 @keyframes vx-shimmer { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
@@ -233,8 +283,80 @@ code, kbd, pre { font-family: var(--ff-code); }
 
 /* Component style hooks */
 .vx-glass { -webkit-backdrop-filter: var(--surface-filter); backdrop-filter: var(--surface-filter); }
-[data-style="glass"] .vx-stage, .vx-stage[data-style="glass"] { background-image: var(--stage); }
 
+@scope ([data-style="glass"]) to ([data-style]:not([data-style="glass"])) {
+/* Glass, per component. One surface per control is glass; what sits on it is flat, because a lens inside a lens
+ * only bends its parent's tint. Controls that hold a value (checked, on, filled) are solid accent. */
+.vx-glass { --paper-3: color-mix(in oklab, var(--glass-hover-c, var(--ink)) var(--glass-hover, 9%), transparent); }
+/* Profile: the corner shape of glass surfaces (pills stay round). */
+:is(.vx-glass, .vx-pop):not(.rounded-full) { corner-shape: var(--glass-profile, round); }
+/* Loose text on a glass preview (labels, captions, notes with no surface) takes the stronger ink. */
+.vx-stage:is(:scope, :scope *) { --muted: var(--ink-2); text-shadow: 0 0 2px var(--paper), 0 0 8px color-mix(in oklab, var(--paper) 70%, transparent); }
+.vx-stage:is(:scope, :scope *) :is(button, [role="switch"], [class*="bg-accent"], .bg-danger, .bg-success, .bg-warning) { text-shadow: none; }
+/* Every panel drawn with the page colours (a list, figure, well or card) is a glass pane... */
+:is(.bg-paper, .bg-paper-2, .bg-raised):is(.border, [class*="rounded-card"], [class*="rounded-panel"], [class*="rounded-tile"], [class*="rounded-input"]):not(:is(.vx-glass, .bg-card, .bg-tray, .bg-pop, .bg-paper, .bg-paper-2, .bg-raised) *),
+/* A preview is its own root, even when the page around it is glass. */
+.vx-stage:is(:scope, :scope *) :is(.bg-paper, .bg-paper-2, .bg-raised):is(.border, [class*="rounded-card"], [class*="rounded-panel"], [class*="rounded-tile"], [class*="rounded-input"]):not(.vx-stage :is(.vx-glass, .bg-card, .bg-tray, .bg-pop, .bg-paper, .bg-paper-2, .bg-raised) *) {
+  -webkit-backdrop-filter: var(--surface-filter); backdrop-filter: var(--surface-filter);
+  border-color: var(--glass-line);
+  /* Denser than a bare card: these panes carry lists and labels. */
+  background-color: color-mix(in oklab, var(--glass-paper) calc(var(--glass-fill) + 22%), transparent);
+  box-shadow: var(--glass-rim), var(--elev-card);
+}
+/* Card and tray colours drawn without the glass class still get the blur. */
+:is(.bg-card, .bg-tray):not(.vx-glass, :has(> .vx-pill), .vx-glass *),
+.vx-stage:is(:scope, :scope *) :is(.bg-card, .bg-tray):not(.vx-glass, :has(> .vx-pill), .vx-stage .vx-glass *) { -webkit-backdrop-filter: var(--surface-filter); backdrop-filter: var(--surface-filter); }
+/* Tinted panels (alerts) are glass panes that keep a little of their tone. */
+:is(.bg-success-wash, .bg-warning-wash, .bg-danger-wash).border:not(.vx-glass *), .vx-stage:is(:scope, :scope *) :is(.bg-success-wash, .bg-warning-wash, .bg-danger-wash).border:not(.vx-stage .vx-glass *) {
+  -webkit-backdrop-filter: var(--surface-filter); backdrop-filter: var(--surface-filter);
+  border-color: var(--glass-line);
+  box-shadow: var(--glass-rim), var(--elev-card);
+}
+.bg-success-wash.border:not(.vx-glass *), .vx-stage:is(:scope, :scope *) .bg-success-wash.border:not(.vx-stage .vx-glass *) { background-color: color-mix(in oklab, var(--success-wash) 72%, transparent); }
+.bg-warning-wash.border:not(.vx-glass *), .vx-stage:is(:scope, :scope *) .bg-warning-wash.border:not(.vx-stage .vx-glass *) { background-color: color-mix(in oklab, var(--warning-wash) 72%, transparent); }
+.bg-danger-wash.border:not(.vx-glass *), .vx-stage:is(:scope, :scope *) .bg-danger-wash.border:not(.vx-stage .vx-glass *) { background-color: color-mix(in oklab, var(--danger-wash) 72%, transparent); }
+/* ...and anything solid on a glass pane is a flat wash, never a second pane. */
+:is(.vx-glass, .bg-card, .bg-tray, .bg-pop, .bg-paper, .bg-paper-2, .bg-raised) :is(.bg-paper, .bg-paper-2, .bg-raised) { background-color: color-mix(in oklab, var(--ink) 5%, transparent); }
+/* Nothing on a strip or a popup is a second lens. */
+:is(.bg-tray, .vx-pop) .vx-glass { -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* Toggle group, toolbar, menubar: one strip, flat items; on is a solid accent pill, an open menu a wash. */
+.bg-tray:not(:has(> .vx-pill)) :is(button, [role="button"], [role="radio"]) { border-color: transparent; background-color: transparent; box-shadow: none; color: var(--ink-2); }
+.bg-tray:not(:has(> .vx-pill)) [data-state="on"] { background-color: var(--accent); color: var(--accent-ink); }
+.bg-tray [data-state="open"] { background-color: var(--accent-wash); color: var(--accent-wash-ink); }
+/* Segmented and tabs: the sliding pill is the glass, the strip a faint groove under it. */
+.bg-tray:has(> .vx-pill) { -webkit-backdrop-filter: none; backdrop-filter: none; border-color: transparent; background-color: color-mix(in oklab, var(--ink) 7%, transparent); }
+.bg-tray:has(> .vx-pill) > :not(.vx-pill) { color: var(--ink-2); }
+.vx-pill { -webkit-backdrop-filter: var(--surface-filter); backdrop-filter: var(--surface-filter); border: 1px solid var(--glass-line); background-color: color-mix(in oklab, var(--glass-paper) calc(var(--glass-fill) + 24%), transparent); box-shadow: var(--elev-key); }
+/* Switch and slider: flat track, accent when on; the thumb a solid white knob that reads on any backdrop. */
+:is([role="switch"] > span, [role="slider"]) { background-color: oklch(99% 0 0); background-image: none; }
+/* Progress: the track is the glass, the fill solid accent. */
+[role="progressbar"] { -webkit-backdrop-filter: var(--surface-filter); backdrop-filter: var(--surface-filter); background-color: color-mix(in oklab, var(--glass-paper) var(--glass-fill), transparent); box-shadow: var(--glass-rim), inset 0 0 0 1px var(--glass-line); }
+/* OTP: a filled slot takes a light accent tint so the glass still shows. */
+.vx-glass.size-11:not(:empty) { background-color: color-mix(in oklab, var(--accent) 22%, var(--field)); }
+/* Separator: a cut into the surface, a dim line over a lit one. Menus keep the dim line alone. */
+:not(.vx-pop) > .bg-rule.h-px { background-color: oklch(0% 0 0 / 0.14); box-shadow: 0 1px 0 oklch(100% 0 0 / calc(var(--glass-hi-a) * 0.5)); }
+:not(.vx-pop) > .bg-rule.w-px { background-color: oklch(0% 0 0 / 0.14); box-shadow: 1px 0 0 oklch(100% 0 0 / calc(var(--glass-hi-a) * 0.5)); }
+/* Hover card lands over text you are reading: a denser body. */
+.vx-read { background-color: color-mix(in oklab, var(--pop-c) 90%, transparent); }
+/* Tooltip: a glass chip with the densest body of all, so small text reads over anything. No tail: it can't carry the rim. */
+.vx-tip { -webkit-backdrop-filter: var(--surface-filter); backdrop-filter: var(--surface-filter); border: 1px solid var(--glass-line); background-color: color-mix(in oklab, var(--pop-c) 92%, transparent); color: var(--ink); box-shadow: var(--glass-rim), var(--elev-pop); }
+.vx-tip-key { color: var(--muted); }
+.vx-tip-arrow { visibility: hidden; }
+/* Toasts: each its own pane in a spaced column, denser than a popup because it lands on whatever is under it. */
+.vx-toast { background-color: color-mix(in oklab, var(--pop-c) 93%, transparent); box-shadow: var(--glass-rim), var(--elev-pop); }
+:has(> .vx-toast) { gap: 10px; }
+/* Accordion: each item is its own pane. */
+.vx-acc { -webkit-backdrop-filter: var(--surface-filter); backdrop-filter: var(--surface-filter); margin-bottom: 8px; padding-inline: 16px; border: 1px solid var(--card-border); border-radius: var(--radius-card); background-color: var(--card); box-shadow: var(--elev-card); }
+.vx-acc:last-child { margin-bottom: 0; border-bottom-width: 1px; }
+/* Avatar: a porthole, the photo inset so a ring of glass shows. Overlapping avatars drop the lens. */
+.vx-avatar { -webkit-backdrop-filter: var(--surface-filter); backdrop-filter: var(--surface-filter); padding: 3px; border-color: var(--glass-line); background-color: color-mix(in oklab, var(--glass-paper) var(--glass-fill), transparent); box-shadow: var(--glass-rim); }
+.vx-avatar > img { border-radius: 9999px; }
+.-space-x-2 .vx-avatar { -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* Dialogs and drawers sit on a softer, more blurred scrim. */
+.fixed.inset-0.bg-overlay { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); background-color: color-mix(in oklab, var(--glass-scrim-c, oklch(0% 0 0)) var(--glass-scrim), transparent); }
+.vx-stage:is(:scope, :scope *) { background-image: var(--stage); }
+
+}
 /* Moving columns: transform only, paused on hover, still under reduced motion */
 @keyframes vx-marquee-up { to { transform: translateY(-50%); } }
 @keyframes vx-marquee-down { from { transform: translateY(-50%); } to { transform: translateY(0); } }
@@ -301,6 +423,9 @@ code, kbd, pre { font-family: var(--ff-code); }
     radial-gradient(22% 38% at 66% 8%, oklch(86% 0.1 200 / 0.6), transparent 70%),
     radial-gradient(20% 34% at 90% 4%, oklch(85% 0.12 300 / 0.55), transparent 70%);
 }
+
+/* Site chrome is neutral ink: its primary buttons are solid ink, not the soft style's hue gradient. Previews set their own. */
+#root { --btn-image: none; --btn-border: var(--ink); }
 
 /* Radius scales recomputed inside scoped themes */
 [data-theme], [style*="--radius-factor"] {
@@ -422,3 +547,14 @@ code, kbd, pre { font-family: var(--ff-code); }
    body into its own scroll box, and sticky elements (the docs sidebar, the top bar) jump to the top of the page.
    `clip` keeps body from becoming a scroll box; the lock still blocks wheel and touch scrolling. */
 html body[data-scroll-locked] { overflow: clip !important; margin-right: 0 !important; padding-right: 0 !important; }
+
+
+/* Blog covers (src/site/blog.tsx): the raised surface with a faint wash of the accent from the top. */
+.vx-blog-cover {
+  background: radial-gradient(80% 90% at 50% 0%, color-mix(in oklch, var(--accent) 16%, transparent), transparent 70%), var(--paper-2);
+}
+
+/* The theme editor docks on the right; on wide screens the page makes room instead of hiding under it. */
+@media (min-width: 1280px) {
+  html.vx-editor-open body { padding-right: 380px; }
+}

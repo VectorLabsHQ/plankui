@@ -26,7 +26,7 @@ export function ChartCard({ title, value, delta, invert, caption, action, footer
   const good = delta === undefined ? undefined : invert ? delta < 0 : delta >= 0;
   const Trend = delta !== undefined && delta < 0 ? TrendingDownIcon : TrendingUpIcon;
   return (
-    <section aria-label={title} className={cn("flex min-w-0 flex-col text-ink", flat ? "gap-4" : "vx-glass gap-2 rounded-panel border border-card-border bg-card p-2 shadow-card", className)}>
+    <section aria-label={title} data-surface="" className={cn("flex min-w-0 flex-col text-ink", flat ? "gap-4" : "vx-glass gap-2 rounded-panel border border-card-border bg-[var(--chart-shell,var(--card))] p-2 shadow-card", className)}>
       <header className={cn("flex items-start justify-between gap-3", !flat && "px-2.5 pt-2")}>
         <div className="grid min-w-0 gap-1">
           <h3 className="text-sm font-medium text-muted">{title}</h3>
@@ -44,7 +44,7 @@ export function ChartCard({ title, value, delta, invert, caption, action, footer
         </div>
         {action && <div className="shrink-0">{action}</div>}
       </header>
-      <div className={cn(!flat && "rounded-input bg-paper p-3 shadow-[0_1px_1px_oklch(0%_0_0/0.05)]")}>{children}</div>
+      <div className={cn(!flat && "rounded-input border border-[var(--chart-panel-border,transparent)] bg-[var(--chart-panel,var(--paper))] p-3 shadow-[var(--elev-chart-panel,0_1px_1px_oklch(0%_0_0/0.05))]")}>{children}</div>
       {footer && <div className={cn("text-sm text-muted", flat ? "border-t border-rule pt-3" : "px-2.5 pb-1")}>{footer}</div>}
     </section>
   );

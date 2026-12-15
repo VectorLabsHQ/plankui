@@ -34,7 +34,7 @@ export function AgentLimits({ plan = "Free", limits, resets, onUpgrade, classNam
         </div>
         {onUpgrade && <Button size="xs" onClick={onUpgrade}><ZapIcon /> Upgrade</Button>}
       </header>
-      <ul className="grid gap-3.5 rounded-input bg-paper p-3.5 shadow-[0_1px_1px_oklch(0%_0_0/0.05)]">
+      <ul className="grid gap-3.5 rounded-input bg-paper p-3.5 shadow-[var(--elev-chart-panel,0_1px_1px_oklch(0%_0_0/0.05))]">
         {limits.map((l) => {
           const pct = Math.min(1, l.used / l.max);
           return (

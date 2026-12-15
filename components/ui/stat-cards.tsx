@@ -47,7 +47,7 @@ export function StatCard({ label, value, delta, comparison = "From last month", 
         </div>
       </div>
       {delta !== undefined && (
-        <div className="mt-auto flex items-center justify-between gap-2 rounded-input bg-paper py-1.5 pl-2.5 pr-1.5 text-sm text-muted shadow-[0_1px_1px_oklch(0%_0_0/0.05)]">
+        <div className="mt-auto flex items-center justify-between gap-2 rounded-input bg-paper py-1.5 pl-2.5 pr-1.5 text-sm text-muted shadow-[var(--elev-chart-panel,0_1px_1px_oklch(0%_0_0/0.05))]">
           {comparison}
           <span className={cn("flex items-center gap-1 rounded-full py-0.5 pl-1 pr-2 text-xs font-semibold", good ? "bg-success-wash text-success-wash-ink" : "bg-danger-wash text-danger-wash-ink")}>
             <Trend className="size-3.5" /> {Math.abs(delta)}%

@@ -26,7 +26,7 @@ export function StepsCard({ days = week, goal = 10000, className }: StepsCardPro
     <ChartCard className={className} title="Steps" value={Math.round(total / days.length).toLocaleString()} caption="a day on average" footer={`Goal met on ${hit} of ${days.length} days.`}>
       <div className="relative" style={{ height: H }}>
         <span aria-hidden className="absolute inset-x-0 border-t border-dashed border-muted/60" style={{ bottom: (goal / max) * H }}>
-          <span className="absolute -top-2.5 right-0 bg-paper pl-1 text-[11px] text-muted">{goal.toLocaleString()}</span>
+          <span className="absolute -top-2.5 right-0 bg-[var(--chart-panel,var(--paper))] pl-1 text-[11px] text-muted">{goal.toLocaleString()}</span>
         </span>
         <ul className="relative flex h-full items-end gap-2" aria-label="Steps by day">
           {days.map((d, i) => {

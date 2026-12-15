@@ -13,7 +13,7 @@
 
 <a href="https://www.producthunt.com/products/plankui?utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-plankui"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1324147&theme=light" alt="PlankUI on Product Hunt" width="250" height="54"></a>
 
-**99 free React components and 23 ready-made blocks for Tailwind CSS v4.** Choose Radix UI or Base UI and copy the components into your project. Shared CSS variables power six themes, five styles, and light and dark mode.
+**97 free React components and 35 ready-made blocks for Tailwind CSS v4.** Choose Radix UI or Base UI and copy the components into your project. Shared CSS variables power six themes, five styles, and light and dark mode.
 
 [Website](https://plankui.com) · [Docs](https://plankui.com/docs) · [Component playground](https://plankui.com/docs/components) · [MCP setup](https://plankui.com/docs/mcp)
 
@@ -175,7 +175,6 @@ Select a component to see its live preview and usage examples. Run its CLI comma
 | [Timer](https://plankui.com/docs/components/timer) | A countdown or stopwatch with steady digits and start, pause and reset. | `npx plankui@latest add timer` |
 | [Resizable panels](https://plankui.com/docs/components/resizable) | Two panels with a handle between them that you drag or move with the arrow keys. | `npx plankui@latest add resizable` |
 | [Item](https://plankui.com/docs/components/item) | One row of a list: media, a title and description, and actions at the end. | `npx plankui@latest add item` |
-| [Citation](https://plankui.com/docs/components/citation) | A numbered source mark for AI answers that previews the source on hover. | `npx plankui@latest add citation` |
 | [Inline code](https://plankui.com/docs/components/inline-code) | Highlight short commands, identifiers, and code inside a sentence. | `npx plankui@latest add inline-code` |
 | [Timestamp](https://plankui.com/docs/components/timestamp) | Display a date or time with a machine-readable value. | `npx plankui@latest add timestamp` |
 | [Blockquote](https://plankui.com/docs/components/blockquote) | Set off a quotation with an accent rule and optional attribution. | `npx plankui@latest add blockquote` |
@@ -228,7 +227,6 @@ Select a component to see its live preview and usage examples. Run its CLI comma
 
 | Component | Description | CLI command |
 | --- | --- | --- |
-| [Chat message](https://plankui.com/docs/components/chat-message) | An incoming or outgoing message with author, time, and optional avatar. | `npx plankui@latest add chat-message` |
 | [Task list](https://plankui.com/docs/components/task-list) | A checklist with progress, priorities, add and delete. Done tasks strike through. | `npx plankui@latest add task-list` |
 | [Profile card](https://plankui.com/docs/components/profile-card) | A person at a glance: avatar and status, role, labelled details and contact actions. | `npx plankui@latest add profile-card` |
 | [Invite members](https://plankui.com/docs/components/invite-members) | Invite by email, change each member's role, and copy a link that gives access. | `npx plankui@latest add invite-members` |
@@ -250,7 +248,30 @@ Select a component to see its live preview and usage examples. Run its CLI comma
 | [File list](https://plankui.com/docs/components/file-list) | A list of files with a type icon, a readable size, a note and a remove button. | `npx plankui@latest add file-list` |
 | [Auth card](https://plankui.com/docs/components/auth-card) | Sign in, sign up and a one-time code step in one card. Uncontrolled, it hands you FormData. | `npx plankui@latest add auth-card` |
 | [Stat cards](https://plankui.com/docs/components/stat-cards) | KPI cards: a grey shell, a lit icon tile, the number and a white footer with the change. | `npx plankui@latest add stat-cards` |
+
+### AI
+
+| Component | Description | CLI command |
+| --- | --- | --- |
+| [Citation](https://plankui.com/docs/components/citation) | A numbered source mark for AI answers that previews the source on hover. | `npx plankui@latest add citation` |
+| [Chat message](https://plankui.com/docs/components/chat-message) | An incoming or outgoing message with author, time, and optional avatar. | `npx plankui@latest add chat-message` |
+| [Composer](https://plankui.com/docs/components/composer) | A chat input with a light band that laps the rim while the agent works. | `npx plankui@latest add composer` |
+| [Thinking](https://plankui.com/docs/components/thinking) | A shimmering status line that cycles through an agent's steps. | `npx plankui@latest add thinking` |
 | [Agent limits](https://plankui.com/docs/components/agent-limits) | Usage against plan limits. Bars turn amber at 80% and red at the limit, with a note. | `npx plankui@latest add agent-limits` |
+| [Approval card](https://plankui.com/docs/components/approval-card) | Ask a person before an agent acts. After the choice, the card says what was decided. | `npx plankui@latest add approval-card` |
+| [Tool call](https://plankui.com/docs/components/tool-call) | One step an agent took with a tool: its name, how it went, and the input and output on request. | `npx plankui@latest add tool-call` |
+| [Code diff](https://plankui.com/docs/components/code-diff) | An edit to a file: removed and added lines with numbers, and long unchanged stretches folded. | `npx plankui@latest add code-diff` |
+| [Sources list](https://plankui.com/docs/components/sources-list) | Where an answer came from: numbered links with the site and a short excerpt. Numbers match Citation marks. | `npx plankui@latest add sources-list` |
+| [Context meter](https://plankui.com/docs/components/context-meter) | How full a model's context window is: a small ring for the composer, with what takes the space in a popover. | `npx plankui@latest add context-meter` |
+
+### Marketing
+
+| Component | Description | CLI command |
+| --- | --- | --- |
+| [Feature grid](https://plankui.com/docs/components/feature-grid) | A page section that lists what the product does: a heading, then one card per feature with an icon. | `npx plankui@latest add feature-grid` |
+| [Logo cloud](https://plankui.com/docs/components/logo-cloud) | One line of text over a row of customer or partner logos that wraps on small screens. | `npx plankui@latest add logo-cloud` |
+| [Stats section](https://plankui.com/docs/components/stats-section) | Two to four large figures, each with what it counts and how it was measured. | `npx plankui@latest add stats-section` |
+| [Team section](https://plankui.com/docs/components/team-section) | The people behind a product: photo or initials, role, a line about them and their links. | `npx plankui@latest add team-section` |
 
 **Templates** · [People](https://plankui.com/docs/templates/people) · [Calendar](https://plankui.com/docs/templates/calendar) · [Contact form](https://plankui.com/docs/templates/contact-form) · [Card grid](https://plankui.com/docs/templates/card-grid) · [Chat landing](https://plankui.com/docs/templates/chat-landing) · [Sign in](https://plankui.com/docs/templates/sign-in) · [Pricing](https://plankui.com/docs/templates/pricing) · [Inbox](https://plankui.com/docs/templates/inbox)
 

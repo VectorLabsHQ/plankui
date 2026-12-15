@@ -1,6 +1,6 @@
 {
   "name": "@plankui/icons",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "description": "PlankUI Icons: rounded outline icons on a 24 px grid for PlankUI, with drawings from Hugeicons' free set. React components and raw SVGs.",
   "type": "module",
   "main": "./lib/index.js",

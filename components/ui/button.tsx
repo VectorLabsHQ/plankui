@@ -23,7 +23,7 @@ export const buttonVariants = cva(
         outline: "border border-[color:var(--key-border)] text-ink hover:bg-paper-2",
         ghost: "text-ink-2 hover:bg-paper-3 hover:text-ink",
         danger:
-          "border border-[color:var(--btn-border)] bg-danger [background-image:var(--btn-danger-image)] text-white shadow-key-danger hover:translate-y-[var(--lift)] hover:brightness-110 active:translate-y-[var(--press)] active:shadow-key-press",
+          "border border-[color:var(--btn-danger-border,var(--btn-border))] bg-danger [background-image:var(--btn-danger-image)] text-white shadow-key-danger hover:translate-y-[var(--lift)] hover:brightness-110 active:translate-y-[var(--press)] active:shadow-key-press",
         link: "h-auto px-0 text-accent underline-offset-4 decoration-rule-2 hover:underline hover:decoration-accent",
       },
       size: {

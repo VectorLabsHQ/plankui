@@ -326,7 +326,7 @@ html[data-input="pointer"] :focus-visible { outline: none; }
 /* Segmented and tabs: the sliding pill is the glass, the strip a faint groove under it. */
 .bg-tray:has(> .vx-pill) { -webkit-backdrop-filter: none; backdrop-filter: none; border-color: transparent; background-color: color-mix(in oklab, var(--ink) 7%, transparent); }
 .bg-tray:has(> .vx-pill) > :not(.vx-pill) { color: var(--ink-2); }
-.vx-pill { -webkit-backdrop-filter: var(--surface-filter); backdrop-filter: var(--surface-filter); border: 1px solid var(--glass-line); background-color: color-mix(in oklab, var(--glass-paper) calc(var(--glass-fill) + 24%), transparent); box-shadow: var(--elev-key); }
+.vx-pill { -webkit-backdrop-filter: var(--surface-filter); backdrop-filter: var(--surface-filter); border: 1px solid var(--glass-line); background-color: var(--dark-glass-pill, color-mix(in oklab, var(--glass-paper) calc(var(--glass-fill) + 24%), transparent)); box-shadow: var(--elev-key); }
 /* Switch and slider: flat track, accent when on; the thumb a solid white knob that reads on any backdrop. */
 :is([role="switch"] > span, [role="slider"]) { background-color: oklch(99% 0 0); background-image: none; }
 /* Progress: the track is the glass, the fill solid accent. */

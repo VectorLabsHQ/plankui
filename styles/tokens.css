@@ -270,6 +270,9 @@
   --dark-key: oklch(from var(--paper-2) calc(l + 0.085) c h);
   --dark-key-edge: oklch(from var(--rule-2) calc(l + 0.06) c h);
   --dark-key-hover: oklch(from var(--paper-2) calc(l + 0.13) c h);
+  /* The chosen key in a tray: clearly lighter than the tray, which is itself lighter than the page. */
+  --dark-pill: oklch(from var(--paper-2) calc(l + 0.2) c h);
+  --dark-glass-pill: color-mix(in oklab, var(--ink) 18%, transparent);
 }
 
 /* ───────── 4. Accent formulas ─────────
@@ -343,7 +346,7 @@
   --elev-key-press: inset 0 1px 2px oklch(0% 0 0 / calc(var(--sh-a) * 2.5));
   --lift: 0px;
   --press: 0.5px;
-  --tray: var(--paper-2);
+  --tray: var(--soft-tray, var(--paper-2));
   --tray-border: var(--rule);
   --surface-filter: none;
   --stage: none;
@@ -606,6 +609,8 @@
 .dark, .dark [data-theme] {
   --soft-card: var(--paper-2);
   --soft-key-edge: var(--rule-2);
+  --soft-tray: var(--paper-3);
+  --soft-tray-edge: var(--soft-edge);
   --soft-hi-a: 0.06;
   --field-soft: color-mix(in oklab, var(--ink) 8%, var(--paper-2));
   --field-soft-hover: color-mix(in oklab, var(--ink) 12%, var(--paper-2));
@@ -629,7 +634,7 @@
   --track-off: var(--field-soft-hover);
   --thumb-image: linear-gradient(var(--raised) 44%, var(--paper-2));
   --elev-thumb: 0 3px 3px oklch(0% 0 0 / 0.04), 0 0.75px 0 oklch(0% 0 0 / 0.08);
-  --tray-border: transparent;
+  --tray-border: var(--soft-tray-edge, transparent);
   /* Floating bars need an edge even where trays have none. */
   --float-border: var(--rule);
   --pill-radius: calc(6px * var(--radius-factor));
@@ -661,6 +666,15 @@
   --track-off: var(--paper-3);
   --float-border: transparent;
 }
+/* Dark trays: the chosen key is lighter than its tray in every style. Brutal opts out, its hard outline marks the choice. */
+:where(.dark .bg-tray) > * {
+  --key-face: var(--dark-pill);
+}
+@scope ([data-style="brutal"]) to ([data-style]) {
+  :where(.bg-tray) > * {
+    --key-face: var(--paper);
+  }
+}
 /* Flat alternates by depth: inside a grey card, fields, keys and cards turn white; one level further, grey again.
  * Counted from the nearest style root, so a flat preview inside another style starts at its own top. */
 @scope ([data-style="flat"]) to ([data-style]) {
@@ -682,8 +696,11 @@
     --key-hover: color-mix(in oklab, var(--ink) 6%, var(--paper-3));
   }
   /* Trays and switch tracks stay grey at every depth, so the pill or thumb in them is white (a lighter grey in dark). */
-  :where(.bg-tray, [role="switch"]) > * {
+  :where([role="switch"]) > * {
     --key-face: var(--dark-key, var(--paper));
+  }
+  :where(.bg-tray) > * {
+    --key-face: var(--dark-pill, var(--paper));
   }
 }
 [data-style="keycap"], :where([data-style="keycap"]) :where([data-theme], .dark) {

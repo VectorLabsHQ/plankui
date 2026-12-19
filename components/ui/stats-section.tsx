@@ -1,5 +1,6 @@
 import * as React from "react";
 import { cn } from "@/lib/cn";
+import { Reveal } from "./reveal";
 
 export interface StatsSectionProps {
   title?: React.ReactNode;
@@ -21,7 +22,7 @@ export function StatsSection({ title, description, stats, className }: StatsSect
           {description && <p className="text-muted">{description}</p>}
         </div>
       )}
-      <dl className={cn("grid gap-3", cols[Math.min(stats.length, 4)])}>
+      <Reveal as="dl" className={cn("grid gap-3", cols[Math.min(stats.length, 4)])}>
         {stats.map((s, i) => (
           <div key={i} className="vx-glass flex flex-col gap-1 rounded-panel border border-card-border bg-card p-5 shadow-card">
             <dt className="order-2 text-sm font-medium">{s.label}</dt>
@@ -29,7 +30,7 @@ export function StatsSection({ title, description, stats, className }: StatsSect
             {s.note && <dd className="order-3 text-[13px] text-muted">{s.note}</dd>}
           </div>
         ))}
-      </dl>
+      </Reveal>
     </section>
   );
 }

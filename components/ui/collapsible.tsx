@@ -18,7 +18,7 @@ export function CollapsibleTrigger({ className, children, asChild, ...props }: R
       {...props}
     >
       {children}
-      <ChevronDownIcon aria-hidden className="size-4 text-muted transition-transform duration-[var(--dur-short)] ease-[var(--ease-out)] group-data-[state=open]:rotate-180" />
+      <ChevronDownIcon aria-hidden className="size-4 text-muted transition-transform duration-[var(--dur-spring)] ease-[var(--spring)] group-data-[state=open]:rotate-180" />
     </CollapsiblePrimitive.Trigger>
   );
 }

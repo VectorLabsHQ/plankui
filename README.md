@@ -13,7 +13,7 @@
 
 <a href="https://www.producthunt.com/products/plankui?utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-plankui"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1324147&theme=light" alt="PlankUI on Product Hunt" width="250" height="54"></a>
 
-**97 free React components and 35 ready-made blocks for Tailwind CSS v4.** Choose Radix UI or Base UI and copy the components into your project. Shared CSS variables power six themes, five styles, and light and dark mode.
+**98 free React components and 35 ready-made blocks for Tailwind CSS v4.** Choose Radix UI or Base UI and copy the components into your project. Shared CSS variables power six themes, five styles, and light and dark mode.
 
 [Website](https://plankui.com) · [Docs](https://plankui.com/docs) · [Component playground](https://plankui.com/docs/components) · [MCP setup](https://plankui.com/docs/mcp)
 
@@ -142,7 +142,7 @@ Select a component to see its live preview and usage examples. Run its CLI comma
 | [Dialog](https://plankui.com/docs/components/dialog) | A modal window that traps focus and returns it to the trigger when closed. | `npx plankui@latest add dialog` |
 | [Popover](https://plankui.com/docs/components/popover) | Rich, interactive content anchored to a trigger. | `npx plankui@latest add popover` |
 | [Tooltip](https://plankui.com/docs/components/tooltip) | A short label on hover or focus, with an optional key hint. Wrap your app in TooltipProvider. | `npx plankui@latest add tooltip` |
-| [Drawer](https://plankui.com/docs/components/drawer) | A sheet that rises from the bottom with a grab handle. Drag it down or flick it to close. | `npx plankui@latest add drawer` |
+| [Drawer](https://plankui.com/docs/components/drawer) | A sheet that rises from the bottom with a grab handle. It follows the finger; drag it down or flick it to close. | `npx plankui@latest add drawer` |
 | [Responsive dialog](https://plankui.com/docs/components/responsive-dialog) | A dialog on wide screens and a bottom drawer on phones, built from one set of parts. It stays open when the window crosses the breakpoint. | `npx plankui@latest add responsive-dialog` |
 | [Sheet](https://plankui.com/docs/components/sheet) | A panel that slides in from an edge, for forms and details that keep page context. | `npx plankui@latest add sheet` |
 | [Alert dialog](https://plankui.com/docs/components/alert-dialog) | A modal that interrupts to confirm an important or irreversible action. | `npx plankui@latest add alert-dialog` |
@@ -155,7 +155,7 @@ Select a component to see its live preview and usage examples. Run its CLI comma
 | --- | --- | --- |
 | [Native meter](https://plankui.com/docs/components/native-meter) | Show a measured value within a known range, such as storage usage. | `npx plankui@latest add native-meter` |
 | [Status indicator](https://plankui.com/docs/components/status-indicator) | A colored dot and text label for service health, availability or job state. | `npx plankui@latest add status-indicator` |
-| [Toast](https://plankui.com/docs/components/toast) | Brief, non-blocking messages. Mount Toaster once and call toast() from anywhere. | `npx plankui@latest add toast` |
+| [Toast](https://plankui.com/docs/components/toast) | Brief, non-blocking messages that can be swiped away. Mount Toaster once and call toast() from anywhere. | `npx plankui@latest add toast` |
 | [Alert](https://plankui.com/docs/components/alert) | An inline message about the state of a page or section. | `npx plankui@latest add alert` |
 | [Progress](https://plankui.com/docs/components/progress) | Linear progress for a task, and Meter, a cell meter for quotas. | `npx plankui@latest add progress` |
 | [Skeleton](https://plankui.com/docs/components/skeleton) | A shimmering placeholder that holds the shape of content while it loads. | `npx plankui@latest add skeleton` |
@@ -193,7 +193,8 @@ Select a component to see its live preview and usage examples. Run its CLI comma
 | [Table](https://plankui.com/docs/components/table) | Ruled data table parts with selectable rows and a sortable header button. | `npx plankui@latest add table` |
 | [Stat](https://plankui.com/docs/components/stat) | One number with its label, change against a previous period and a sparkline. | `npx plankui@latest add stat` |
 | [Chip](https://plankui.com/docs/components/chip) | A compact, removable token for filters and selections. | `npx plankui@latest add chip` |
-| [Count up](https://plankui.com/docs/components/count-up) | A number that climbs to its new value. Still under reduced motion. | `npx plankui@latest add count-up` |
+| [Reveal](https://plankui.com/docs/components/reveal) | Children rise in one after another as they scroll into view, once. Charts inside wait for that moment too. | `npx plankui@latest add reveal` |
+| [Count up](https://plankui.com/docs/components/count-up) | A number that springs to its new value once it is on screen. Still under reduced motion. | `npx plankui@latest add count-up` |
 | [Timeline](https://plankui.com/docs/components/timeline) | A vertical list of events joined by a line, with icons and tones. | `npx plankui@latest add timeline` |
 | [Divider](https://plankui.com/docs/components/divider) | A rule with an optional label, such as “or” between sign-in options or a date between messages. | `npx plankui@latest add divider` |
 

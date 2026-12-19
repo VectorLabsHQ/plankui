@@ -6,8 +6,7 @@ import { Spinner } from "./spinner";
 
 export const buttonVariants = cva(
   [
-    "relative inline-flex select-none items-center justify-center gap-2 whitespace-nowrap font-medium",
-    "transition-[transform,box-shadow,background-color,color] duration-[var(--dur-micro)] ease-[var(--ease-out)]",
+    "vx-press relative inline-flex select-none items-center justify-center gap-2 whitespace-nowrap font-medium",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
     "disabled:pointer-events-none disabled:opacity-50 aria-busy:pointer-events-none",
     "[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",

@@ -15,7 +15,7 @@ export interface ThemeToggleProps {
   className?: string;
 }
 
-const icon = "size-4 transition-[transform,opacity] duration-[var(--dur-short)] ease-[var(--ease-out)] motion-reduce:transition-none";
+const icon = "size-4 transition-[rotate,scale,opacity] duration-[var(--dur-spring)] ease-[var(--spring)] motion-reduce:transition-none";
 
 /** Switch between light and dark, with an optional system choice. Pass the click event on to start a reveal from the pointer. */
 export function ThemeToggle({ value, defaultValue = "light", onValueChange, variant = "switch", className }: ThemeToggleProps) {
@@ -34,7 +34,7 @@ export function ThemeToggle({ value, defaultValue = "light", onValueChange, vari
         aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
         onClick={(e) => set(dark ? "light" : "dark", e)}
         className={cn(
-          "relative grid size-9 place-items-center rounded-input border border-[color:var(--key-border)] bg-key-face text-ink shadow-key",
+          "vx-press relative grid size-9 place-items-center rounded-input border border-[color:var(--key-border)] bg-key-face text-ink shadow-key",
           "hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
           className,
         )}
@@ -89,7 +89,7 @@ export function ThemeToggle({ value, defaultValue = "light", onValueChange, vari
       <span
         className={cn(
           "relative z-10 grid size-[26px] place-items-center rounded-full bg-key-face text-ink shadow-key",
-          "transition-transform duration-[var(--dur-short)] ease-[var(--ease-out)] motion-reduce:transition-none",
+          "transition-[translate] duration-[var(--dur-spring)] ease-[var(--spring)] motion-reduce:transition-none",
           dark && "translate-x-[28px]",
         )}
       >

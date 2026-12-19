@@ -44,7 +44,7 @@ export function OnboardingChecklist({ title = "Get set up", steps, onDismiss, cl
           const body = (
             <>
               <span className={cn("grid size-6 shrink-0 place-items-center rounded-pill border", s.done ? "border-transparent bg-success text-white" : "border-rule-2")}>
-                {s.done && <CheckIcon className="size-3.5" />}
+                {s.done && <CheckIcon className="vx-check size-3.5" />}
               </span>
               <span className="grid min-w-0 flex-1 gap-0.5 text-left">
                 <span className={cn("text-sm font-medium", s.done ? "text-muted line-through decoration-rule-2" : "text-ink")}>{s.title}</span>

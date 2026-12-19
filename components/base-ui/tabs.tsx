@@ -6,6 +6,9 @@ import { cn } from "@/lib/cn";
 import { pillClass, useSlidingPill } from "./segmented";
 
 type Variant = "tray" | "line";
+/** The line under the active tab: it slides like the pill. */
+const lineClass =
+  "pointer-events-none absolute left-0 top-0 -mt-px origin-left border-b-2 border-accent opacity-0 transition-transform duration-[var(--dur-spring)] ease-[var(--spring)]";
 const VariantContext = React.createContext<Variant>("tray");
 
 export interface TabsProps
@@ -59,7 +62,7 @@ export function TabsList({
         )}
         {...props}
       >
-        {variant === "tray" && <span ref={pill} aria-hidden className={pillClass} />}
+        <span ref={pill} aria-hidden className={variant === "tray" ? pillClass : lineClass} />
         {children}
       </TabsPrimitive.List>
     </VariantContext.Provider>
@@ -79,7 +82,7 @@ export function TabsTrigger({
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus data-[disabled]:opacity-50 [&_svg]:size-4",
         variant === "tray"
           ? "relative z-10 h-7 rounded-[var(--pill-radius)] px-3 data-[active]:text-ink"
-          : "-mb-px h-9 border-b-2 border-transparent px-0.5 data-[active]:border-accent data-[active]:text-ink",
+          : "-mb-px h-9 border-b-2 border-transparent px-0.5 data-[active]:text-ink",
         className,
       )}
       {...props}
@@ -91,5 +94,5 @@ export function TabsContent({
   className,
   ...props
 }: Omit<React.ComponentProps<typeof TabsPrimitive.Panel>, "className" | "value"> & { className?: string; value: string }) {
-  return <TabsPrimitive.Panel className={cn("outline-none", className)} {...props} />;
+  return <TabsPrimitive.Panel className={cn("vx-fade outline-none", className)} {...props} />;
 }

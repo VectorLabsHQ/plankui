@@ -35,7 +35,7 @@ export function NumberInput({
     onValueChange?.(v);
   };
   const key =
-    "grid h-full w-9 place-items-center text-muted transition-[background-color,color] duration-[var(--dur-micro)] hover:bg-paper-3 hover:text-ink focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus disabled:pointer-events-none disabled:opacity-40 [&_svg]:size-3.5";
+    "vx-press [--press-scale:0.86] grid h-full w-9 place-items-center text-muted hover:bg-paper-3 hover:text-ink focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus disabled:pointer-events-none disabled:opacity-40 [&_svg]:size-3.5";
   return (
     <div
       className={cn(

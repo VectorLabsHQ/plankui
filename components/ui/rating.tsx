@@ -22,10 +22,12 @@ export function Rating({ value, defaultValue = 0, onValueChange, max = 5, readOn
   const [inner, setInner] = React.useState(defaultValue);
   const current = value ?? inner;
   const [hover, setHover] = React.useState<number | null>(null);
+  const [touched, setTouched] = React.useState(false);
   const shown = hover ?? current;
   const set = (n: number) => {
     if (readOnly) return;
     setInner(n);
+    setTouched(true);
     onValueChange?.(n);
   };
   return (
@@ -51,9 +53,9 @@ export function Rating({ value, defaultValue = 0, onValueChange, max = 5, readOn
             if (e.key === "ArrowRight" || e.key === "ArrowUp") { e.preventDefault(); set(Math.min(max, current + 1)); }
             if (e.key === "ArrowLeft" || e.key === "ArrowDown") { e.preventDefault(); set(Math.max(0, current - 1)); }
           }}
-          className="rounded-sm p-0.5 transition-transform duration-[var(--dur-micro)] enabled:hover:scale-110 focus-visible:outline-2 focus-visible:outline-focus disabled:cursor-default"
+          className="rounded-sm p-0.5 vx-press [--press-scale:0.8] enabled:hover:scale-110 focus-visible:outline-2 focus-visible:outline-focus disabled:cursor-default"
         >
-          <StarIcon className={cn(sizes[size], n <= shown ? "fill-warning text-warning" : "fill-transparent text-rule-2")} />
+          <StarIcon key={touched && n <= current ? `on-${current}` : "off"} style={{ animationDelay: `${(n - 1) * 35}ms` }} className={cn(sizes[size], touched && n <= current && "vx-check", n <= shown ? "fill-warning text-warning" : "fill-transparent text-rule-2")} />
         </button>
       ))}
     </div>

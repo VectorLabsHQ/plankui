@@ -36,7 +36,7 @@ export function BottomNav({ items, active, fixed = true, label = "Main", classNa
           const on = i === active;
           const inner = (
             <>
-              <span className="relative [&_svg]:size-5">
+              <span className={cn("relative [&_svg]:size-5", on && "vx-bounce")}>
                 {item.icon}
                 {!!item.badge && (
                   <span className="absolute -right-2.5 -top-1.5 min-w-4 rounded-full bg-danger px-1 text-center text-[11px] font-semibold leading-4 text-white">
@@ -49,7 +49,7 @@ export function BottomNav({ items, active, fixed = true, label = "Main", classNa
             </>
           );
           const cls = cn(
-            "flex h-14 w-full flex-col items-center justify-center gap-1 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus",
+            "vx-press flex h-14 w-full flex-col items-center justify-center gap-1 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus",
             on ? "text-accent-wash-ink" : "text-muted hover:text-ink",
           );
           return (

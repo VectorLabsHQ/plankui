@@ -7,11 +7,11 @@ import { cn } from "@/lib/cn";
 
 /**
  * Places a pill under the active item of a list and slides it on change. The pill is positioned
- * instantly and animated with a transform from where it was, so width and left never animate.
+ * instantly and animated with a transform from where it is on screen, even halfway through a slide.
  */
 export function useSlidingPill(list: React.RefObject<HTMLElement | null>, selector: string, active: unknown) {
   const pill = React.useRef<HTMLSpanElement>(null);
-  const last = React.useRef<{ x: number; w: number } | null>(null);
+  const placed = React.useRef(false);
   React.useLayoutEffect(() => {
     const l = list.current;
     const p = pill.current;
@@ -22,13 +22,16 @@ export function useSlidingPill(list: React.RefObject<HTMLElement | null>, select
         p.style.opacity = "0";
         return;
       }
+      const from = p.getBoundingClientRect();
+      const box = l.getBoundingClientRect();
       const { offsetLeft: x, offsetTop: y, offsetWidth: w, offsetHeight: h } = a;
       Object.assign(p.style, { opacity: "1", left: `${x}px`, top: `${y}px`, width: `${w}px`, height: `${h}px` });
-      const prev = last.current;
-      last.current = { x, w };
-      if (!animate || !prev || (prev.x === x && prev.w === w) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const first = !placed.current;
+      placed.current = true;
+      const dx = from.left - box.left - l.clientLeft + l.scrollLeft - x;
+      if (!animate || first || (Math.abs(dx) < 1 && Math.abs(from.width - w) < 1) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       p.style.transition = "none";
-      p.style.transform = `translateX(${prev.x - x}px) scaleX(${prev.w / w})`;
+      p.style.transform = `translateX(${dx}px) scaleX(${from.width / w})`;
       void p.offsetWidth;
       p.style.transition = "";
       p.style.transform = "";
@@ -43,7 +46,7 @@ export function useSlidingPill(list: React.RefObject<HTMLElement | null>, select
 
 /** The pill itself: a raised key that slides between options. */
 export const pillClass =
-  "pointer-events-none absolute left-0 top-0 origin-left rounded-[var(--pill-radius)] bg-key-face opacity-0 shadow-key transition-transform duration-200 ease-[var(--ease-out)]";
+  "pointer-events-none absolute left-0 top-0 origin-left rounded-[var(--pill-radius)] bg-key-face opacity-0 shadow-key transition-transform duration-[var(--dur-spring)] ease-[var(--spring-bounce)]";
 
 export interface SegmentedProps {
   value?: string;

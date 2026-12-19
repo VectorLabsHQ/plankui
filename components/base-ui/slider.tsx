@@ -37,7 +37,7 @@ export function Slider({ className, defaultValue, value, onValueChange, onValueC
               getAriaLabel={() => props["aria-label"] ?? "Value"}
               className={cn(
                 "block size-5 cursor-grab rounded-full border border-[color:var(--key-border)] bg-key-face [background-image:var(--thumb-image)] shadow-[0_2px_4px_oklch(0%_0_0/0.1),inset_0_1px_0_oklch(100%_0_0/0.8)]",
-                "transition-[scale] duration-[var(--dur-micro)] hover:scale-110 active:cursor-grabbing data-[dragging]:cursor-grabbing",
+                "transition-[scale] duration-[var(--dur-spring)] ease-[var(--spring-bounce)] hover:scale-110 active:scale-125 data-[dragging]:scale-125 active:cursor-grabbing data-[dragging]:cursor-grabbing",
                 "has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus",
               )}
             />

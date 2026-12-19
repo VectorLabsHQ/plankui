@@ -42,7 +42,8 @@ export function ProgressCircle({ value, size = 96, thickness = 8, tone = "accent
           strokeLinecap="round"
           strokeDasharray={c}
           strokeDashoffset={c * (1 - v / 100)}
-          className="transition-[stroke-dashoffset] duration-700 ease-[var(--ease-out)]"
+          className="vx-ring-fill transition-[stroke-dashoffset] duration-[var(--dur-spring)] ease-[var(--spring)]"
+          style={{ "--len": c } as React.CSSProperties}
         />
       </svg>
       <span className="absolute inset-0 grid place-content-center text-center">

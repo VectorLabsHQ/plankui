@@ -1,5 +1,6 @@
 import * as React from "react";
 import { cn } from "@/lib/cn";
+import { Reveal } from "./reveal";
 
 export interface Feature {
   icon?: React.ReactNode;
@@ -28,7 +29,7 @@ export function FeatureGrid({ title, description, features, columns = 3, classNa
           {description && <p className="text-muted">{description}</p>}
         </div>
       )}
-      <ul className={cn("grid gap-3", cols[columns])}>
+      <Reveal as="ul" className={cn("grid gap-3", cols[columns])}>
         {features.map((f, i) => (
           <li key={i} className="vx-glass grid content-start gap-3 rounded-panel border border-card-border bg-card p-5 shadow-card">
             {f.icon && (
@@ -42,7 +43,7 @@ export function FeatureGrid({ title, description, features, columns = 3, classNa
             </div>
           </li>
         ))}
-      </ul>
+      </Reveal>
     </section>
   );
 }

@@ -7,9 +7,11 @@ export interface ChatMessageProps extends ComponentProps<"div"> {
   timestamp?: string;
   dateTime?: string;
   avatar?: ReactNode;
+  /** Spring the bubble in. Set it on messages that arrive while the chat is open, not on the history. */
+  arriving?: boolean;
 }
 
-export function ChatMessage({ author, side = "start", timestamp, dateTime, avatar, children, className, ...props }: ChatMessageProps) {
+export function ChatMessage({ author, side = "start", timestamp, dateTime, avatar, arriving, children, className, ...props }: ChatMessageProps) {
   const outgoing = side === "end";
   return (
     <div {...props} className={cn("flex items-start gap-2", outgoing && "flex-row-reverse", className)}>
@@ -19,7 +21,7 @@ export function ChatMessage({ author, side = "start", timestamp, dateTime, avata
           <span className="font-medium text-ink">{author}</span>
           {timestamp && <time dateTime={dateTime}>{timestamp}</time>}
         </div>
-        <div className={cn("rounded-card px-3 py-2 text-sm [overflow-wrap:anywhere]", outgoing ? "bg-accent-wash text-accent-wash-ink" : "vx-glass border border-card-border bg-card text-ink shadow-card")}>
+        <div className={cn("rounded-card px-3 py-2 text-sm [overflow-wrap:anywhere]", arriving && "vx-bubble", outgoing ? "origin-bottom-right" : "origin-bottom-left", outgoing ? "bg-accent-wash text-accent-wash-ink" : "vx-glass border border-card-border bg-card text-ink shadow-card")}>
           {children}
         </div>
       </div>

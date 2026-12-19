@@ -22,6 +22,13 @@
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --dur-micro: 120ms;
   --dur-short: 220ms;
+  /* Springs, sampled from the damped-oscillator curve iOS uses: response 0.34 s over --dur-spring.
+     --spring has damping 1 and never overshoots; --spring-bounce has 0.75 and passes its target by 3 %. */
+  --spring: linear(0, 0.057, 0.179, 0.319, 0.453, 0.571, 0.669, 0.748, 0.811, 0.859, 0.895, 0.923, 0.944, 0.959, 0.97, 0.979, 0.985, 0.989, 0.992, 0.994, 0.996, 0.997, 0.998, 0.999, 1);
+  --spring-bounce: linear(0, 0.046, 0.154, 0.292, 0.436, 0.572, 0.691, 0.789, 0.868, 0.927, 0.969, 0.997, 1.015, 1.024, 1.028, 1.028, 1.026, 1.022, 1.018, 1.014, 1.01, 1.007, 1.005, 1.003, 1.001, 1, 1, 0.999, 1);
+  --dur-spring: 500ms;
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+  --press-scale: 0.97;
 }
 
 /* ───────── 2. Palette ───────── */
@@ -552,6 +559,7 @@
   --elev-key-press: inset 0 1px 2px oklch(0% 0 0 / calc(var(--sh-a) * 2.5));
   --lift: -1px;
   --press: 2px;
+  --press-scale: 1; /* these keys sink instead */
   --tray: var(--paper-3);
   --tray-border: var(--rule);
   --surface-filter: none;
@@ -582,6 +590,7 @@
   --elev-key-press: 0 0 0 0 var(--ink);
   --lift: -1px;
   --press: 2px;
+  --press-scale: 1; /* these keys sink instead */
   --tray: var(--paper);
   --tray-border: var(--ink);
   --surface-filter: none;

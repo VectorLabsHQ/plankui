@@ -21,7 +21,7 @@ export function AccordionTrigger({ className, children, ...props }: React.Compon
         {...props}
       >
         {children}
-        <PlusIcon className="size-4 shrink-0 text-muted transition-transform duration-[var(--dur-short)] ease-[var(--ease-out)] group-data-[state=open]:rotate-45" />
+        <PlusIcon className="size-4 shrink-0 text-muted transition-transform duration-[var(--dur-spring)] ease-[var(--spring-bounce)] group-data-[state=open]:rotate-45" />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
   );
@@ -29,7 +29,7 @@ export function AccordionTrigger({ className, children, ...props }: React.Compon
 
 export function AccordionContent({ className, children, ...props }: React.ComponentProps<typeof AccordionPrimitive.Content>) {
   return (
-    <AccordionPrimitive.Content className="vx-reveal overflow-hidden text-sm text-muted" {...props}>
+    <AccordionPrimitive.Content className="vx-collapse text-sm text-muted" {...props}>
       <div className={cn("pb-4 pr-8", className)}>{children}</div>
     </AccordionPrimitive.Content>
   );

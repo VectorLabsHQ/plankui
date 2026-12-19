@@ -37,17 +37,12 @@ export interface BarChartProps {
 const barFill = (c: string) => `linear-gradient(to top, ${blendFrom(c)}, ${c})`;  // taste-skill-ignore: the chart style blend (solid in Flat and Brutal)
 const SERIES = ["var(--accent)", "var(--chart-2)", "var(--chart-3)", "var(--chart-4)", "var(--chart-5)"];
 
-/** Rounded bars on a track. Bars grow with clip-path, hover or focus a bar for its value. */
+/** Rounded bars on a track. Bars grow in one after another; hover or focus a bar for its value. */
 export function BarChart({ data, height = 200, format = (n) => n.toLocaleString(), ticks = 4, highlight, axis = true, colorful = false, compare, average = false, className, ...rest }: BarChartProps) {
   const max = Math.max(...data.map((d) => Math.max(d.value, compare ? d.compare ?? 0 : 0)), 1);
   const top = niceMax(max);
   const mean = data.reduce((a, d) => a + d.value, 0) / (data.length || 1);
   const [hover, setHover] = React.useState<number | null>(null);
-  const [ready, setReady] = React.useState(false);
-  React.useEffect(() => {
-    const r = requestAnimationFrame(() => setReady(true));
-    return () => cancelAnimationFrame(r);
-  }, []);
   return (
     <div className={cn("grid gap-x-3 gap-y-2", axis ? "grid-cols-[auto_minmax(0,1fr)]" : "grid-cols-[0_minmax(0,1fr)] gap-x-0", className)} role="img" aria-label={rest["aria-label"] ?? "Bar chart"}>
       <div className={cn("relative text-right text-[11px] tabular-nums text-muted", !axis && "invisible")} style={{ height }}>
@@ -80,17 +75,17 @@ export function BarChart({ data, height = 200, format = (n) => n.toLocaleString(
               >
                 {other !== undefined && (
                   <span
-                    className={cn("absolute bottom-0 left-0 right-[54%] rounded-[4px] transition-[height,opacity] duration-700 ease-[var(--ease-out)]", hover !== null && hover !== i && "opacity-35")}
-                    style={{ height: `${ready ? (other / top) * 100 : 0}%`, background: compare!.color ?? "color-mix(in oklab, var(--accent) 35%, var(--card))" }}
+                    className={cn("vx-bar absolute bottom-0 left-0 right-[54%] rounded-[4px] transition-[height,opacity] duration-[var(--dur-spring)] ease-[var(--spring)]", hover !== null && hover !== i && "opacity-35")}
+                    style={{ height: `${(other / top) * 100}%`, animationDelay: `${i * 35}ms`, background: compare!.color ?? "color-mix(in oklab, var(--accent) 35%, var(--card))" }}
                   />
                 )}
                 <span
                   className={cn(
-                    "absolute inset-0 rounded-[6px] transition-[clip-path,opacity] duration-700 ease-[var(--ease-out)]",
+                    "vx-bar absolute inset-0 rounded-[6px] transition-[clip-path,opacity] duration-[var(--dur-spring)] ease-[var(--spring)]",
                     other !== undefined && "left-[54%]",
                     on ? "opacity-100" : hover !== null ? "opacity-35" : "opacity-60",
                   )}
-                  style={{ backgroundImage: barFill(d.color ?? (colorful ? SERIES[i % 5] : SERIES[0])), backgroundSize: `100% ${Math.max(pct, 1)}%`, backgroundPosition: "bottom", backgroundRepeat: "no-repeat", clipPath: `inset(${ready ? 100 - pct : 100}% 0 0 0 round 6px)`, transitionDelay: ready ? "0ms" : `${i * 40}ms` }}
+                  style={{ backgroundImage: barFill(d.color ?? (colorful ? SERIES[i % 5] : SERIES[0])), backgroundSize: `100% ${Math.max(pct, 1)}%`, backgroundPosition: "bottom", backgroundRepeat: "no-repeat", clipPath: `inset(${100 - pct}% 0 0 0 round 6px)`, animationDelay: `${i * 35}ms` }}
                 />
                 {hover === i && (
                   <span className="vx-fade-up pointer-events-none absolute left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-input bg-graphite px-2 py-1 text-xs font-medium text-graphite-ink shadow-pop" style={{ bottom: `calc(${high}% + 8px)` }}>

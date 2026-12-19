@@ -41,9 +41,9 @@ export function PollCard({ question, options, onVote, voted, note, className }: 
             const share = total ? Math.round((count(o) / total) * 100) : 0;
             return (
               <li key={o.id} className="relative overflow-hidden rounded-input border border-rule bg-paper px-3 py-2 text-sm">
-                <span aria-hidden className={cn("absolute inset-y-0 left-0 transition-[width] duration-[var(--dur-short)]", sent === o.id ? "bg-accent-wash" : "bg-paper-3")} style={{ width: `${share}%` }} />
+                <span aria-hidden className={cn("vx-grow-x absolute inset-y-0 left-0 transition-[width] duration-[var(--dur-spring)] ease-[var(--spring)]", sent === o.id ? "bg-accent-wash" : "bg-paper-3")} style={{ width: `${share}%` }} />
                 <span className="relative flex items-center justify-between gap-3">
-                  <span className="flex items-center gap-1.5 font-medium">{o.label}{sent === o.id && <CheckIcon className="size-3.5 text-accent-wash-ink" aria-label="Your vote" />}</span>
+                  <span className="flex items-center gap-1.5 font-medium">{o.label}{sent === o.id && <CheckIcon className="vx-check size-3.5 text-accent-wash-ink" aria-label="Your vote" />}</span>
                   <span className="tabular-nums text-ink-2">{share}%</span>
                 </span>
               </li>

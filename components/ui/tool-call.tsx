@@ -38,7 +38,7 @@ export function ToolCall({ name, status = "done", summary, input, output, durati
       </span>
       {duration && <span className="shrink-0 text-xs tabular-nums text-muted">{duration}</span>}
       <span aria-live="polite" className="flex shrink-0 items-center [&_svg]:size-4">
-        {status === "running" ? <Spinner label="Running" className="size-4" /> : status === "error" ? <WarningIcon aria-hidden className="text-danger" /> : <CheckIcon aria-hidden className="text-success" />}
+        {status === "running" ? <Spinner label="Running" className="size-4" /> : status === "error" ? <WarningIcon aria-hidden className="text-danger" /> : <CheckIcon aria-hidden className="vx-check text-success" />}
         {status !== "running" && <span className="sr-only">{word[status]}</span>}
       </span>
     </>
@@ -49,12 +49,12 @@ export function ToolCall({ name, status = "done", summary, input, output, durati
       {parts.length ? (
         <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)} className={cn(row, "hover:bg-paper-2 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus")}>
           {line}
-          <ChevronDownIcon aria-hidden className={cn("size-4 shrink-0 text-muted transition-transform duration-[var(--dur-short)] motion-reduce:transition-none", open && "rotate-180")} />
+          <ChevronDownIcon aria-hidden className={cn("size-4 shrink-0 text-muted transition-transform duration-[var(--dur-spring)] ease-[var(--spring)] motion-reduce:transition-none", open && "rotate-180")} />
         </button>
       ) : (
         <div className={row}>{line}</div>
       )}
-      <dl id={id} hidden={!open || !parts.length} className="grid gap-2 px-3 pb-3 pt-1">
+      <dl id={id} hidden={!open || !parts.length} className="vx-fade-up grid gap-2 px-3 pb-3 pt-1">
         {parts.map(([label, value]) => (
           <div key={label} className="grid gap-1">
             <dt className="text-xs font-medium text-muted">{label}</dt>

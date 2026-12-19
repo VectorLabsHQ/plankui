@@ -19,8 +19,8 @@ export function CheckboxCard({ title, description, media, checked, defaultChecke
   return (
     <label
       className={cn(
-        "vx-glass flex cursor-pointer items-start gap-3 rounded-card border border-card-border bg-card p-3.5 shadow-card",
-        "transition-[border-color,background-color] duration-[var(--dur-micro)] hover:border-rule-2",
+        "vx-press [--press-scale:0.985] vx-glass flex cursor-pointer items-start gap-3 rounded-card border border-card-border bg-card p-3.5 shadow-card",
+        "hover:border-rule-2",
         // Radix marks a checked box with data-state, Base UI with data-checked.
         "has-[[data-state=checked]]:border-accent has-[[data-state=checked]]:bg-accent-wash/50 has-[[data-checked]]:border-accent has-[[data-checked]]:bg-accent-wash/50",
         disabled && "cursor-not-allowed opacity-55",

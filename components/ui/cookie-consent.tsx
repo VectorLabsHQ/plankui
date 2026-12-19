@@ -41,7 +41,7 @@ export function CookieConsent({ onDecide, policyHref, className }: CookieConsent
         </p>
       </div>
       {choosing && (
-        <ul className="grid gap-1 rounded-input bg-paper-2 p-1.5">
+        <ul className="vx-fade-up grid gap-1 rounded-input bg-paper-2 p-1.5">
           {kinds.map(([key, label, help]) => (
             <li key={key} className="flex items-center justify-between gap-4 rounded-input px-2.5 py-2">
               <span className="grid gap-0.5">

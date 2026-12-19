@@ -29,7 +29,7 @@ export function CopyButton({ value, label, onCopied, variant = "secondary", size
       }
       {...props}
     >
-      {done ? <CheckIcon className="text-success" /> : <CopyIcon />}
+      {done ? <CheckIcon className="vx-check text-success" /> : <CopyIcon />}
       {label && (done ? "Copied" : label)}
     </Button>
   );

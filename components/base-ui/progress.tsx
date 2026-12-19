@@ -20,7 +20,7 @@ export function Progress({
         className={cn("relative block h-2 w-full overflow-hidden rounded-full bg-[color:var(--track-off)] shadow-[inset_0_1px_1px_oklch(0%_0_0/0.06)]", className)}
       >
         <ProgressPrimitive.Indicator
-          className={cn("block h-full rounded-full transition-[width] duration-[var(--dur-short)] ease-[var(--ease-out)]", fill)}
+          className={cn("vx-fill block h-full rounded-full transition-[width] duration-[var(--dur-spring)] ease-[var(--spring)]", fill)}
         />
       </ProgressPrimitive.Track>
     </ProgressPrimitive.Root>

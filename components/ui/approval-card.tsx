@@ -73,8 +73,8 @@ export function ApprovalCard({ title, description, children, status, onApprove, 
           <Button size="sm" variant={destructive ? "danger" : "primary"} disabled={busy !== null} loading={busy === "approved"} onClick={() => decide("approved", onApprove)}>{approveLabel}</Button>
         </div>
       ) : (
-        <p ref={result} tabIndex={-1} className="flex items-center gap-2 text-sm font-medium outline-none">
-          {now === "approved" ? <CheckIcon aria-hidden className="size-4 text-success" /> : <XIcon aria-hidden className="size-4 text-muted" />}
+        <p ref={result} tabIndex={-1} className="vx-fade-up flex items-center gap-2 text-sm font-medium outline-none">
+          {now === "approved" ? <CheckIcon aria-hidden className="vx-check size-4 text-success" /> : <XIcon aria-hidden className="size-4 text-muted" />}
           {now === "approved" ? "Approved" : "Rejected"}
         </p>
       )}

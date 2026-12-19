@@ -4,6 +4,7 @@ import * as React from "react";
 import { PlusIcon, TrashIcon } from "@plankui/icons";
 import { cn } from "@/lib/cn";
 import { Checkbox } from "./checkbox";
+import { collapse } from "./reveal";
 
 export interface Task {
   id: string;
@@ -33,6 +34,10 @@ export function TaskList({ tasks: controlled, onTasksChange, title = "Tasks", ad
     setInner(next);
     onTasksChange?.(next);
   };
+  // Read when the row has gone, so two quick deletes both count.
+  const latest = React.useRef(tasks);
+  latest.current = tasks;
+  const remove = (id: string) => set((latest.current = latest.current.filter((x) => x.id !== id)));
   const [draft, setDraft] = React.useState("");
   const done = tasks.filter((t) => t.done).length;
   const pct = tasks.length ? (done / tasks.length) * 100 : 0;
@@ -45,26 +50,26 @@ export function TaskList({ tasks: controlled, onTasksChange, title = "Tasks", ad
           <span className="text-xs tabular-nums text-muted">{done} of {tasks.length} done</span>
         </div>
         <div className="h-1.5 overflow-hidden rounded-full bg-paper-3" role="progressbar" aria-label="Tasks done" aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100}>
-          <div className="h-full origin-left rounded-full bg-accent transition-transform duration-[var(--dur-short)] ease-[var(--ease-out)]" style={{ transform: `scaleX(${pct / 100})` }} />
+          <div className="h-full origin-left rounded-full bg-accent transition-transform duration-[var(--dur-spring)] ease-[var(--spring)]" style={{ transform: `scaleX(${pct / 100})` }} />
         </div>
       </header>
       <ul className="grid gap-0.5">
         {tasks.map((t) => (
-          <li key={t.id} className="group flex items-center gap-3 rounded-input px-2 py-2 hover:bg-paper-2">
+          <li key={t.id} className="vx-fade-up group flex items-center gap-3 rounded-input px-2 py-2 hover:bg-paper-2">
             <Checkbox
               id={`${id}-${t.id}`}
               checked={!!t.done}
               onCheckedChange={(v) => set(tasks.map((x) => (x.id === t.id ? { ...x, done: v === true } : x)))}
             />
             <label htmlFor={`${id}-${t.id}`} className="grid min-w-0 flex-1 cursor-pointer">
-              <span className={cn("truncate text-sm transition-colors duration-[var(--dur-micro)]", t.done ? "text-muted line-through" : "text-ink")}>{t.title}</span>
+              <span className={cn("truncate text-sm transition-colors duration-[var(--dur-micro)]", t.done ? "text-muted" : "text-ink")}><span className="vx-strike" data-on={!!t.done}>{t.title}</span></span>
               {t.meta && <span className="truncate text-xs text-muted">{t.meta}</span>}
             </label>
             {t.priority && !t.done && <span className={cn("rounded-sm px-1.5 py-0.5 text-[11px] font-medium capitalize", tone[t.priority])}>{t.priority}</span>}
             <button
               type="button"
               aria-label={`Delete ${t.title}`}
-              onClick={() => set(tasks.filter((x) => x.id !== t.id))}
+              onClick={(e) => collapse(e.currentTarget.closest("li"), () => remove(t.id))}
               className="grid size-7 place-items-center rounded-sm text-muted opacity-0 hover:bg-paper-3 hover:text-danger-wash-ink focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-focus group-hover:opacity-100"
             >
               <TrashIcon className="size-3.5" />

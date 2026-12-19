@@ -549,11 +549,6 @@ html[data-input="pointer"] :focus-visible { outline: none; }
 html body[data-scroll-locked] { overflow: clip !important; margin-right: 0 !important; padding-right: 0 !important; }
 
 
-/* Blog covers (src/site/blog.tsx): the raised surface with a faint wash of the accent from the top. */
-.vx-blog-cover {
-  background: radial-gradient(80% 90% at 50% 0%, color-mix(in oklch, var(--accent) 16%, transparent), transparent 70%), var(--paper-2);
-}
-
 /* The theme editor docks on the right; on wide screens the page makes room instead of hiding under it. */
 @media (min-width: 1280px) {
   html.vx-editor-open body { padding-right: 380px; }

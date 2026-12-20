@@ -13,7 +13,7 @@
 
 <a href="https://www.producthunt.com/products/plankui?utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-plankui"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1324147&theme=light" alt="PlankUI on Product Hunt" width="250" height="54"></a>
 
-**98 free React components and 35 ready-made blocks for Tailwind CSS v4.** Choose Radix UI or Base UI and copy the components into your project. Shared CSS variables power six themes, five styles, and light and dark mode.
+**103 free React components and 35 ready-made blocks for Tailwind CSS v4.** Choose Radix UI or Base UI and copy the components into your project. Shared CSS variables power six themes, five styles, and light and dark mode.
 
 [Website](https://plankui.com) · [Docs](https://plankui.com/docs) · [Component playground](https://plankui.com/docs/components) · [MCP setup](https://plankui.com/docs/mcp)
 
@@ -127,6 +127,8 @@ Select a component to see its live preview and usage examples. Run its CLI comma
 | [Number input](https://plankui.com/docs/components/number-input) | A number field with step keys. Arrow keys step by one, Shift by ten. | `npx plankui@latest add number-input` |
 | [Input OTP](https://plankui.com/docs/components/input-otp) | One-time code entry with auto-advance, paste support and grouped cells. | `npx plankui@latest add input-otp` |
 | [Calendar](https://plankui.com/docs/components/calendar) | A month grid with event dots, disabled days and full keyboard navigation. | `npx plankui@latest add calendar` |
+| [File upload](https://plankui.com/docs/components/file-upload) | A drop zone that is also a button, with a list of files and their progress. | `npx plankui@latest add file-upload` |
+| [Date picker](https://plankui.com/docs/components/date-picker) | A field that opens a calendar, plus DateRangePicker with quick presets. | `npx plankui@latest add date-picker` |
 | [Password input](https://plankui.com/docs/components/password-input) | A password field with a show and hide key and an optional strength meter. | `npx plankui@latest add password-input` |
 | [Tag input](https://plankui.com/docs/components/tag-input) | Type and press Enter or comma to add tags, with suggestions and a limit. | `npx plankui@latest add tag-input` |
 | [Rating](https://plankui.com/docs/components/rating) | Stars as a radio group with hover preview, arrow keys and a read-only mode. | `npx plankui@latest add rating` |
@@ -195,8 +197,10 @@ Select a component to see its live preview and usage examples. Run its CLI comma
 | [Chip](https://plankui.com/docs/components/chip) | A compact, removable token for filters and selections. | `npx plankui@latest add chip` |
 | [Reveal](https://plankui.com/docs/components/reveal) | Children rise in one after another as they scroll into view, once. Charts inside wait for that moment too. | `npx plankui@latest add reveal` |
 | [Count up](https://plankui.com/docs/components/count-up) | A number that springs to its new value once it is on screen. Still under reduced motion. | `npx plankui@latest add count-up` |
+| [Carousel](https://plankui.com/docs/components/carousel) | Slides on a scroll-snap track with arrows, dots, swipe and arrow keys. | `npx plankui@latest add carousel` |
 | [Timeline](https://plankui.com/docs/components/timeline) | A vertical list of events joined by a line, with icons and tones. | `npx plankui@latest add timeline` |
 | [Divider](https://plankui.com/docs/components/divider) | A rule with an optional label, such as “or” between sign-in options or a date between messages. | `npx plankui@latest add divider` |
+| [Data table](https://plankui.com/docs/components/data-table) | Search, column filters, sorting, row selection with bulk actions, and pages. | `npx plankui@latest add data-table` |
 
 ### Navigation
 
@@ -210,6 +214,7 @@ Select a component to see its live preview and usage examples. Run its CLI comma
 | [Breadcrumb](https://plankui.com/docs/components/breadcrumb) | Where the current page sits in the hierarchy, with links back up. | `npx plankui@latest add breadcrumb` |
 | [Pagination](https://plankui.com/docs/components/pagination) | Move through pages of results, with gaps for long ranges. | `npx plankui@latest add pagination` |
 | [Stepper](https://plankui.com/docs/components/stepper) | Progress through a multi-step flow, horizontal or vertical. | `npx plankui@latest add stepper` |
+| [Sidebar](https://plankui.com/docs/components/sidebar) | App navigation that collapses to an icon rail, with sections, badges and tooltips. | `npx plankui@latest add sidebar` |
 
 ### Charts
 

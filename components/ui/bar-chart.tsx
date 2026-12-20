@@ -44,7 +44,7 @@ export function BarChart({ data, height = 200, format = (n) => n.toLocaleString(
   const mean = data.reduce((a, d) => a + d.value, 0) / (data.length || 1);
   const [hover, setHover] = React.useState<number | null>(null);
   return (
-    <div className={cn("grid gap-x-3 gap-y-2", axis ? "grid-cols-[auto_minmax(0,1fr)]" : "grid-cols-[0_minmax(0,1fr)] gap-x-0", className)} role="img" aria-label={rest["aria-label"] ?? "Bar chart"}>
+    <div className={cn("grid gap-x-3 gap-y-2", axis ? "grid-cols-[auto_minmax(0,1fr)]" : "grid-cols-[0_minmax(0,1fr)] gap-x-0", className)} role="group" aria-label={rest["aria-label"] ?? "Bar chart"}>
       <div className={cn("relative text-right text-[11px] tabular-nums text-muted", !axis && "invisible")} style={{ height }}>
         {axis && <span aria-hidden className="invisible">{format(top)}</span>}
         {Array.from({ length: ticks + 1 }, (_, i) => (

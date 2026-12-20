@@ -80,7 +80,13 @@ export function Calendar(props: CalendarProps) {
     if (d.getMonth() !== month.getMonth() || d.getFullYear() !== month.getFullYear()) setMonth(new Date(d.getFullYear(), d.getMonth(), 1));
     requestAnimationFrame(() => grid.current?.querySelector<HTMLButtonElement>(`[data-day="${d.toDateString()}"]`)?.focus());
   };
-  const shift = (n: number) => setMonth(new Date(month.getFullYear(), month.getMonth() + n, 1));
+  // The first of the new month takes the Tab stop, so the grid can still be reached from the keyboard.
+  const shift = (n: number) => {
+    const first = new Date(month.getFullYear(), month.getMonth() + n, 1);
+    setMonth(first);
+    setFocus(first);
+  };
+  const title = React.useId();
 
   const end = range.to ?? (range.from && hover && day(hover) > day(range.from) ? hover : undefined);
   const inRange = (d: Date) => !!range.from && !!end && day(d) > day(range.from) && day(d) < day(end);
@@ -93,18 +99,20 @@ export function Calendar(props: CalendarProps) {
         <button type="button" onClick={() => shift(-1)} aria-label="Previous month" className="grid size-8 place-items-center rounded-input text-ink-2 hover:bg-paper-3 focus-visible:outline-2 focus-visible:outline-focus">
           <ChevronLeftIcon className="size-4" />
         </button>
-        <p className="text-sm font-semibold" aria-live="polite">
+        <p id={title} className="text-sm font-semibold" aria-live="polite">
           {month.toLocaleDateString(undefined, { month: "long", year: "numeric" })}
         </p>
         <button type="button" onClick={() => shift(1)} aria-label="Next month" className="grid size-8 place-items-center rounded-input text-ink-2 hover:bg-paper-3 focus-visible:outline-2 focus-visible:outline-focus">
           <ChevronRightIcon className="size-4" />
         </button>
       </div>
-      <div className="grid grid-cols-7 pb-1 text-center text-xs text-muted">
-        {Array.from({ length: 7 }, (_, i) => <span key={i}>{names[(i + weekStartsOn) % 7]}</span>)}
-      </div>
-      <div ref={grid} role="grid" className="grid grid-cols-7 gap-y-1" onMouseLeave={() => setHover(null)}>
-        {days.map((d) => {
+      <div ref={grid} role="grid" aria-labelledby={title} className="grid gap-y-1" onMouseLeave={() => setHover(null)}>
+        <div role="row" className="grid grid-cols-7 text-center text-xs text-muted">
+          {Array.from({ length: 7 }, (_, i) => <span key={i} role="columnheader">{names[(i + weekStartsOn) % 7]}</span>)}
+        </div>
+        {Array.from({ length: 6 }, (_, w) => (
+        <div key={w} role="row" className="grid grid-cols-7">
+        {days.slice(w * 7, w * 7 + 7).map((d) => {
           const out = d.getMonth() !== month.getMonth();
           const dis = isDisabled?.(d);
           const hasEvent = events.some((e) => same(e, d));
@@ -113,6 +121,8 @@ export function Calendar(props: CalendarProps) {
           return (
             <div
               key={d.toISOString()}
+              role="gridcell"
+              aria-selected={sel}
               className={cn(
                 "relative",
                 band && "bg-accent-wash",
@@ -125,7 +135,6 @@ export function Calendar(props: CalendarProps) {
                 data-day={d.toDateString()}
                 tabIndex={same(d, focus) ? 0 : -1}
                 disabled={dis}
-                aria-pressed={sel}
                 aria-label={d.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}
                 onClick={() => { pick(d); setFocus(d); }}
                 onMouseEnter={() => isRange && setHover(d)}
@@ -143,7 +152,7 @@ export function Calendar(props: CalendarProps) {
                     : band
                       ? "text-accent-wash-ink hover:bg-accent/15"
                       : out
-                        ? "text-muted/60 hover:bg-paper-3"
+                        ? "text-muted hover:bg-paper-3"
                         : "text-ink hover:bg-paper-3",
                   !sel && same(d, today) && "font-semibold text-accent-wash-ink ring-1 ring-inset ring-accent/40",
                 )}
@@ -154,6 +163,8 @@ export function Calendar(props: CalendarProps) {
             </div>
           );
         })}
+        </div>
+        ))}
       </div>
     </div>
   );

@@ -4,8 +4,6 @@
 icons and names as the web package [`@plankui/icons`](https://www.npmjs.com/package/@plankui/icons). MIT licence,
 by Vector Labs.
 
-The drawings are from [Hugeicons](https://hugeicons.com)' free Stroke Rounded set (MIT, © Hugeicons).
-
 Browse and search them at [plankui.com/docs/icons](https://plankui.com/docs/icons); each icon's popup has its
 React Native import.
 

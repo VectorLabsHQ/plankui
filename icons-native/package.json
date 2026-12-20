@@ -1,7 +1,7 @@
 {
   "name": "@plankui/icons-native",
   "version": "0.9.1",
-  "description": "PlankUI Icons for React Native: rounded outline icons on a 24 px grid, drawn with react-native-svg, with the same names as @plankui/icons. Drawings from Hugeicons' free set.",
+  "description": "PlankUI Icons for React Native: rounded outline icons on a 24 px grid, drawn with react-native-svg, with the same names as @plankui/icons.",
   "type": "module",
   "main": "./lib/index.js",
   "module": "./lib/index.js",

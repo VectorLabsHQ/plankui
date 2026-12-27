@@ -39,11 +39,11 @@ export function SecuritySessions({ sessions, onSignOut, onSignOutOthers, twoFact
   const id = React.useId();
   const others = sessions.filter((s) => !s.current).length;
   return (
-    <section aria-label="Sign-in and security" className={cn("vx-glass grid gap-5 rounded-panel border border-card-border bg-card p-5 text-ink shadow-card", className)}>
+    <section aria-label="Sign-in and security" className={cn("vx-glass grid gap-6 rounded-panel border border-card-border bg-card p-6 text-ink shadow-card", className)}>
       {twoFactor != null && (
         <div className="flex items-center gap-3 rounded-input bg-paper-2 px-3 py-3">
           <ShieldIcon aria-hidden className="size-5 shrink-0 text-muted" />
-          <div className="grid min-w-0 flex-1 gap-0.5">
+          <div className="grid min-w-0 flex-1 gap-1">
             <label htmlFor={id} className="text-sm font-medium">Two-factor sign-in</label>
             <span id={`${id}-note`} className="text-xs text-muted">{twoFactor ? "On. New devices ask for a code from your app." : "Off. Turn it on so a password alone is not enough."}</span>
           </div>
@@ -52,7 +52,7 @@ export function SecuritySessions({ sessions, onSignOut, onSignOutOthers, twoFact
       )}
       <div className="grid gap-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="grid gap-0.5">
+          <div className="grid gap-1">
             <h3 className="font-semibold">Where you are signed in</h3>
             <p className="text-sm text-muted">Sign out of any device you do not know.</p>
           </div>
@@ -78,9 +78,9 @@ export function SecuritySessions({ sessions, onSignOut, onSignOutOthers, twoFact
           {sessions.map((s) => {
             const Icon = icons[s.kind ?? "laptop"];
             return (
-              <li key={s.id} className="flex flex-wrap items-center gap-3 rounded-input border border-rule px-3 py-2.5">
+              <li key={s.id} className="flex flex-wrap items-center gap-3 rounded-input border border-rule px-3 py-3">
                 <Icon aria-hidden className="size-5 shrink-0 text-muted" />
-                <div className="grid min-w-0 flex-1 gap-0.5">
+                <div className="grid min-w-0 flex-1 gap-1">
                   <span className="flex flex-wrap items-center gap-2 text-sm font-medium">
                     {s.device}
                     {s.current && <Badge variant="success">This device</Badge>}

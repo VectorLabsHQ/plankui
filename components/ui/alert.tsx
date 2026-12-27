@@ -3,7 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { AlertCircleIcon, CheckCircleIcon, InfoIcon, WarningIcon, XIcon } from "@plankui/icons";
 import { cn } from "@/lib/cn";
 
-const alertVariants = cva("relative flex gap-3 rounded-card border p-3.5 text-sm", {
+const alertVariants = cva("relative flex gap-3 rounded-card border p-4 text-sm", {
   variants: {
     variant: {
       info: "border-rule bg-paper-2 text-ink [&>svg]:text-accent",
@@ -27,11 +27,11 @@ export function Alert({ className, variant = "info", title, action, onDismiss, c
   const Icon = icons[variant ?? "info"];
   return (
     <div role="alert" className={cn(alertVariants({ variant }), className)} {...props}>
-      <Icon className="mt-0.5 size-4 shrink-0" />
+      <Icon className="mt-1 size-4 shrink-0" />
       <div className="grid flex-1 gap-1">
         {title && <p className="font-medium">{title}</p>}
         {children && <div className="opacity-90">{children}</div>}
-        {action && <div className="mt-1.5 flex gap-2">{action}</div>}
+        {action && <div className="mt-2 flex gap-2">{action}</div>}
       </div>
       {onDismiss && (
         <button

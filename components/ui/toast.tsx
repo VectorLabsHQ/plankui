@@ -109,10 +109,10 @@ function ToastCard({ toast: t }: { toast: ToastItem }) {
       onPointerMove={onMove}
       onPointerUp={onUp}
       onPointerCancel={onUp}
-      className="vx-toast pointer-events-auto flex touch-pan-y select-none items-start gap-3 rounded-card border border-pop-border bg-pop p-3.5 text-sm text-ink shadow-pop vx-glass"
+      className="vx-toast pointer-events-auto flex touch-pan-y select-none items-start gap-3 rounded-card border border-pop-border bg-pop p-4 text-sm text-ink shadow-pop vx-glass"
     >
-      <Icon className={cn("mt-0.5 size-4 shrink-0", iconTone[t.tone ?? "default"])} />
-      <div className="grid flex-1 gap-0.5">
+      <Icon className={cn("mt-1 size-4 shrink-0", iconTone[t.tone ?? "default"])} />
+      <div className="grid flex-1 gap-1">
         <p className="font-medium">{t.title}</p>
         {t.description && <p className="text-muted">{t.description}</p>}
       </div>
@@ -123,7 +123,7 @@ function ToastCard({ toast: t }: { toast: ToastItem }) {
             t.action!.onClick();
             dismissToast(t.id);
           }}
-          className="rounded-sm px-1.5 py-0.5 text-sm font-medium text-accent hover:bg-accent-wash focus-visible:outline-2 focus-visible:outline-focus"
+          className="rounded-sm px-2 py-1 text-sm font-medium text-accent hover:bg-accent-wash focus-visible:outline-2 focus-visible:outline-focus"
         >
           {t.action.label}
         </button>

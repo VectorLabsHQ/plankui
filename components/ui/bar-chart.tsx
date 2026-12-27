@@ -45,11 +45,11 @@ export function BarChart({ data, height = 200, format = (n) => n.toLocaleString(
   const [hover, setHover] = React.useState<number | null>(null);
   return (
     <div className={cn("grid gap-x-3 gap-y-2", axis ? "grid-cols-[auto_minmax(0,1fr)]" : "grid-cols-[0_minmax(0,1fr)] gap-x-0", className)} role="group" aria-label={rest["aria-label"] ?? "Bar chart"}>
-      <div className={cn("relative text-right text-[11px] tabular-nums text-muted", !axis && "invisible")} style={{ height }}>
+      <div className={cn("relative text-right text-xs tabular-nums text-muted", !axis && "invisible")} style={{ height }}>
         {axis && <span aria-hidden className="invisible">{format(top)}</span>}
         {Array.from({ length: ticks + 1 }, (_, i) => (
           <span key={i} className="absolute right-0 -translate-y-1/2" style={{ top: `${(i / ticks) * 100}%` }}>
-            {format(Math.round(top - (top / ticks) * i))}
+            {format(Math.round((top - (top / ticks) * i) * 100) / 100)}
           </span>
         ))}
       </div>
@@ -71,19 +71,19 @@ export function BarChart({ data, height = 200, format = (n) => n.toLocaleString(
                 onMouseEnter={() => setHover(i)}
                 onFocus={() => setHover(i)}
                 onBlur={() => setHover(null)}
-                className="group relative flex-1 rounded-[6px] bg-[var(--chart-track,var(--paper-2))] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                className="group relative flex-1 rounded-[calc(6px*var(--radius-factor))] bg-[var(--chart-track,var(--paper-2))] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
               >
                 {other !== undefined && (
                   <span
-                    className={cn("vx-bar absolute bottom-0 left-0 right-[54%] rounded-[4px] transition-[height,opacity] duration-[var(--dur-spring)] ease-[var(--spring)]", hover !== null && hover !== i && "opacity-35")}
-                    style={{ height: `${(other / top) * 100}%`, animationDelay: `${i * 35}ms`, background: compare!.color ?? "color-mix(in oklab, var(--accent) 35%, var(--card))" }}
+                    className={cn("vx-bar absolute bottom-0 left-0 right-[54%] rounded-[calc(4px*var(--radius-factor))] transition-[height,opacity] duration-[var(--dur-spring)] ease-[var(--spring)]", hover !== null && hover !== i && "opacity-35")}
+                    style={{ height: `${(other / top) * 100}%`, animationDelay: `${i * 35}ms`, background: compare!.color ?? "color-mix(in oklab, var(--accent) 50%, var(--card))" }}
                   />
                 )}
                 <span
                   className={cn(
-                    "vx-bar absolute inset-0 rounded-[6px] transition-[clip-path,opacity] duration-[var(--dur-spring)] ease-[var(--spring)]",
+                    "vx-bar absolute inset-0 rounded-[calc(6px*var(--radius-factor))] transition-[clip-path,opacity] duration-[var(--dur-spring)] ease-[var(--spring)]",
                     other !== undefined && "left-[54%]",
-                    on ? "opacity-100" : hover !== null ? "opacity-35" : "opacity-60",
+                    on ? "opacity-100" : hover !== null ? "opacity-35" : highlight === undefined ? "opacity-100" : "opacity-80",
                   )}
                   style={{ backgroundImage: barFill(d.color ?? (colorful ? SERIES[i % 5] : SERIES[0])), backgroundSize: `100% ${Math.max(pct, 1)}%`, backgroundPosition: "bottom", backgroundRepeat: "no-repeat", clipPath: `inset(${100 - pct}% 0 0 0 round 6px)`, animationDelay: `${i * 35}ms` }}
                 />
@@ -99,7 +99,7 @@ export function BarChart({ data, height = 200, format = (n) => n.toLocaleString(
         {average && <span aria-hidden className="pointer-events-none absolute inset-x-0 border-t border-dashed border-ink-2" style={{ bottom: `${(mean / top) * 100}%` }} />}
       </div>
       <span />
-      <div className="flex gap-[6%] px-[2%] text-center text-[11px] text-muted">
+      <div className="flex gap-[6%] px-[2%] text-center text-xs text-muted">
         {data.map((d, i) => <span key={i} className="flex-1 truncate">{d.label}</span>)}
       </div>
     </div>

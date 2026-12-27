@@ -27,14 +27,14 @@ export function ChartCard({ title, value, delta, invert, caption, action, footer
   const Trend = delta !== undefined && delta < 0 ? TrendingDownIcon : TrendingUpIcon;
   return (
     <section aria-label={title} data-surface="" className={cn("flex min-w-0 flex-col text-ink", flat ? "gap-4" : "vx-glass gap-2 rounded-panel border border-card-border bg-[var(--chart-shell,var(--card))] p-2 shadow-card", className)}>
-      <header className={cn("flex items-start justify-between gap-3", !flat && "px-2.5 pt-2")}>
+      <header className={cn("flex items-start justify-between gap-3", !flat && "px-3 pt-2")}>
         <div className="grid min-w-0 gap-1">
           <h3 className="text-sm font-medium text-muted">{title}</h3>
           {value !== undefined && (
             <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
               <span className="text-2xl font-semibold tracking-[-0.02em] tabular-nums">{value}</span>
               {delta !== undefined && (
-                <span className={cn("flex items-center gap-0.5 self-center rounded-full py-0.5 pl-1 pr-1.5 text-xs font-semibold", good ? "bg-success-wash text-success-wash-ink" : "bg-danger-wash text-danger-wash-ink")}>
+                <span className={cn("flex items-center gap-1 self-center rounded-full py-1 pl-1 pr-2 text-xs font-semibold", good ? "bg-success-wash text-success-wash-ink" : "bg-danger-wash text-danger-wash-ink")}>
                   <Trend className="size-3" /> {Math.abs(delta)}%
                 </span>
               )}
@@ -45,7 +45,7 @@ export function ChartCard({ title, value, delta, invert, caption, action, footer
         {action && <div className="shrink-0">{action}</div>}
       </header>
       <div className={cn(!flat && "rounded-input border border-[var(--chart-panel-border,transparent)] bg-[var(--chart-panel,var(--paper))] p-3 shadow-[var(--elev-chart-panel,0_1px_1px_oklch(0%_0_0/0.05))]")}>{children}</div>
-      {footer && <div className={cn("text-sm text-muted", flat ? "border-t border-rule pt-3" : "px-2.5 pb-1")}>{footer}</div>}
+      {footer && <div className={cn("text-sm text-muted", flat ? "border-t border-rule pt-3" : "px-3 pb-1")}>{footer}</div>}
     </section>
   );
 }

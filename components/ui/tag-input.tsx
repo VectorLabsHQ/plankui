@@ -37,11 +37,11 @@ export function TagInput({ value, defaultValue = [], onValueChange, placeholder 
   };
   const open = text.length > 0 ? suggestions.filter((s) => s.toLowerCase().includes(text.toLowerCase()) && !tags.includes(s)).slice(0, 5) : [];
   return (
-    <div className={cn("relative grid gap-1.5", className)}>
+    <div className={cn("relative grid gap-2", className)}>
       <div
         onClick={() => input.current?.focus()}
         className={cn(
-          "vx-glass flex min-h-9 flex-wrap items-center gap-1.5 rounded-input border border-field-border bg-field px-1.5 py-1 shadow-field",
+          "vx-glass flex min-h-9 flex-wrap items-center gap-2 rounded-input border border-field-border bg-field px-2 py-1 shadow-field",
           "focus-within:field-focus",
         )}
       >
@@ -59,11 +59,11 @@ export function TagInput({ value, defaultValue = [], onValueChange, placeholder 
           }}
           placeholder={full ? `${max} tags maximum` : tags.length ? "" : placeholder}
           aria-label={rest["aria-label"] ?? placeholder}
-          className="h-6 min-w-24 flex-1 bg-transparent px-1.5 text-sm text-ink outline-none placeholder:text-muted disabled:cursor-not-allowed"
+          className="h-6 min-w-24 flex-1 bg-transparent px-2 text-sm text-ink outline-none placeholder:text-muted disabled:cursor-not-allowed"
         />
       </div>
       {open.length > 0 && (
-        <ul role="listbox" className={cn(menuPanel, "absolute inset-x-0 top-full mt-1 grid gap-0.5")}>
+        <ul role="listbox" className={cn(menuPanel, "absolute inset-x-0 top-full mt-1 grid gap-1")}>
           {open.map((s) => (
             <li key={s}>
               <button

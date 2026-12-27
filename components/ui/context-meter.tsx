@@ -28,7 +28,7 @@ export function ContextMeter({ parts, max, className }: ContextMeterProps) {
     <Popover>
       <PopoverTrigger
         aria-label={`Context ${percent}% full`}
-        className={cn("inline-flex h-8 items-center gap-1.5 rounded-pill px-2.5 text-xs font-medium tabular-nums text-ink-2 hover:bg-paper-3 hover:text-ink focus-visible:outline-2 focus-visible:outline-focus", className)}
+        className={cn("inline-flex h-8 items-center gap-2 rounded-pill px-3 text-xs font-medium tabular-nums text-ink-2 hover:bg-paper-3 hover:text-ink focus-visible:outline-2 focus-visible:outline-focus", className)}
       >
         <svg aria-hidden viewBox="0 0 18 18" className="size-4 -rotate-90" fill="none" strokeWidth={2.5}>
           <circle cx={9} cy={9} r={7} stroke="var(--track-off)" />
@@ -44,7 +44,7 @@ export function ContextMeter({ parts, max, className }: ContextMeterProps) {
         <div aria-hidden className="flex h-2 gap-px overflow-hidden rounded-full bg-[color:var(--track-off)]">
           {parts.map((p, i) => <span key={p.label} style={{ width: `${(p.tokens / Math.max(used, max)) * 100}%`, background: fills[i % fills.length] }} />)}
         </div>
-        <ul className="grid gap-1.5 text-[13px]">
+        <ul className="grid gap-2 text-sm">
           {parts.map((p, i) => (
             <li key={p.label} className="flex items-center gap-2">
               <span aria-hidden className="size-2 rounded-full" style={{ background: fills[i % fills.length] }} />

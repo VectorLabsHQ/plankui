@@ -70,7 +70,7 @@ export default function BlogTemplate({ hideNav = false }: { hideNav?: boolean })
             <article className="grid max-w-prose content-start gap-6">
               <header className="grid gap-3">
                 <Badge variant={tone[open.tag]} className="w-fit">{open.tag}</Badge>
-                <h2 className="text-[clamp(1.6rem,3cqi,2.4rem)] leading-tight">{open.title}</h2>
+                <h2 className="text-[clamp(1.5rem,3cqi,2.25rem)] leading-tight">{open.title}</h2>
                 <p className="text-ink-2">{open.summary}</p>
                 <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
                   <span className="flex items-center gap-2 text-ink-2"><Avatar size="xs" fallback={initials(open.author)} /> {open.author}</span>
@@ -87,7 +87,7 @@ export default function BlogTemplate({ hideNav = false }: { hideNav?: boolean })
             </article>
             <nav aria-label="On this page" className="order-first grid content-start gap-2 text-sm @3xl:sticky @3xl:top-4 @3xl:order-none @3xl:self-start">
               <p className="font-medium">On this page</p>
-              <ul className="grid gap-1.5 border-l border-rule pl-3">
+              <ul className="grid gap-2 border-l border-rule pl-3">
                 {open.sections.map((s, i) => <li key={s.heading}><a href={`#${anchor(open.id, i)}`} className="text-muted no-underline hover:text-ink">{s.heading}</a></li>)}
               </ul>
             </nav>
@@ -99,7 +99,7 @@ export default function BlogTemplate({ hideNav = false }: { hideNav?: boolean })
 
   return (
     <div className="@container min-h-full bg-paper text-ink">
-      <main className="mx-auto grid max-w-5xl content-start gap-5 p-4 @xl:p-8">
+      <main className="mx-auto grid max-w-5xl content-start gap-6 p-4 @xl:p-8">
         {!hideNav && (
           <header className="grid gap-1">
             <h2 className="text-xl">Halyard blog</h2>
@@ -127,7 +127,7 @@ export default function BlogTemplate({ hideNav = false }: { hideNav?: boolean })
                 <button
                   type="button"
                   onClick={() => setOpenId(p.id)}
-                  className="grid w-full gap-2 rounded-card py-5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus group"
+                  className="grid w-full gap-2 rounded-card py-6 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus group"
                 >
                   <span className="flex flex-wrap items-center gap-2 text-sm text-muted">
                     <Badge variant={tone[p.tag]}>{p.tag}</Badge>

@@ -31,7 +31,7 @@ export function Sparkline({ values, width = 120, height = 36, area, color = "var
       viewBox={`0 0 ${width} ${height}`}
       width={width}
       height={height}
-      className={cn("overflow-visible", className)}
+      className={cn("min-w-0 max-w-full overflow-visible", className)}
       role="img"
       aria-label={rest["aria-label"] ?? `Trend from ${values[0]} to ${values[values.length - 1]}`}
     >

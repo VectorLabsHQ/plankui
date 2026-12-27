@@ -44,7 +44,7 @@ export default function ContactFormTemplate({ hideNav = false }: { hideNav?: boo
         <main className="grid content-start gap-6">
           {!hideNav && (
             <header className="grid gap-2">
-              <h2 className="text-[clamp(1.6rem,3cqi,2.2rem)] leading-tight">Talk to our team</h2>
+              <h2 className="text-[clamp(1.5rem,3cqi,2.25rem)] leading-tight">Talk to our team</h2>
               <p className="max-w-lg text-ink-2">Questions about plans, a project or a partnership. A person reads every message and replies within one working day.</p>
             </header>
           )}
@@ -56,12 +56,12 @@ export default function ContactFormTemplate({ hideNav = false }: { hideNav?: boo
               <Button variant="secondary" size="sm" onClick={() => { setSent(false); setForm({ name: "", email: "", company: "", size: "", message: "" }); setConsent(false); }}>Send another message</Button>
             </div>
           ) : (
-            <form noValidate onSubmit={submit} className="grid gap-5">
-              <div className="grid gap-1.5">
+            <form noValidate onSubmit={submit} className="grid gap-6">
+              <div className="grid gap-2">
                 <span id="topic-label" className="text-sm font-medium">What is it about?</span>
                 <Segmented aria-label="Topic" value={topic} onValueChange={setTopic} options={topics.map((t) => ({ value: t, label: t }))} className="w-fit max-w-full overflow-x-auto" />
               </div>
-              <div className="grid gap-5 @xl:grid-cols-2">
+              <div className="grid gap-6 @xl:grid-cols-2">
                 <Field label="Full name" error={errors.name}><Input autoComplete="name" value={form.name} onChange={set("name")} /></Field>
                 <Field label="Work email" error={errors.email}><Input type="email" autoComplete="email" value={form.email} onChange={set("email")} /></Field>
                 <Field label="Company" hint="Optional"><Input autoComplete="organization" value={form.company} onChange={set("company")} /></Field>
@@ -75,9 +75,9 @@ export default function ContactFormTemplate({ hideNav = false }: { hideNav?: boo
               <Field label="Message" error={errors.message} hint={`${form.message.length} of ${MAX}`}>
                 <Textarea rows={5} maxLength={MAX} value={form.message} onChange={set("message")} placeholder={topic === "Support" ? "What happened, and what did you expect?" : "What are you working on?"} />
               </Field>
-              <div className="grid gap-1.5">
-                <label className="flex items-start gap-2.5 text-sm text-ink-2">
-                  <Checkbox checked={consent} onCheckedChange={(v) => setConsent(v === true)} aria-invalid={errors.consent ? true : undefined} className="mt-0.5" />
+              <div className="grid gap-2">
+                <label className="flex items-start gap-3 text-sm text-ink-2">
+                  <Checkbox checked={consent} onCheckedChange={(v) => setConsent(v === true)} aria-invalid={errors.consent ? true : undefined} className="mt-1" />
                   You can contact me about this message. We never share your details.
                 </label>
                 {errors.consent && <p className="text-sm text-danger-wash-ink">{errors.consent}</p>}
@@ -90,8 +90,8 @@ export default function ContactFormTemplate({ hideNav = false }: { hideNav?: boo
         <aside className="grid content-start gap-4">
           <h3 className="text-sm font-medium text-muted">Other ways to reach us</h3>
           <ItemGroup className="-mx-3">
-            <Item media={<MailIcon />} title="hello@acme.com" description="For anything else" href="mailto:hello@acme.com" />
-            <Item media={<MapPinIcon />} title="Acme, 21 Rope Walk" description="Bristol, United Kingdom" />
+            <Item media={<MailIcon />} title="hello@halyard.example" description="For anything else" href="mailto:hello@halyard.example" />
+            <Item media={<MapPinIcon />} title="Halyard, 21 Rope Walk" description="Bristol, United Kingdom" />
             <Item media={<ClockIcon />} title="Monday to Friday" description="9:00 to 18:00 UK time" />
           </ItemGroup>
         </aside>

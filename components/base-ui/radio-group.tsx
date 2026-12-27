@@ -14,7 +14,7 @@ export interface RadioGroupProps
 }
 
 export function RadioGroup({ className, onValueChange, ...props }: RadioGroupProps) {
-  return <RadioGroupPrimitive className={cn("grid gap-2.5", className)} onValueChange={(v) => onValueChange?.(String(v))} {...props} />;
+  return <RadioGroupPrimitive className={cn("grid gap-3", className)} onValueChange={(v) => onValueChange?.(String(v))} {...props} />;
 }
 
 export function RadioGroupItem({
@@ -52,14 +52,14 @@ export function RadioCard({
   return (
     <label
       className={cn(
-        "vx-press vx-glass flex cursor-pointer items-start gap-3 rounded-card border border-card-border bg-card p-3.5 shadow-card",
+        "vx-press vx-glass flex cursor-pointer items-start gap-3 rounded-card border border-card-border bg-card p-4 shadow-card",
         "[--press-scale:0.985] hover:border-rule-2",
         "has-[[data-checked]]:border-accent has-[[data-checked]]:bg-accent-wash/50",
         className,
       )}
     >
-      <RadioGroupItem value={value} className="mt-0.5" />
-      <span className="grid gap-0.5">
+      <RadioGroupItem value={value} className="mt-1" />
+      <span className="grid gap-1">
         <span className="text-sm font-medium text-ink">{title}</span>
         {description && <span className="text-sm text-muted">{description}</span>}
       </span>

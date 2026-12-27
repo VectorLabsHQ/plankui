@@ -39,7 +39,7 @@
   --paper-3: oklch(92.2% 0 0);
   --ink: oklch(14.5% 0 0);
   --ink-2: oklch(37% 0 0);
-  --muted: oklch(52% 0 0);
+  --muted: oklch(50.5% 0 0);
   --rule: oklch(92.2% 0 0);
   --rule-2: oklch(87% 0 0);
   --field-edge: oklch(66.5% 0 0);
@@ -80,11 +80,6 @@
   --white: oklch(100% 0 0);
   --overlay: oklch(0% 0 0 / 0.4);
 
-  /* Chart series: the accent first, then four companions that stay distinct in every theme */
-  --chart-2: oklch(70% 0.17 350);
-  --chart-3: oklch(66% 0.17 295);
-  --chart-4: oklch(76% 0.15 62);
-  --chart-5: oklch(70% 0.15 165);
 }
 
 .dark, .dark[data-theme="volt"], .dark [data-theme="volt"] {
@@ -274,6 +269,7 @@
   --graphite-2: oklch(from var(--paper-2) calc(l + 0.01) c h);
   --graphite-rule: var(--rule);
   /* Keys on near-black need a clearly lighter face and edge, or they melt into the page. */
+  --dark-well: oklch(from var(--paper-2) calc(l + 0.045) c h);
   --dark-key: oklch(from var(--paper-2) calc(l + 0.085) c h);
   --dark-key-edge: oklch(from var(--rule-2) calc(l + 0.06) c h);
   --dark-key-hover: oklch(from var(--paper-2) calc(l + 0.13) c h);
@@ -323,6 +319,17 @@
   --focus: var(--ink);
   --ring: oklch(55% 0 0 / 0.3);
 }
+
+/* Chart series: the accent first, then pink, sky, orange and green at close to full strength. Where the accent is
+ * already one of them, that one becomes blue, so two series never share a hue. */
+:root, [data-theme] { --chart-2: oklch(63% 0.245 358); --chart-3: oklch(73% 0.145 220); --chart-4: oklch(72% 0.185 52); --chart-5: oklch(68% 0.195 148); }
+[data-theme="candy"] { --chart-2: oklch(58% 0.22 262); }
+[data-theme="ember"] { --chart-4: oklch(58% 0.22 262); }
+[data-theme="grove"], [data-theme="terminal"] { --chart-5: oklch(58% 0.22 262); }
+[data-accent] { --chart-2: oklch(63% 0.245 358); --chart-3: oklch(73% 0.145 220); --chart-4: oklch(72% 0.185 52); --chart-5: oklch(68% 0.195 148); }
+[data-accent="rose"] { --chart-2: oklch(58% 0.22 262); }
+[data-accent="amber"], [data-accent="vermilion"] { --chart-4: oklch(58% 0.22 262); }
+[data-accent="emerald"] { --chart-5: oklch(58% 0.22 262); }
 
 /* ───────── 6. Component styles ─────────
  * The :where() part re-applies a style inside a scoped theme so its tokens follow that palette. */
@@ -646,7 +653,7 @@
   --tray-border: var(--soft-tray-edge, transparent);
   /* Floating bars need an edge even where trays have none. */
   --float-border: var(--rule);
-  --pill-radius: calc(6px * var(--radius-factor));
+  --pill-radius: max(0px, calc(10px * var(--radius-factor) - 5px));
 }
 [data-style="flat"], :where([data-style="flat"]) :where([data-theme], .dark),
 [data-style="glass"], :where([data-style="glass"]) :where([data-theme], .dark),
@@ -665,7 +672,7 @@
   --thumb-image: none;
   --elev-thumb: 0 1px 3px var(--overlay);
   --float-border: var(--tray-border);
-  --pill-radius: var(--radius-input);
+  --pill-radius: max(0px, calc(10px * var(--radius-factor) - 5px));
 }
 [data-style="flat"], :where([data-style="flat"]) :where([data-theme], .dark) {
   --field-hover: color-mix(in oklab, var(--ink) 9%, var(--paper-2));
@@ -683,6 +690,31 @@
   :where(.bg-tray) > * {
     --key-face: var(--paper);
   }
+}
+/* Keys in a tray follow its corner: tray radius minus its 4px padding and 1px edge. */
+:where(.bg-tray) > * {
+  --radius-input: var(--pill-radius);
+}
+/* Dark lifts by depth: a well inside a card is a step lighter than the card, and a white part (bg-paper) on a
+ * card or well is lighter again, so nothing raised is ever darker than what it sits on. */
+:where(.dark :is(.bg-card, .bg-pop)) > * {
+  --paper-2: var(--dark-well);
+}
+:where(.dark :is(.bg-card, .bg-pop, .bg-paper-2, .bg-paper-3)) > * {
+  --paper: var(--dark-key);
+}
+:where(.dark:not([data-style="glass"]) :is(.bg-paper-2, .bg-paper-3)) > * {
+  --card: var(--dark-key);
+}
+/* A picked row inside such a card still has to be the lighter one. */
+:where(.dark:not([data-style="glass"]) :is(.bg-paper-2, .bg-paper-3) .bg-card) > * {
+  --paper-3: oklch(from var(--dark-key) calc(l + 0.06) c h);
+}
+/* Dark switch and slider thumbs stay light, or an off switch disappears. */
+.dark [role="switch"] > *,
+.dark [role="slider"] {
+  --key-face: oklch(93% 0 0);
+  --thumb-image: none;
 }
 /* Flat alternates by depth: inside a grey card, fields, keys and cards turn white; one level further, grey again.
  * Counted from the nearest style root, so a flat preview inside another style starts at its own top. */
@@ -706,6 +738,9 @@
   }
   /* Trays and switch tracks stay grey at every depth, so the pill or thumb in them is white (a lighter grey in dark). */
   :where([role="switch"]) > * {
+    --key-face: var(--dark-key, var(--paper));
+  }
+  :where([role="slider"]) {
     --key-face: var(--dark-key, var(--paper));
   }
   :where(.bg-tray) > * {
@@ -742,19 +777,19 @@
 :root,
 [data-style="soft"], :where([data-style="soft"]) :where([data-theme], .dark),
 [data-style="keycap"], :where([data-style="keycap"]) :where([data-theme], .dark) {
-  --chart-shift: -60;
-  --chart-lift: 0.1;
-  --chart-area-a: 0.38;
+  --chart-shift: -14;
+  --chart-lift: 0.05;
+  --chart-area-a: 0.5;
 }
 [data-style="glass"], :where([data-style="glass"]) :where([data-theme], .dark) {
-  --chart-shift: -70;
-  --chart-lift: 0.12;
-  --chart-area-a: 0.42;
+  --chart-shift: -24;
+  --chart-lift: 0.07;
+  --chart-area-a: 0.55;
 }
 [data-style="flat"], :where([data-style="flat"]) :where([data-theme], .dark) {
   --chart-shift: 0;
   --chart-lift: 0;
-  --chart-area-a: 0.24;
+  --chart-area-a: 0.36;
 }
 [data-style="brutal"], :where([data-style="brutal"]) :where([data-theme], .dark) {
   --chart-shift: 0;
@@ -762,9 +797,9 @@
   --chart-area-a: 0;
 }
 /* Override the style's chart look with data-chart on any element: blend, vivid or solid. */
-[data-chart="blend"], [data-chart="blend"] :where([data-theme], .dark) { --chart-shift: -50; --chart-lift: 0.08; --chart-area-a: 0.34; }
-[data-chart="vivid"], [data-chart="vivid"] :where([data-theme], .dark) { --chart-shift: -100; --chart-lift: 0.12; --chart-area-a: 0.45; }
-[data-chart="solid"], [data-chart="solid"] :where([data-theme], .dark) { --chart-shift: 0; --chart-lift: 0; --chart-area-a: 0.14; }
+[data-chart="blend"], [data-chart="blend"] :where([data-theme], .dark) { --chart-shift: -30; --chart-lift: 0.06; --chart-area-a: 0.45; }
+[data-chart="vivid"], [data-chart="vivid"] :where([data-theme], .dark) { --chart-shift: -50; --chart-lift: 0.08; --chart-area-a: 0.65; }
+[data-chart="solid"], [data-chart="solid"] :where([data-theme], .dark) { --chart-shift: 0; --chart-lift: 0; --chart-area-a: 0.24; }
 
 /* ───────── 8. Brand ─────────
  * The PlankUI mark on the site takes the visitor's accent: planks in the accent's ink on an accent tile.

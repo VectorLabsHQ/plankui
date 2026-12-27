@@ -17,7 +17,7 @@ export interface SearchFieldProps extends Omit<React.InputHTMLAttributes<HTMLInp
   size?: "sm" | "md" | "lg";
 }
 
-const sizes = { sm: "h-8 pl-8 text-sm", md: "h-9 pl-9", lg: "h-11 pl-10 text-base" };
+const sizes = { sm: "h-8 pl-8 text-sm", md: "h-9 pl-10", lg: "h-11 pl-10 text-base" };
 
 /** A search input with a clear button, an optional focus shortcut and a loading state. Escape clears it. */
 export const SearchField = React.forwardRef<HTMLInputElement, SearchFieldProps>(
@@ -74,7 +74,7 @@ export const SearchField = React.forwardRef<HTMLInputElement, SearchFieldProps>(
               <XIcon className="size-3.5" />
             </button>
           ) : (
-            shortcut && <Kbd className="mr-0.5">{shortcut}</Kbd>
+            shortcut && <Kbd className="mr-1">{shortcut}</Kbd>
           )}
         </span>
       </div>

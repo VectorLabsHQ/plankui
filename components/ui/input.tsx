@@ -19,7 +19,7 @@ export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> 
   inputSize?: "sm" | "md" | "lg";
 }
 
-const sizes = { sm: "h-8 px-2.5", md: "h-9 px-3", lg: "h-11 px-3.5 text-base" };
+const sizes = { sm: "h-8 px-3", md: "h-9 px-3", lg: "h-11 px-4 text-base" };
 
 export const Input = React.forwardRef<HTMLInputElement, InputProps>(
   ({ className, leading, trailing, inputSize = "md", ...props }, ref) => {
@@ -35,7 +35,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
         )}
         <input
           ref={ref}
-          className={cn(fieldBase, sizes[inputSize], leading && "pl-9", trailing && "pr-10")}
+          className={cn(fieldBase, sizes[inputSize], leading && "pl-10", trailing && "pr-10")}
           {...props}
         />
         {trailing && (

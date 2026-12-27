@@ -56,8 +56,8 @@ export function TabsList({
         className={cn(
           "relative inline-flex w-fit max-w-full items-center overflow-x-auto [scrollbar-width:none]",
           variant === "tray"
-            ? "vx-glass gap-0.5 rounded-input border border-tray-border bg-tray p-1"
-            : "gap-5 border-b border-rule",
+            ? "vx-glass gap-1 rounded-input border border-tray-border bg-tray p-1"
+            : "gap-6 border-b border-rule",
           className,
         )}
         {...props}
@@ -77,12 +77,12 @@ export function TabsTrigger({
   return (
     <TabsPrimitive.Tab
       className={cn(
-        "inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap text-sm font-medium text-muted",
+        "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap text-sm font-medium text-muted",
         "transition-[color,background-color,box-shadow] duration-[var(--dur-micro)] hover:text-ink",
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus data-[disabled]:opacity-50 [&_svg]:size-4",
         variant === "tray"
           ? "relative z-10 h-7 rounded-[var(--pill-radius)] px-3 data-[active]:text-ink"
-          : "-mb-px h-9 border-b-2 border-transparent px-0.5 data-[active]:text-ink",
+          : "-mb-px h-9 border-b-2 border-transparent px-1 data-[active]:text-ink",
         className,
       )}
       {...props}

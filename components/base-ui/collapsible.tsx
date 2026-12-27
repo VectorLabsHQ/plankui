@@ -24,7 +24,7 @@ export function CollapsibleTrigger({
   return (
     <CollapsiblePrimitive.Trigger
       className={cn(
-        "group inline-flex items-center gap-1.5 rounded-input text-sm font-medium text-ink-2 hover:text-ink",
+        "group inline-flex items-center gap-2 rounded-input text-sm font-medium text-ink-2 hover:text-ink",
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
         className,
       )}

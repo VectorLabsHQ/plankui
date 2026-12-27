@@ -33,7 +33,7 @@ export default function CardGridTemplate({ hideNav = false }: { hideNav?: boolea
 
   return (
     <div className="@container min-h-full bg-paper text-ink">
-      <main className="mx-auto grid max-w-6xl content-start gap-5 p-4 @xl:p-6">
+      <main className="mx-auto grid max-w-6xl content-start gap-6 p-4 @xl:p-6">
         {!hideNav && (
           <header className="grid gap-1">
             <h2 className="text-xl">Guides</h2>
@@ -60,10 +60,10 @@ export default function CardGridTemplate({ hideNav = false }: { hideNav?: boolea
               <li key={g.id}>
                 <a
                   href={`#guide-${g.id}`}
-                  className="vx-glass grid h-full content-start gap-3 rounded-panel border border-card-border bg-card p-5 text-ink no-underline shadow-card transition-[border-color,transform] duration-[var(--dur-micro)] hover:-translate-y-0.5 hover:border-rule-2 focus-visible:outline-2 focus-visible:outline-focus"
+                  className="vx-glass grid h-full content-start gap-3 rounded-panel border border-card-border bg-card p-6 text-ink no-underline shadow-card transition-[border-color,transform] duration-[var(--dur-micro)] hover:-translate-y-0.5 hover:border-rule-2 focus-visible:outline-2 focus-visible:outline-focus"
                 >
                   <Badge variant={tone[g.topic]} className="w-fit">{g.topic}</Badge>
-                  <span className="grid gap-1.5">
+                  <span className="grid gap-2">
                     <span className="text-lg font-semibold leading-snug">{g.title}</span>
                     <span className="text-sm text-muted">{g.summary}</span>
                   </span>

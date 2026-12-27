@@ -39,7 +39,7 @@ export function BottomNav({ items, active, fixed = true, label = "Main", classNa
               <span className={cn("relative [&_svg]:size-5", on && "vx-bounce")}>
                 {item.icon}
                 {!!item.badge && (
-                  <span className="absolute -right-2.5 -top-1.5 min-w-4 rounded-full bg-danger px-1 text-center text-[11px] font-semibold leading-4 text-white">
+                  <span className="absolute -right-2.5 -top-1.5 min-w-4 rounded-full bg-danger px-1 text-center text-xs font-semibold leading-4 text-white">
                     {item.badge > 99 ? "99+" : item.badge}
                     <span className="sr-only"> new</span>
                   </span>

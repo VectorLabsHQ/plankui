@@ -63,7 +63,7 @@ export function IntegrationsGrid({ integrations, categories = [], onToggle, titl
                 <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-input bg-paper-3 font-semibold text-ink-2 [&_svg]:size-5">
                   {i.icon ?? i.name.charAt(0)}
                 </span>
-                <div className="grid min-w-0 gap-0.5">
+                <div className="grid min-w-0 gap-1">
                   <h3 className="font-semibold">{i.name}</h3>
                   <p className="text-sm text-muted">{i.description}</p>
                 </div>

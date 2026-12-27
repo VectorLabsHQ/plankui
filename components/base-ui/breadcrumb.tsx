@@ -9,10 +9,10 @@ export function Breadcrumb(props: React.ComponentProps<"nav">) {
   return <nav aria-label="Breadcrumb" {...props} />;
 }
 export function BreadcrumbList({ className, ...props }: React.ComponentProps<"ol">) {
-  return <ol className={cn("flex flex-wrap items-center gap-1.5 text-sm text-muted", className)} {...props} />;
+  return <ol className={cn("flex flex-wrap items-center gap-2 text-sm text-muted", className)} {...props} />;
 }
 export function BreadcrumbItem({ className, ...props }: React.ComponentProps<"li">) {
-  return <li className={cn("inline-flex items-center gap-1.5", className)} {...props} />;
+  return <li className={cn("inline-flex items-center gap-2", className)} {...props} />;
 }
 export function BreadcrumbLink({ asChild, className, children, ...props }: React.ComponentProps<"a"> & { asChild?: boolean }) {
   const child = asChild && React.isValidElement(children) ? (children as React.ReactElement<Record<string, unknown>>) : undefined;

@@ -19,7 +19,7 @@ export function ToggleGroup({
 }: React.ComponentProps<typeof ToggleGroupPrimitive.Root> & Look) {
   return (
     <ToggleGroupPrimitive.Root
-      className={cn("vx-glass inline-flex w-fit items-center gap-0.5 rounded-input border border-tray-border bg-tray p-1", className)}
+      className={cn("vx-glass inline-flex w-fit items-center gap-1 rounded-input border border-tray-border bg-tray p-1", className)}
       {...props}
     >
       <LookContext.Provider value={{ variant, size }}>{children}</LookContext.Provider>

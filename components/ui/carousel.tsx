@@ -51,7 +51,7 @@ export function Carousel({ children, slideWidth = "100%", autoPlay, className, .
     <section
       aria-roledescription="carousel"
       aria-label={rest["aria-label"] ?? "Carousel"}
-      className={cn("relative grid gap-3", className)}
+      className={cn("relative grid grid-cols-1 gap-3", className)}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}

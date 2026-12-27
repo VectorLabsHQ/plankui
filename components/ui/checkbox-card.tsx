@@ -19,7 +19,7 @@ export function CheckboxCard({ title, description, media, checked, defaultChecke
   return (
     <label
       className={cn(
-        "vx-press [--press-scale:0.985] vx-glass flex cursor-pointer items-start gap-3 rounded-card border border-card-border bg-card p-3.5 shadow-card",
+        "vx-press [--press-scale:0.985] vx-glass flex cursor-pointer items-start gap-3 rounded-card border border-card-border bg-card p-4 shadow-card",
         "hover:border-rule-2",
         // Radix marks a checked box with data-state, Base UI with data-checked.
         "has-[[data-state=checked]]:border-accent has-[[data-state=checked]]:bg-accent-wash/50 has-[[data-checked]]:border-accent has-[[data-checked]]:bg-accent-wash/50",
@@ -28,7 +28,7 @@ export function CheckboxCard({ title, description, media, checked, defaultChecke
       )}
     >
       {media && <span className="grid size-9 shrink-0 place-items-center rounded-tile bg-paper-2 text-ink [&_svg]:size-4.5">{media}</span>}
-      <span className="grid min-w-0 flex-1 gap-0.5">
+      <span className="grid min-w-0 flex-1 gap-1">
         <span className="text-sm font-medium text-ink">{title}</span>
         {description && <span className="text-sm text-muted">{description}</span>}
       </span>
@@ -37,7 +37,7 @@ export function CheckboxCard({ title, description, media, checked, defaultChecke
         defaultChecked={defaultChecked}
         onCheckedChange={onCheckedChange ? (v) => onCheckedChange(v === true) : undefined}
         disabled={disabled}
-        className="mt-0.5"
+        className="mt-1"
       />
     </label>
   );

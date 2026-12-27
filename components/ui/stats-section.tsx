@@ -24,10 +24,10 @@ export function StatsSection({ title, description, stats, className }: StatsSect
       )}
       <Reveal as="dl" className={cn("grid gap-3", cols[Math.min(stats.length, 4)])}>
         {stats.map((s, i) => (
-          <div key={i} className="vx-glass flex flex-col gap-1 rounded-panel border border-card-border bg-card p-5 shadow-card">
+          <div key={i} className="vx-glass flex flex-col gap-1 rounded-panel border border-card-border bg-card p-6 shadow-card">
             <dt className="order-2 text-sm font-medium">{s.label}</dt>
-            <dd className="order-1 font-display text-[2.5rem] font-semibold leading-none tracking-tight tabular-nums">{s.value}</dd>
-            {s.note && <dd className="order-3 text-[13px] text-muted">{s.note}</dd>}
+            <dd className="order-1 font-display text-4xl font-semibold leading-none tracking-tight tabular-nums">{s.value}</dd>
+            {s.note && <dd className="order-3 text-sm text-muted">{s.note}</dd>}
           </div>
         ))}
       </Reveal>

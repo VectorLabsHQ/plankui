@@ -26,10 +26,10 @@ export const buttonVariants = cva(
         link: "h-auto px-0 text-accent underline-offset-4 decoration-rule-2 hover:underline hover:decoration-accent",
       },
       size: {
-        xs: "h-7 rounded-sm px-2.5 text-xs",
+        xs: "h-7 rounded-sm px-3 text-xs",
         sm: "h-8 rounded-input px-3 text-sm",
         md: "h-9 rounded-input px-4 text-sm",
-        lg: "h-11 rounded-card px-5 text-base",
+        lg: "h-11 rounded-card px-6 text-base",
         icon: "size-9 rounded-input",
         "icon-sm": "size-8 rounded-input",
       },

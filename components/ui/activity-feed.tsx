@@ -23,13 +23,13 @@ export function ActivityFeed({ events, className }: { events: ActivityEvent[]; c
   return (
     <ol className={cn("grid", className)}>
       {events.map((e, i) => (
-        <li key={e.id} className="relative grid grid-cols-[auto_minmax(0,1fr)] gap-3 pb-5 last:pb-0">
+        <li key={e.id} className="relative grid grid-cols-[auto_minmax(0,1fr)] gap-3 pb-6 last:pb-0">
           {i < events.length - 1 && <span aria-hidden className="absolute left-4 top-9 bottom-1 w-px bg-rule" />}{/* taste-skill-ignore: the timeline line joining the avatars */}
           <Avatar size="sm" src={e.avatar} alt="" fallback={initials(e.actor)} />
-          <div className="grid gap-1.5 pt-1">
+          <div className="grid gap-2 pt-1">
             <p className="text-sm leading-snug text-ink-2">
               <span className="font-medium text-ink">{e.actor}</span> {e.action}
-              <time dateTime={e.dateTime} className="ml-1.5 whitespace-nowrap text-xs text-muted">{e.time}</time>
+              <time dateTime={e.dateTime} className="ml-2 whitespace-nowrap text-xs text-muted">{e.time}</time>
             </p>
             {e.detail && <div className="rounded-input bg-paper-2 px-3 py-2 text-sm text-ink-2">{e.detail}</div>}
           </div>

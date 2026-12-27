@@ -75,13 +75,13 @@ export default function ChangelogPageTemplate({ hideNav = false }: { hideNav?: b
           <ol className="grid gap-8">
             {shown.map((r) => (
               <li key={r.version} className="grid gap-3 @2xl:grid-cols-[160px_minmax(0,1fr)] @2xl:gap-8">
-                <p className="grid content-start gap-0.5 text-sm @2xl:sticky @2xl:top-4 @2xl:self-start">
+                <p className="grid content-start gap-1 text-sm @2xl:sticky @2xl:top-4 @2xl:self-start">
                   <time className="font-medium text-ink">{r.date}</time>
                   <span className="text-muted tabular-nums">Version {r.version}</span>
                 </p>
-                <article className="vx-glass grid gap-3 rounded-panel border border-card-border bg-card p-5 shadow-card">
+                <article className="vx-glass grid gap-3 rounded-panel border border-card-border bg-card p-6 shadow-card">
                   <h3 className="text-lg font-semibold">{r.title}</h3>
-                  <ul className="grid gap-2.5">
+                  <ul className="grid gap-3">
                     {r.changes.map((c) => (
                       <li key={c.text} className="grid grid-cols-[72px_minmax(0,1fr)] items-baseline gap-3 text-sm text-ink-2">
                         <Badge variant={tone[c.kind]} className="w-fit">{c.kind}</Badge>
@@ -95,19 +95,19 @@ export default function ChangelogPageTemplate({ hideNav = false }: { hideNav?: b
           </ol>
         )}
 
-        <section aria-labelledby="changelog-signup" className="vx-glass grid gap-3 rounded-panel border border-card-border bg-card p-5 shadow-card">
+        <section aria-labelledby="changelog-signup" className="vx-glass grid gap-3 rounded-panel border border-card-border bg-card p-6 shadow-card">
           <div className="grid gap-1">
             <h3 id="changelog-signup" className="text-lg font-semibold">Get each release by email</h3>
             <p className="text-sm text-muted">One short email per release. Leave with one click.</p>
           </div>
           {signedUp ? (
-            <p role="status" className="rounded-input bg-success-wash px-3 py-2.5 text-sm text-success-wash-ink">Done. Release notes go to {signedUp}.</p>
+            <p role="status" className="rounded-input bg-success-wash px-3 py-3 text-sm text-success-wash-ink">Done. Release notes go to {signedUp}.</p>
           ) : (
             <form noValidate onSubmit={(e) => { e.preventDefault(); signUp(); }} className="grid gap-2 @lg:grid-cols-[minmax(0,1fr)_auto] @lg:items-start">
               <Field label="Email" error={error}>
                 <Input type="email" autoComplete="email" value={email} onChange={(e) => { setEmail(e.target.value); if (error) setError(undefined); }} />
               </Field>
-              <Button type="submit" className="@lg:mt-6.5">Sign up</Button>
+              <Button type="submit" className="@lg:mt-6">Sign up</Button>
             </form>
           )}
         </section>

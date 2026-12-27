@@ -33,16 +33,16 @@ export function ActiveDaysCard({ values = [62, 78, 96, 84, 70, 34, 28], unit = "
             onMouseLeave={() => setHover(null)}
             onFocus={() => setHover(i)}
             onBlur={() => setHover(null)}
-            className="group relative flex h-full flex-1 items-end rounded-[8px] bg-[var(--chart-track,var(--paper-2))] focus-visible:outline-2 focus-visible:outline-focus"
+            className="group relative flex h-full flex-1 items-end rounded-[calc(8px*var(--radius-factor))] bg-[var(--chart-track,var(--paper-2))] focus-visible:outline-2 focus-visible:outline-focus"
           >
             <span
-              className={cn("vx-rise w-full rounded-[8px] transition-colors duration-[var(--dur-micro)]", i === shown ? "bg-accent [background-image:var(--control-on-image)]" : "bg-accent/20 group-hover:bg-accent/35")}
+              className={cn("vx-rise w-full rounded-[calc(8px*var(--radius-factor))] transition-colors duration-[var(--dur-micro)]", i === shown ? "bg-accent [background-image:var(--control-on-image)]" : "bg-accent/20 group-hover:bg-accent/35")}
               style={{ height: `${(v / max) * 100}%`, transformOrigin: "bottom", animationDelay: `${i * 40}ms` }}
             />
           </button>
         ))}
       </div>
-      <div aria-hidden className="mt-2 flex gap-2 text-center text-[11px] text-muted">
+      <div aria-hidden className="mt-2 flex gap-2 text-center text-xs text-muted">
         {days.map((d, i) => <span key={d} className={cn("flex-1", i === shown && "font-medium text-ink")}>{d}</span>)}
       </div>
       <p className="mt-2 text-center text-xs text-muted" aria-live="polite">{long[shown]}: <b className="font-medium tabular-nums text-ink">{values[shown]}</b> {unit}</p>

@@ -30,20 +30,20 @@ export function BarList({ items, sorted = true, limit, format = (n) => n.toLocal
   const shown = limit && !all ? rows.slice(0, limit) : rows;
   const max = Math.max(...items.map((i) => i.value), 1);
   return (
-    <div className={cn("grid gap-1.5", className)}>
+    <div className={cn("grid gap-2", className)}>
       {columns && (
         <div className="flex justify-between px-2 pb-1 text-xs text-muted">
           <span>{columns[0]}</span>
           <span>{columns[1]}</span>
         </div>
       )}
-      <ul className="grid gap-1.5">
+      <ul className="grid gap-2">
         {shown.map((item, i) => {
           const body = (
             <>
               <span
                 aria-hidden
-                className="vx-grow-x absolute inset-y-0 left-0 rounded-sm bg-accent/14 group-hover:bg-accent/22"
+                className="vx-grow-x absolute inset-y-0 left-0 rounded-sm bg-accent/28 group-hover:bg-accent/38 dark:bg-accent/45 dark:group-hover:bg-accent/55"
                 style={{ width: `${(item.value / max) * 100}%`, animationDelay: `${i * 40}ms` }}
               />
               <span className="relative flex min-w-0 items-center gap-2 [&_svg]:size-4 [&_svg]:text-muted">

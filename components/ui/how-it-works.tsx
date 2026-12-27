@@ -29,8 +29,8 @@ export function HowItWorks({ title = "How it works", description, steps, classNa
       )}
       <Reveal as="ol" className={cn("grid gap-3 @2xl:grid-cols-2", steps.length === 3 ? "@4xl:grid-cols-3" : "@5xl:grid-cols-4")}>
         {steps.map((s, i) => (
-          <li key={i} className="vx-glass grid content-start gap-4 rounded-panel border border-card-border bg-card p-5 shadow-card">
-            {s.visual && <div aria-hidden inert className="grid min-h-28 place-items-center rounded-card bg-paper-2 p-4">{s.visual}</div>}
+          <li key={i} className="vx-glass grid content-start gap-4 rounded-panel border border-card-border bg-card p-6 shadow-card">
+            {s.visual && <div aria-hidden inert className="grid min-h-40 place-items-center rounded-card bg-paper-2 p-4">{s.visual}</div>}
             <div className="grid gap-1">
               <span aria-hidden className="grid size-7 place-items-center rounded-full bg-accent-wash text-sm font-semibold text-accent-wash-ink tabular-nums">
                 {i + 1}

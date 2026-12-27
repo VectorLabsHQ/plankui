@@ -53,7 +53,7 @@ export function TaskList({ tasks: controlled, onTasksChange, title = "Tasks", ad
           <div className="h-full origin-left rounded-full bg-accent transition-transform duration-[var(--dur-spring)] ease-[var(--spring)]" style={{ transform: `scaleX(${pct / 100})` }} />
         </div>
       </header>
-      <ul className="grid gap-0.5">
+      <ul className="grid gap-1">
         {tasks.map((t) => (
           <li key={t.id} className="vx-fade-up group flex items-center gap-3 rounded-input px-2 py-2 hover:bg-paper-2">
             <Checkbox
@@ -65,7 +65,7 @@ export function TaskList({ tasks: controlled, onTasksChange, title = "Tasks", ad
               <span className={cn("truncate text-sm transition-colors duration-[var(--dur-micro)]", t.done ? "text-muted" : "text-ink")}><span className="vx-strike" data-on={!!t.done}>{t.title}</span></span>
               {t.meta && <span className="truncate text-xs text-muted">{t.meta}</span>}
             </label>
-            {t.priority && !t.done && <span className={cn("rounded-sm px-1.5 py-0.5 text-[11px] font-medium capitalize", tone[t.priority])}>{t.priority}</span>}
+            {t.priority && !t.done && <span className={cn("rounded-sm px-2 py-1 text-xs font-medium capitalize", tone[t.priority])}>{t.priority}</span>}
             <button
               type="button"
               aria-label={`Delete ${t.title}`}

@@ -32,7 +32,7 @@ export function InputOTP({ length = 6, value, onChange, onComplete, groupSize, d
   };
 
   return (
-    <div className={cn("relative inline-flex items-center gap-2", className)} onClick={() => ref.current?.focus()}>
+    <div className={cn("relative inline-flex max-w-full items-center gap-2", className)} onClick={() => ref.current?.focus()}>
       <input
         ref={ref}
         value={code}
@@ -55,7 +55,7 @@ export function InputOTP({ length = 6, value, onChange, onComplete, groupSize, d
             <span
               aria-hidden
               className={cn(
-                "vx-glass grid size-11 place-items-center rounded-input border bg-field font-mono text-lg text-ink shadow-field",
+                "vx-glass grid h-11 w-11 min-w-0 place-items-center rounded-input border bg-field font-mono text-lg text-ink shadow-field",
                 "transition-[border-color,box-shadow] duration-[var(--dur-micro)]",
                 invalid ? "border-danger" : active ? "field-focus" : "border-field-border",
                 disabled && "bg-paper-2 opacity-60",

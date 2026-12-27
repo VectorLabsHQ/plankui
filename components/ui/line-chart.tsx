@@ -54,7 +54,7 @@ export function LineChart({ labels, series, height = 240, curved = true, legend 
       {legend && (
         <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-2">
           {series.map((s, i) => (
-            <li key={s.name} className="flex items-center gap-1.5">
+            <li key={s.name} className="flex items-center gap-2">
               <span aria-hidden className={cn("h-0.5 w-3 rounded-full", s.dashed && "bg-transparent border-t-2 border-dashed")} style={s.dashed ? { borderColor: color(s, i) } : { background: color(s, i) }} />
               {s.name}
             </li>
@@ -62,8 +62,8 @@ export function LineChart({ labels, series, height = 240, curved = true, legend 
         </ul>
       )}
       <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3">
-        <div className="flex flex-col justify-between text-right text-[11px] tabular-nums text-muted" style={{ height: H }} aria-hidden>
-          {ticks.map((t) => <span key={t} className="-translate-y-1/2 first:translate-y-0 last:translate-y-0">{format(Math.round(top * t))}</span>)}
+        <div className="flex flex-col justify-between text-right text-xs tabular-nums text-muted" style={{ height: H }} aria-hidden>
+          {ticks.map((t) => <span key={t} className="-translate-y-1/2 first:translate-y-0 last:translate-y-0">{format(Math.round(top * t * 100) / 100)}</span>)}
         </div>
         <div className="relative">
           <svg
@@ -133,7 +133,7 @@ export function LineChart({ labels, series, height = 240, curved = true, legend 
                 />
               ))}
               <div
-                className="vx-fade-up pointer-events-none absolute top-0 z-10 grid min-w-32 gap-1 rounded-card border border-pop-border bg-pop p-2.5 text-xs shadow-pop"
+                className="vx-fade-up pointer-events-none absolute top-0 z-10 grid min-w-32 gap-1 rounded-card border border-pop-border bg-pop p-3 text-xs shadow-pop"
                 style={{ left: `${(hover / Math.max(1, labels.length - 1)) * 100}%`, transform: `translateX(${hover > labels.length / 2 ? "calc(-100% - 12px)" : "12px"})` }}
               >
                 <span className="font-medium text-ink">{labels[hover]}</span>
@@ -147,7 +147,7 @@ export function LineChart({ labels, series, height = 240, curved = true, legend 
               </div>
             </>
           )}
-          <div className="mt-2 flex justify-between text-[11px] text-muted" aria-hidden>
+          <div className="mt-2 flex justify-between text-xs text-muted" aria-hidden>
             {labels.map((l, i) => <span key={i} className={i % Math.ceil(labels.length / maxLabels) ? "invisible" : undefined}>{l}</span>)}
           </div>
         </div>

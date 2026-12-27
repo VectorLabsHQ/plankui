@@ -36,7 +36,7 @@ export function ReadMore({ lines = 3, moreLabel = "Read more", lessLabel = "Show
   }, [open, lines, children]);
 
   return (
-    <div className={cn("grid justify-items-start gap-1.5", className)} {...props}>
+    <div className={cn("grid justify-items-start gap-2", className)} {...props}>
       <div
         id={id}
         ref={ref}

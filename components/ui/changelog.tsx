@@ -21,7 +21,7 @@ export function Changelog({ releases, className }: { releases: Release[]; classN
     <ol className={cn("grid gap-10", className)}>
       {releases.map((r) => (
         <li key={r.version} className="grid gap-3 sm:grid-cols-[140px_minmax(0,1fr)] sm:gap-8">
-          <div className="grid content-start gap-0.5">
+          <div className="grid content-start gap-1">
             <span className="font-semibold tabular-nums text-ink">{r.version}</span>
             <time dateTime={r.dateTime} className="text-sm text-muted">{r.date}</time>
           </div>
@@ -29,7 +29,7 @@ export function Changelog({ releases, className }: { releases: Release[]; classN
             {r.title && <h3 className="text-lg font-semibold leading-snug text-ink">{r.title}</h3>}
             <ul className="grid gap-2">
               {r.changes.map((c, i) => (
-                <li key={i} className="flex items-baseline gap-2.5 text-sm text-ink-2">
+                <li key={i} className="flex items-baseline gap-3 text-sm text-ink-2">
                   <Badge variant={tone[c.kind]} className="w-[68px] shrink-0 justify-center">{word[c.kind]}</Badge>
                   <span>{c.text}</span>
                 </li>

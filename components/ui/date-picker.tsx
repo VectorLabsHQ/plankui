@@ -95,9 +95,9 @@ export function DateRangePicker({ value, onValueChange, placeholder = "Pick a ra
         <ChevronDownIcon aria-hidden className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-muted" />
       </PopoverPrimitive.Trigger>
       <PopoverPrimitive.Portal>
-        <PopoverPrimitive.Content align="start" sideOffset={6} className={cn(panel, "flex gap-3")}>
+        <PopoverPrimitive.Content align="start" sideOffset={6} className={cn(panel, "flex max-w-[calc(100vw-1rem)] flex-col gap-3 sm:flex-row")}>
           {presets.length > 0 && (
-            <ul className="grid content-start gap-0.5 border-r border-rule pr-3">
+            <ul className="flex flex-wrap content-start gap-1 border-b border-rule pb-3 sm:grid sm:border-b-0 sm:border-r sm:pb-0 sm:pr-3">
               {presets.map((p) => (
                 <li key={p.label}>
                   <button

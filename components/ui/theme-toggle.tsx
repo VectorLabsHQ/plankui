@@ -48,7 +48,7 @@ export function ThemeToggle({ value, defaultValue = "light", onValueChange, vari
   if (variant === "segmented") {
     const opts: [ColorMode, typeof SunIcon, string][] = [["light", SunIcon, "Light"], ["dark", MoonIcon, "Dark"], ["system", MonitorIcon, "System"]];
     return (
-      <div role="radiogroup" aria-label="Colour mode" className={cn("inline-flex gap-0.5 rounded-input border border-tray-border bg-tray p-0.5", className)}>
+      <div role="radiogroup" aria-label="Colour mode" className={cn("inline-flex gap-1 rounded-input border border-tray-border bg-tray p-1", className)}>
         {opts.map(([m, Icon, label]) => (
           <button
             key={m}
@@ -79,7 +79,7 @@ export function ThemeToggle({ value, defaultValue = "light", onValueChange, vari
       aria-label="Dark mode"
       onClick={(e) => set(dark ? "light" : "dark", e)}
       className={cn(
-        "relative inline-flex h-8 w-[60px] shrink-0 items-center rounded-full border border-tray-border bg-tray p-0.5",
+        "relative inline-flex h-8 w-[60px] shrink-0 items-center rounded-full border border-tray-border bg-tray p-1",
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
         className,
       )}

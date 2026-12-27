@@ -57,7 +57,7 @@ export function Timer({ duration, autoStart = false, onComplete, controls = true
     <div role="timer" aria-label={label} className={cn("inline-flex items-center gap-3", className)}>
       <span className={cn("font-display text-2xl font-semibold tabular-nums text-ink", done && "text-accent")}>{formatTime(shown)}</span>
       {controls && (
-        <span className="flex gap-1.5">
+        <span className="flex gap-2">
           <Button size="icon-sm" variant={running ? "secondary" : "primary"} aria-label={running ? "Pause" : done ? "Restart" : "Start"} onClick={() => {
             if (done) setElapsed(0);
             setRunning((r) => !r);

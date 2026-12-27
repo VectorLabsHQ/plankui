@@ -1,6 +1,7 @@
 # PlankUI Icons for React Native
 
-6,039 outline icons for [PlankUI](https://plankui.com) on a 24 px grid, drawn with `react-native-svg`. The same
+6,164 icons for [PlankUI](https://plankui.com) on a 24 px grid, as outlines and in five more styles, drawn with
+`react-native-svg`. The same
 icons and names as the web package [`@plankui/icons`](https://www.npmjs.com/package/@plankui/icons). MIT licence,
 by Vector Labs.
 
@@ -41,8 +42,31 @@ Named imports work too, and read the same as on the web:
 import { SearchIcon } from "@plankui/icons-native";
 ```
 
-Metro keeps every export of a file it loads, so this form puts all 6,039 icons (about 4 MB) in the app unless
+Metro keeps every export of a file it loads, so this form puts all 6,164 icons (about 4 MB) in the app unless
 your bundler removes unused exports. Use the per-icon import for apps you ship.
+
+### Styles
+
+Every style has the same file names in its own folder:
+
+```tsx
+import HomeIcon from "@plankui/icons-native/icons/home";
+import HomeSolid from "@plankui/icons-native/solid/home";
+```
+
+| Style | Import | Icons | What it looks like |
+| --- | --- | --- | --- |
+| Outline | `@plankui/icons-native/icons/<name>` | 6,164 | Lines with round ends, the default |
+| Solid | `@plankui/icons-native/solid/<name>` | 6,164 | Filled, details cut out; plain strokes are drawn heavier |
+| Duotone | `@plankui/icons-native/duotone/<name>` | 6,031 | Outline over a soft fill |
+| Two-tone | `@plankui/icons-native/twotone/<name>` | 6,016 | Outline with its details faded |
+| Bulk | `@plankui/icons-native/bulk/<name>` | 6,031 | Soft filled body, full-strength details |
+| Sharp | `@plankui/icons-native/sharp/<name>` | 6,164 | Outline with square corners and ends |
+
+An icon that does not work in a style has no file there, so the import fails when the app is built: use its outline.
+`strokeWidth` does nothing on solids.
+
+### Props
 
 | Prop | Default | What it does |
 | --- | --- | --- |

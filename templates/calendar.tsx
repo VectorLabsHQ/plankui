@@ -52,13 +52,13 @@ export default function CalendarTemplate({ hideNav = false }: { hideNav?: boolea
   return (
     <div className="@container min-h-full bg-paper text-ink">
       <div className={cn("grid min-h-full", !hideNav && "@4xl:grid-cols-[264px_minmax(0,1fr)]")}>
-        <aside className={cn("hidden min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-5 border-r border-rule bg-paper-2 p-4 @4xl:grid", hideNav && "!hidden")}>
+        <aside className={cn("hidden min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-6 border-r border-rule bg-paper-2 p-4 @4xl:grid", hideNav && "!hidden")}>
           <Button className="w-full"><PlusIcon /> New event</Button>
           <Calendar defaultValue={days[Math.max(0, today)]} defaultMonth={monday} className="w-full" />
           <div className="grid gap-2">
             <p className="px-1 text-xs text-muted">My calendars</p>
             {calendars.map((c) => (
-              <label key={c.id} className="flex cursor-pointer items-center gap-2.5 rounded-input px-1 py-1 text-sm hover:bg-paper">
+              <label key={c.id} className="flex cursor-pointer items-center gap-3 rounded-input px-1 py-1 text-sm hover:bg-paper">
                 <Checkbox
                   checked={on.has(c.id)}
                   onCheckedChange={(v) => setOn((prev) => { const n = new Set(prev); if (v) n.add(c.id); else n.delete(c.id); return n; })}
@@ -87,7 +87,7 @@ export default function CalendarTemplate({ hideNav = false }: { hideNav?: boolea
                 <div className="grid grid-cols-[56px_repeat(5,minmax(0,1fr))] border-b border-rule">
                   <span />
                   {days.map((d, i) => (
-                    <div key={i} className="grid justify-items-center gap-0.5 py-2 text-xs text-muted">
+                    <div key={i} className="grid justify-items-center gap-1 py-2 text-xs text-muted">
                       {d.toLocaleDateString("en-US", { weekday: "short" })}
                       <span className={cn("grid size-7 place-items-center rounded-full text-sm font-semibold text-ink", i === today && "bg-accent text-accent-ink")}>{d.getDate()}</span>
                     </div>
@@ -96,7 +96,7 @@ export default function CalendarTemplate({ hideNav = false }: { hideNav?: boolea
                 <div className="relative grid grid-cols-[56px_repeat(5,minmax(0,1fr))]" style={{ height: (END - START) * ROW }}>
                   <div className="relative">
                     {Array.from({ length: END - START }, (_, i) => (
-                      <span key={i} className="absolute right-2 -translate-y-1/2 text-[11px] tabular-nums text-muted" style={{ top: i * ROW }}>{i ? `${START + i}:00` : ""}</span>
+                      <span key={i} className="absolute right-2 -translate-y-1/2 text-xs tabular-nums text-muted" style={{ top: i * ROW }}>{i ? `${START + i}:00` : ""}</span>
                     ))}
                   </div>
                   {days.map((_, d) => (
@@ -129,15 +129,15 @@ export default function CalendarTemplate({ hideNav = false }: { hideNav?: boolea
                 <div className="grid gap-4">
                   <div className="flex items-start justify-between gap-2">
                     <div className="grid gap-1">
-                      <span className="flex items-center gap-1.5 text-xs text-muted"><span className="size-2 rounded-full" style={{ background: color(picked.cal) }} />{calendars.find((c) => c.id === picked.cal)!.name}</span>
+                      <span className="flex items-center gap-2 text-xs text-muted"><span className="size-2 rounded-full" style={{ background: color(picked.cal) }} />{calendars.find((c) => c.id === picked.cal)!.name}</span>
                       <h3 className="text-lg font-semibold leading-tight">{picked.title}</h3>
                     </div>
                     <Button size="icon-sm" variant="ghost" aria-label="Close details" onClick={() => setPicked(null)}><XIcon /></Button>
                   </div>
-                  <ul className="grid gap-2.5 text-sm text-ink-2 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted">
-                    <li className="flex items-center gap-2.5"><ClockIcon /> {days[picked.day].toLocaleDateString("en-US", { weekday: "long", day: "numeric", month: "short" })}, {fmt(picked.start)} to {fmt(picked.end)}</li>
-                    {picked.where && <li className="flex items-center gap-2.5">{picked.where === "Video call" ? <VideoIcon /> : <MapPinIcon />} {picked.where}</li>}
-                    {picked.people && <li className="flex items-center gap-2.5"><UsersIcon /> {picked.people.length} people</li>}
+                  <ul className="grid gap-3 text-sm text-ink-2 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted">
+                    <li className="flex items-center gap-3"><ClockIcon /> {days[picked.day].toLocaleDateString("en-US", { weekday: "long", day: "numeric", month: "short" })}, {fmt(picked.start)} to {fmt(picked.end)}</li>
+                    {picked.where && <li className="flex items-center gap-3">{picked.where === "Video call" ? <VideoIcon /> : <MapPinIcon />} {picked.where}</li>}
+                    {picked.people && <li className="flex items-center gap-3"><UsersIcon /> {picked.people.length} people</li>}
                   </ul>
                   {picked.people && (
                     <AvatarGroup max={4}>{picked.people.map((p) => <Avatar key={p} size="sm" fallback={p} />)}</AvatarGroup>

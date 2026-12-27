@@ -17,7 +17,7 @@ export function TextareaCounter({ value, defaultValue = "", maxLength, className
   const [inner, setInner] = React.useState(defaultValue);
   const current = value ?? inner;
   return (
-    <div className="grid gap-1.5">
+    <div className="grid gap-2">
       <Textarea
         {...props}
         value={current}

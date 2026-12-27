@@ -4,7 +4,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/cn";
 
 const chipVariants = cva(
-  "inline-flex h-6 items-center gap-1 rounded-[calc(6px*var(--radius-factor))] border pl-1.5 text-[13px] font-medium [&_svg]:size-3.5",
+  "inline-flex h-6 items-center gap-1 rounded-[calc(6px*var(--radius-factor))] border pl-2 text-sm font-medium [&_svg]:size-3.5",
   {
     variants: {
       variant: {
@@ -29,7 +29,7 @@ export interface ChipProps extends React.HTMLAttributes<HTMLSpanElement>, Varian
 /** A compact, removable token for filters and selections. */
 export function Chip({ className, variant, leading, onRemove, children, ...props }: ChipProps) {
   return (
-    <span className={cn(chipVariants({ variant }), onRemove ? "pr-0.5" : "pr-1.5", className)} {...props}>
+    <span className={cn(chipVariants({ variant }), onRemove ? "pr-1" : "pr-2", className)} {...props}>
       {leading}
       {children}
       {onRemove && (

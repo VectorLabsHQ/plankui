@@ -38,9 +38,9 @@ const initials = (n: string) => n.split(/\s+/).map((w) => w[0]).slice(0, 2).join
 /** A team's people in a table: avatar, name, email, role menu and last active, with Invite and a confirmed remove. */
 export function MembersTable({ members, roles = ["Owner", "Admin", "Member"], onRoleChange, onRemove, onInvite, title = "Members", className }: MembersTableProps) {
   return (
-    <section className={cn("vx-glass grid gap-4 rounded-panel border border-card-border bg-card p-5 text-ink shadow-card", className)}>
+    <section className={cn("vx-glass grid gap-4 rounded-panel border border-card-border bg-card p-6 text-ink shadow-card", className)}>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="grid gap-0.5">
+        <div className="grid gap-1">
           <h3 className="font-semibold">{title}</h3>
           <p className="text-sm text-muted">{members.length} {members.length === 1 ? "person" : "people"}</p>
         </div>

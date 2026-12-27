@@ -33,7 +33,7 @@ export function Highlight({ text, query }: { text: string; query: string }) {
   const q = query.trim();
   if (!q) return <>{text}</>;
   const parts = text.split(new RegExp(`(${escape(q)})`, "gi"));
-  return <>{parts.map((p, i) => (i % 2 ? <mark key={i} className="rounded-sm bg-accent-wash px-0.5 text-accent-wash-ink">{p}</mark> : p))}</>;
+  return <>{parts.map((p, i) => (i % 2 ? <mark key={i} className="rounded-sm bg-accent-wash px-1 text-accent-wash-ink">{p}</mark> : p))}</>;
 }
 
 /** Search results for a query: a heading with the count, removable filter chips, matches highlighted, and an empty state. */
@@ -46,7 +46,7 @@ export function SearchResults({ query, results, filters = [], onRemoveFilter, on
           {n} {n === 1 ? "result" : "results"} for “{query}”
         </h2>
         {filters.length > 0 && (
-          <ul aria-label="Filters" className="flex flex-wrap gap-1.5">
+          <ul aria-label="Filters" className="flex flex-wrap gap-2">
             {filters.map((f) => (
               <li key={f.id}><Chip variant="accent" onRemove={onRemoveFilter ? () => onRemoveFilter(f.id) : undefined}>{f.label}</Chip></li>
             ))}

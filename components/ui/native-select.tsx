@@ -20,7 +20,7 @@ export const NativeSelect = React.forwardRef<HTMLSelectElement, NativeSelectProp
         className={cn(
           "vx-glass w-full cursor-pointer appearance-none rounded-input border border-field-border bg-field text-ink shadow-field",
           "outline-none focus-visible:field-focus disabled:cursor-not-allowed disabled:opacity-50",
-          size === "md" ? "h-9 pl-3 pr-10 text-sm" : "h-8 pl-2.5 pr-9 text-sm",
+          size === "md" ? "h-9 pl-3 pr-10 text-sm" : "h-8 pl-3 pr-10 text-sm",
           className,
         )}
         {...props}

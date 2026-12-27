@@ -22,7 +22,7 @@ export function TableHead({ className, ...props }: React.ComponentProps<"th">) {
   return <th className={cn("h-11 whitespace-nowrap px-3 font-medium text-muted", className)} {...props} />;
 }
 export function TableCell({ className, ...props }: React.ComponentProps<"td">) {
-  return <td className={cn("px-3 py-2.5 align-middle font-medium text-ink", className)} {...props} />;
+  return <td className={cn("px-3 py-3 align-middle font-medium text-ink", className)} {...props} />;
 }
 export function TableCaption({ className, ...props }: React.ComponentProps<"caption">) {
   return <caption className={cn("border-t border-rule px-4 py-3 text-left text-sm text-muted", className)} {...props} />;
@@ -46,7 +46,7 @@ export function TableSortButton({
     <button
       type="button"
       onClick={onClick}
-      className="-mx-1.5 inline-flex items-center gap-1 rounded-sm px-1.5 py-1 hover:bg-paper-3 hover:text-ink focus-visible:outline-2 focus-visible:outline-focus"
+      className="-mx-2 inline-flex items-center gap-1 rounded-sm px-2 py-1 hover:bg-paper-3 hover:text-ink focus-visible:outline-2 focus-visible:outline-focus"
     >
       {children}
       <Icon className={cn("size-3.5", direction ? "text-ink" : "text-muted/70")} />

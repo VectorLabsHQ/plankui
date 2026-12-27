@@ -28,7 +28,7 @@ const fmt = (n: number) => n.toLocaleString();
 /** The current plan with a meter for each limit; meters near their limit turn to a warning, at it to danger. */
 export function PlanUsage({ plan, price, renews, usage, actions, className }: PlanUsageProps) {
   return (
-    <section aria-label={`${plan} plan`} className={cn("vx-glass grid gap-5 rounded-panel border border-card-border bg-card p-5 text-ink shadow-card", className)}>
+    <section aria-label={`${plan} plan`} className={cn("vx-glass grid gap-6 rounded-panel border border-card-border bg-card p-6 text-ink shadow-card", className)}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="grid gap-1">
           <p className="flex items-center gap-2 font-semibold">{plan} <Badge variant="accent">Current plan</Badge></p>
@@ -41,7 +41,7 @@ export function PlanUsage({ plan, price, renews, usage, actions, className }: Pl
           const pct = u.limit ? Math.min(100, Math.round((u.used / u.limit) * 100)) : 0;
           const tone = pct >= 100 ? "danger" : pct >= 80 ? "warn" : "ok";
           return (
-            <li key={u.label} className="grid gap-1.5">
+            <li key={u.label} className="grid gap-2">
               <div className="flex items-baseline justify-between gap-3 text-sm">
                 <span className="font-medium">{u.label}</span>
                 <span className={cn("tabular-nums", tone === "ok" ? "text-muted" : tone === "warn" ? "text-warning-wash-ink" : "text-danger-wash-ink")}>

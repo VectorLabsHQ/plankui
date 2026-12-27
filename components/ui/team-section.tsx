@@ -33,7 +33,7 @@ export function TeamSection({ title, description, people, className }: TeamSecti
       )}
       <Reveal as="ul" className="grid gap-3 @xl:grid-cols-2 @4xl:grid-cols-3">
         {people.map((p) => (
-          <li key={p.name} className="vx-glass grid content-start gap-3 rounded-panel border border-card-border bg-card p-5 shadow-card">
+          <li key={p.name} className="vx-glass grid content-start gap-3 rounded-panel border border-card-border bg-card p-6 shadow-card">
             <div className="flex items-center gap-3">
               <Avatar size="lg" src={p.src} alt="" fallback={initials(p.name)} />
               <div className="grid min-w-0">

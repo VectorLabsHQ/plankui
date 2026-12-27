@@ -28,9 +28,9 @@ export interface ApiKeysProps {
 /** A project's API keys, masked, with when each was made and last used, a create button and a confirmed revoke. */
 export function ApiKeys({ keys, onCreate, onRevoke, className }: ApiKeysProps) {
   return (
-    <section aria-label="API keys" className={cn("vx-glass grid gap-3 rounded-panel border border-card-border bg-card p-5 text-ink shadow-card", className)}>
+    <section aria-label="API keys" className={cn("vx-glass grid gap-3 rounded-panel border border-card-border bg-card p-6 text-ink shadow-card", className)}>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="grid gap-0.5">
+        <div className="grid gap-1">
           <h3 className="font-semibold">API keys</h3>
           <p className="text-sm text-muted">Keys can read and write this project. Keep them on the server.</p>
         </div>
@@ -41,9 +41,9 @@ export function ApiKeys({ keys, onCreate, onRevoke, className }: ApiKeysProps) {
       ) : (
         <ul className="grid gap-2">
           {keys.map((k) => (
-            <li key={k.id} className="flex flex-wrap items-center gap-3 rounded-input border border-rule px-3 py-2.5">
+            <li key={k.id} className="flex flex-wrap items-center gap-3 rounded-input border border-rule px-3 py-3">
               <KeyIcon className="size-4 shrink-0 text-muted" />
-              <div className="grid min-w-0 flex-1 gap-0.5">
+              <div className="grid min-w-0 flex-1 gap-1">
                 <span className="truncate text-sm font-medium">{k.name}</span>
                 <code className="truncate font-mono text-xs text-muted">{k.prefix ?? "key"}_••••••••{k.last4}</code>
               </div>

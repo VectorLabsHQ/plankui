@@ -42,7 +42,7 @@ export function Tooltip({ content, children, side = "top", shortcut, className }
           >
             {content}
             {shortcut && <span className="font-mono text-graphite-muted">{shortcut}</span>}
-            <TooltipPrimitive.Arrow className="size-2 rotate-45 rounded-[1px] bg-graphite data-[side=bottom]:-top-1 data-[side=left]:-right-1 data-[side=right]:-left-1 data-[side=top]:-bottom-1" />
+            <TooltipPrimitive.Arrow className="size-2 rotate-45 rounded-[calc(1px*var(--radius-factor))] bg-graphite data-[side=bottom]:-top-1 data-[side=left]:-right-1 data-[side=right]:-left-1 data-[side=top]:-bottom-1" />
           </TooltipPrimitive.Popup>
         </TooltipPrimitive.Positioner>
       </TooltipPrimitive.Portal>

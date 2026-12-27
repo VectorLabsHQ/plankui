@@ -40,14 +40,14 @@ export function Sidebar({ collapsed, defaultCollapsed = false, onCollapsedChange
 }
 
 export function SidebarHeader({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn("mb-1 flex items-center gap-2 px-1.5 py-1", className)} {...props} />;
+  return <div className={cn("mb-1 flex items-center gap-2 px-2 py-1", className)} {...props} />;
 }
 
 export function SidebarSection({ title, className, children }: { title?: string; className?: string; children: React.ReactNode }) {
   const { collapsed } = React.useContext(Ctx);
   return (
-    <div className={cn("grid gap-0.5", className)}>
-      {title && !collapsed && <p className="px-2.5 pb-1 pt-3 text-xs font-medium text-muted">{title}</p>}
+    <div className={cn("grid gap-1", className)}>
+      {title && !collapsed && <p className="px-3 pb-1 pt-3 text-xs font-medium text-muted">{title}</p>}
       {title && collapsed && <span aria-hidden className="mx-2 my-2 h-px bg-rule" />}
       {children}
     </div>
@@ -69,7 +69,7 @@ export function SidebarItem({ icon, active, badge, asChild, className, children,
     <Comp
       aria-current={active ? "page" : undefined}
       className={cn(
-        "flex h-9 items-center gap-2.5 rounded-input px-2.5 text-sm transition-[background-color,color] duration-[var(--dur-micro)] focus-visible:outline-2 focus-visible:outline-focus [&_svg]:size-4 [&_svg]:shrink-0",
+        "flex h-9 items-center gap-3 rounded-input px-3 text-sm transition-[background-color,color] duration-[var(--dur-micro)] focus-visible:outline-2 focus-visible:outline-focus [&_svg]:size-4 [&_svg]:shrink-0",
         collapsed && "justify-center px-0",
         active
           ? "border border-[color:var(--btn-border)] bg-[color:var(--btn-bg)] [background-image:var(--btn-image)] font-medium text-accent-ink shadow-key-accent [&_svg]:[stroke-width:1.8]"
@@ -83,7 +83,7 @@ export function SidebarItem({ icon, active, badge, asChild, className, children,
           {icon}
           <span className={collapsed ? "sr-only" : "flex-1 truncate text-left"}>{children}</span>
           {!collapsed && badge !== undefined && (
-            <span className={cn("min-w-6 rounded-[calc(6px*var(--radius-factor))] px-1.5 py-0.5 text-center text-xs font-medium leading-none tabular-nums", active ? "ring-1 ring-inset ring-current/40" : "bg-paper-3 text-muted")}>{badge}</span>
+            <span className={cn("min-w-6 rounded-[calc(6px*var(--radius-factor))] px-2 py-1 text-center text-xs font-medium leading-none tabular-nums", active ? "ring-1 ring-inset ring-current/40" : "bg-paper-3 text-muted")}>{badge}</span>
           )}
         </>
       )}

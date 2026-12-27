@@ -32,7 +32,7 @@ export function Citation({ index, title, href, snippet, className }: CitationPro
           rel="noopener noreferrer"
           aria-label={`Source ${index}: ${title}`}
           className={cn(
-            "mx-0.5 inline-grid h-[1.15rem] min-w-[1.15rem] place-items-center rounded-pill bg-paper-3 px-1 align-[0.15em] text-[0.68rem] font-semibold leading-none text-ink-2 no-underline tabular-nums",
+            "mx-1 inline-grid h-[1.15rem] min-w-[1.15rem] place-items-center rounded-pill bg-paper-3 px-1 align-[0.15em] text-xs font-semibold leading-none text-ink-2 no-underline tabular-nums",
             "transition-colors duration-[var(--dur-micro)] hover:bg-accent hover:text-accent-ink focus-visible:outline-2 focus-visible:outline-focus",
             className,
           )}
@@ -40,10 +40,10 @@ export function Citation({ index, title, href, snippet, className }: CitationPro
           {index}
         </a>
       </HoverCardTrigger>
-      <HoverCardContent className="grid w-72 gap-1.5 text-sm">
+      <HoverCardContent className="grid w-72 gap-2 text-sm">
         <span className="text-xs text-muted">{host(href)}</span>
         <a href={href} target="_blank" rel="noopener noreferrer" className="flex items-start gap-1 font-medium text-ink no-underline hover:underline">
-          {title} <ExternalLinkIcon className="mt-0.5 size-3.5 shrink-0 text-muted" />
+          {title} <ExternalLinkIcon className="mt-1 size-3.5 shrink-0 text-muted" />
         </a>
         {snippet && <span className="text-muted">{snippet}</span>}
       </HoverCardContent>

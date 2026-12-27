@@ -29,11 +29,11 @@ export function CodeBlock({ code, filename, lineNumbers, highlightLines = [], sy
   const marked = new Set(highlightLines);
   return (
     <div {...props} className={cn("code-block vx-glass relative min-w-0 overflow-hidden rounded-card border border-card-border bg-card text-ink shadow-card", className)}>
-      <div className="flex h-10 items-center justify-between gap-2 bg-paper-2 pl-4 pr-1.5">
+      <div className="flex h-10 items-center justify-between gap-2 bg-paper-2 pl-4 pr-2">
         <span className="truncate font-mono text-xs text-muted">{filename ?? "Code"}</span>{/* taste-skill-ignore: a file name is literal code */}
         <CopyButton value={code} variant="ghost" aria-label={`Copy ${filename ?? "code"}`} />
       </div>
-      <pre className="overflow-x-auto py-3 font-mono text-[13px] leading-6">
+      <pre className="overflow-x-auto py-3 font-mono text-sm leading-6">
         <code className="grid min-w-max">
           {lines.map((html, i) => (
             <span key={i} className={cn("flex pr-4", marked.has(i + 1) ? "bg-accent-wash/70" : "")}>

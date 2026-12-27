@@ -50,7 +50,7 @@ export function CartSummary({ items, onQuantityChange, onRemove, onApplyPromo, d
     setPromo(onApplyPromo(code.trim()) ? "applied" : "invalid");
   };
   return (
-    <section aria-label="Cart" className={cn("vx-glass grid gap-4 rounded-panel border border-card-border bg-card p-5 text-ink shadow-card", className)}>
+    <section aria-label="Cart" className={cn("vx-glass grid gap-4 rounded-panel border border-card-border bg-card p-6 text-ink shadow-card", className)}>
       <h3 className="font-semibold">Your cart <span className="font-normal text-muted">({items.reduce((s, i) => s + i.quantity, 0)})</span></h3>
       {items.length === 0 ? (
         <p className="rounded-input bg-paper-2 px-4 py-6 text-center text-sm text-muted">Your cart is empty.</p>
@@ -61,7 +61,7 @@ export function CartSummary({ items, onQuantityChange, onRemove, onApplyPromo, d
               <span className="grid size-14 shrink-0 place-items-center overflow-hidden rounded-input bg-paper-2 text-muted">
                 {i.image ? <img src={i.image} alt="" className="size-full object-cover" /> : <ImageIcon aria-hidden className="size-5" />}
               </span>
-              <div className="grid min-w-0 flex-1 gap-0.5">
+              <div className="grid min-w-0 flex-1 gap-1">
                 <span className="truncate text-sm font-medium">{i.name}</span>
                 {i.detail && <span className="truncate text-xs text-muted">{i.detail}</span>}
               </div>
@@ -77,7 +77,7 @@ export function CartSummary({ items, onQuantityChange, onRemove, onApplyPromo, d
         </ul>
       )}
       {onApplyPromo && (
-        <form onSubmit={apply} className="grid gap-1.5">
+        <form onSubmit={apply} className="grid gap-2">
           <label htmlFor={pid} className="text-sm font-medium">Promo code</label>
           <div className="flex gap-2">
             <Input
@@ -95,11 +95,11 @@ export function CartSummary({ items, onQuantityChange, onRemove, onApplyPromo, d
           </p>
         </form>
       )}
-      <dl className="grid gap-1.5 border-t border-rule pt-4 text-sm">
+      <dl className="grid gap-2 border-t border-rule pt-4 text-sm">
         <div className="flex justify-between"><dt className="text-muted">Subtotal</dt><dd className="tabular-nums">{format(subtotal)}</dd></div>
         {discount > 0 && <div className="flex justify-between"><dt className="text-muted">Discount</dt><dd className="tabular-nums">−{format(discount)}</dd></div>}
         <div className="flex justify-between"><dt className="text-muted">Shipping</dt><dd className="tabular-nums">{shipping == null ? "At checkout" : shipping === 0 ? "Free" : format(shipping)}</dd></div>
-        <div className="flex justify-between pt-1.5 text-base font-semibold"><dt>Total</dt><dd aria-live="polite" className="tabular-nums">{format(total)}</dd></div>
+        <div className="flex justify-between pt-2 text-base font-semibold"><dt>Total</dt><dd aria-live="polite" className="tabular-nums">{format(total)}</dd></div>
       </dl>
       {onCheckout && <Button size="lg" onClick={onCheckout} disabled={items.length === 0}>Checkout</Button>}
     </section>

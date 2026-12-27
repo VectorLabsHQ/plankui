@@ -95,7 +95,7 @@ export function DropdownMenuCheckboxItem({
   ...props
 }: Omit<React.ComponentProps<typeof Menu.CheckboxItem>, "className"> & { className?: string }) {
   return (
-    <Menu.CheckboxItem className={cn(item, "pl-9", className)} {...props}>
+    <Menu.CheckboxItem className={cn(item, "pl-10", className)} {...props}>
       <span className="absolute left-2.5 flex size-4 items-center justify-center">
         <Menu.CheckboxItemIndicator>
           <CheckIcon className="!text-accent" />
@@ -112,7 +112,7 @@ export function DropdownMenuRadioItem({
   ...props
 }: Omit<React.ComponentProps<typeof Menu.RadioItem>, "className" | "value"> & { className?: string; value: string }) {
   return (
-    <Menu.RadioItem className={cn(item, "pl-9", className)} {...props}>
+    <Menu.RadioItem className={cn(item, "pl-10", className)} {...props}>
       <span className="absolute left-2.5 flex size-4 items-center justify-center">
         <Menu.RadioItemIndicator>
           <span className="block size-1.5 rounded-full bg-accent" />

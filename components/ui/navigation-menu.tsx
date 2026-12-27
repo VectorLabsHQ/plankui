@@ -91,8 +91,8 @@ export function NavigationMenu({ items, label = "Main", className, ...props }: N
                     {item.links.map((l) => (
                       <li key={l.href}>
                         <a href={l.href} className="flex gap-3 rounded-input p-3 hover:bg-paper-3 focus-visible:outline-2 focus-visible:outline-focus">
-                          {l.icon && <span className="mt-0.5 shrink-0 text-muted [&_svg]:size-4">{l.icon}</span>}
-                          <span className="grid gap-0.5">
+                          {l.icon && <span className="mt-1 shrink-0 text-muted [&_svg]:size-4">{l.icon}</span>}
+                          <span className="grid gap-1">
                             <span className="text-sm font-medium text-ink">{l.label}</span>
                             {l.description && <span className="text-sm text-muted">{l.description}</span>}
                           </span>

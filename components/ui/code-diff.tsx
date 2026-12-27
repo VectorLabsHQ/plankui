@@ -78,14 +78,14 @@ export function CodeDiff({ filename, before, after, context = 2, onAccept, onRej
   const num = "w-9 shrink-0 select-none pr-2 text-right tabular-nums opacity-70";
   return (
     <section aria-label={`Changes to ${filename}`} className={cn("vx-glass w-full min-w-0 overflow-hidden rounded-card border border-card-border bg-card text-ink shadow-card", className)}>
-      <header className="flex min-h-11 flex-wrap items-center gap-x-3 gap-y-2 bg-paper-2 py-1.5 pl-4 pr-2">
+      <header className="flex min-h-11 flex-wrap items-center gap-x-3 gap-y-2 bg-paper-2 py-2 pl-4 pr-2">
         <span className="min-w-0 flex-1 truncate font-mono text-xs text-ink-2">{filename}</span>{/* taste-skill-ignore: a file name is literal code */}
         <span className="flex gap-2 text-xs font-medium tabular-nums">
           <span className="text-success">+{added}<span className="sr-only"> lines added</span></span>
           <span className="text-danger">-{removed}<span className="sr-only"> lines removed</span></span>
         </span>
         {(onAccept || onReject) && (
-          <span className="flex gap-1.5">
+          <span className="flex gap-2">
             {onReject && <Button size="xs" variant="secondary" onClick={onReject}>Reject</Button>}
             {onAccept && <Button size="xs" onClick={onAccept}>Accept</Button>}
           </span>
@@ -95,7 +95,7 @@ export function CodeDiff({ filename, before, after, context = 2, onAccept, onRej
         <div className="grid min-w-max">
           {runs.map((run) =>
             run.fold && !shown.has(run.at) ? (
-              <button key={run.at} type="button" onClick={() => setShown(new Set([...shown, run.at]))} className="sticky left-0 my-1 w-full bg-paper-2 px-4 py-1.5 text-left leading-5 font-sans text-xs text-muted hover:text-ink focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus">
+              <button key={run.at} type="button" onClick={() => setShown(new Set([...shown, run.at]))} className="sticky left-0 my-1 w-full bg-paper-2 px-4 py-2 text-left leading-5 font-sans text-xs text-muted hover:text-ink focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus">
                 Show {run.lines.length} unchanged {run.lines.length === 1 ? "line" : "lines"}
               </button>
             ) : (

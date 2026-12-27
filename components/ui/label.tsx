@@ -44,7 +44,7 @@ export function Field({
       })
     : children;
   return (
-    <div className={cn("grid gap-1.5", className)}>
+    <div className={cn("grid content-start gap-2", className)}>
       {label && <Label htmlFor={id}>{label}</Label>}
       {control}
       {note && (

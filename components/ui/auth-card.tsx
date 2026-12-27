@@ -62,7 +62,7 @@ export function AuthCard({ mode: controlled, onModeChange, title, description, p
     }
   };
 
-  const shell = cn("vx-glass grid w-full max-w-sm gap-5 rounded-panel border border-card-border bg-card p-6 text-ink shadow-card", className);
+  const shell = cn("vx-glass grid w-full max-w-sm gap-6 rounded-panel border border-card-border bg-card p-6 text-ink shadow-card", className);
 
   if (mode === "verify") {
     return (

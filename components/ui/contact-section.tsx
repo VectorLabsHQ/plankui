@@ -77,7 +77,7 @@ export function ContactSection({ title = "Get in touch", description, onSend, em
         {description && <p className="text-muted">{description}</p>}
       </div>
       <div className="grid gap-6 @3xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-        <form noValidate onSubmit={submit} className="vx-glass grid content-start gap-4 rounded-panel border border-card-border bg-card p-5 shadow-card">
+        <form noValidate onSubmit={submit} className="vx-glass grid content-start gap-4 rounded-panel border border-card-border bg-card p-6 shadow-card">
           <div className="grid gap-4 @xl:grid-cols-2">
             <Field label="Name" error={errors.name}><Input name="name" autoComplete="name" value={form.name} onChange={set("name")} /></Field>
             <Field label="Email" error={errors.email}><Input name="email" type="email" autoComplete="email" value={form.email} onChange={set("email")} /></Field>
@@ -88,17 +88,17 @@ export function ContactSection({ title = "Get in touch", description, onSend, em
               {state === "sending" ? "Sending…" : "Send message"}
             </Button>
             <p role="status" className={cn("text-sm", state === "failed" ? "text-danger-wash-ink" : "text-muted")}>
-              {state === "sent" && <span className="inline-flex items-center gap-1.5"><CheckIcon aria-hidden className="size-4 text-success" /> Sent. We reply within one working day.</span>}
+              {state === "sent" && <span className="inline-flex items-center gap-2"><CheckIcon aria-hidden className="size-4 text-success" /> Sent. We reply within one working day.</span>}
               {state === "failed" && "That did not send. Check your connection and try again."}
             </p>
           </div>
         </form>
         {details.length > 0 && (
-          <dl className="grid content-start gap-5">
+          <dl className="grid content-start gap-6">
             {details.map((d) => (
               <div key={d.label} className="flex gap-3">
                 <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-input bg-accent-wash text-accent-wash-ink [&_svg]:size-[18px]">{d.icon}</span>
-                <div className="grid gap-0.5">
+                <div className="grid gap-1">
                   <dt className="text-sm text-muted">{d.label}</dt>
                   <dd className="font-medium">{d.value}</dd>
                 </div>

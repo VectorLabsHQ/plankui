@@ -36,11 +36,11 @@ const initials = (name: string) => name.split(/\s+/).map((p) => p[0]).join("").s
 /** The signed-in user's menu: who they are, a dark mode switch, links, another account and sign out. */
 export function AccountMenu({ name, email, src, plan, items = [], dark, onDarkChange, onAddAccount, onSignOut, footer, className }: AccountMenuProps) {
   const who = (
-    <span className="flex min-w-0 flex-1 items-center gap-2.5 text-left">
+    <span className="flex min-w-0 flex-1 items-center gap-3 text-left">
       <Avatar size="sm" src={src} alt={name} fallback={initials(name)} />
       <span className="grid min-w-0">
-        <span className="flex items-center gap-1.5 truncate text-sm font-medium text-ink">
-          {name} {plan && <Badge variant="accent" className="px-1.5 text-[10px]">{plan}</Badge>}
+        <span className="flex items-center gap-2 truncate text-sm font-medium text-ink">
+          {name} {plan && <Badge variant="accent" className="px-2 text-xs">{plan}</Badge>}
         </span>
         <span className="truncate text-xs text-muted">{email}</span>
       </span>
@@ -50,7 +50,7 @@ export function AccountMenu({ name, email, src, plan, items = [], dark, onDarkCh
     <DropdownMenu>
       <DropdownMenuTrigger
         className={cn(
-          "vx-glass flex w-full max-w-64 items-center gap-2 rounded-card border border-field-border bg-field p-1.5 pr-2.5 shadow-field",
+          "vx-glass flex w-full max-w-64 items-center gap-2 rounded-card border border-field-border bg-field p-2 pr-3 shadow-field",
           "transition-[background-color,border-color] duration-[var(--dur-micro)] hover:bg-[color:var(--field-hover)] focus-visible:outline-2 focus-visible:outline-focus",
           className,
         )}
@@ -59,7 +59,7 @@ export function AccountMenu({ name, email, src, plan, items = [], dark, onDarkCh
         <ChevronsUpDownIcon className="size-4 shrink-0 text-muted" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="w-64">
-        <div className="px-1 py-1.5">{who}</div>
+        <div className="px-1 py-2">{who}</div>
         <DropdownMenuSeparator />
         {onDarkChange && (
           <DropdownMenuItem onSelect={(e) => { e.preventDefault(); onDarkChange(!dark); }}>

@@ -38,7 +38,7 @@ export function ContextMenuItem({
 
 export function ContextMenuCheckboxItem({ className, children, ...props }: React.ComponentProps<typeof Menu.CheckboxItem>) {
   return (
-    <Menu.CheckboxItem className={cn(item, "pl-9", className)} {...props}>
+    <Menu.CheckboxItem className={cn(item, "pl-10", className)} {...props}>
       <span className="absolute left-2.5 flex size-4 items-center justify-center">
         <Menu.ItemIndicator><CheckIcon className="!text-accent" /></Menu.ItemIndicator>
       </span>

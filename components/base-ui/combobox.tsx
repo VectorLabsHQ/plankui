@@ -80,11 +80,11 @@ export function Combobox({
               }}
               placeholder={searchPlaceholder}
               aria-label={searchPlaceholder}
-              className="h-10 flex-1 bg-transparent text-sm outline-none placeholder:text-muted"
+              className="h-10 min-w-0 flex-1 bg-transparent text-sm outline-none focus-visible:outline-none placeholder:text-muted"
             />
           </div>
-          <ul role="listbox" className="max-h-64 overflow-y-auto p-1.5">
-            {list.length === 0 && <li className="px-3 py-5 text-center text-sm text-muted">{emptyText}</li>}
+          <ul role="listbox" className="max-h-64 overflow-y-auto p-2">
+            {list.length === 0 && <li className="px-3 py-6 text-center text-sm text-muted">{emptyText}</li>}
             {list.map((o, i) => (
               <li
                 key={o.value}

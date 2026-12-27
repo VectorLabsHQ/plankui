@@ -29,7 +29,7 @@ export default function PricingTemplate({ hideNav = false }: { hideNav?: boolean
         <header className="grid justify-items-center gap-4 text-center">
           {!hideNav && (
             <div className="grid gap-2">
-              <h2 className="text-[clamp(1.6rem,3cqi,2.4rem)] leading-tight">Pay for what you watch</h2>
+              <h2 className="text-[clamp(1.5rem,3cqi,2.25rem)] leading-tight">Pay for what you watch</h2>
               <p className="mx-auto max-w-md text-ink-2">Every plan includes a public status page. Change or cancel at any time.</p>
             </div>
           )}
@@ -41,12 +41,12 @@ export default function PricingTemplate({ hideNav = false }: { hideNav?: boolean
 
         <ul className="grid gap-3 @3xl:grid-cols-3">
           {plans.map((p) => (
-            <li key={p.id} className={cn("vx-glass grid content-start gap-5 rounded-panel border bg-card p-5 shadow-card", p.featured ? "border-accent" : "border-card-border")}>
-              <div className="grid gap-1.5">
+            <li key={p.id} className={cn("vx-glass grid content-start gap-6 rounded-panel border bg-card p-6 shadow-card", p.featured ? "border-accent" : "border-card-border")}>
+              <div className="grid gap-2">
                 <h3 className="flex items-center gap-2 text-lg font-semibold">{p.name}{p.featured && <Badge variant="accent">Most picked</Badge>}</h3>
-                <p className="text-sm text-muted">{p.blurb}</p>
+                <p className="text-sm text-muted @3xl:min-h-10">{p.blurb}</p>
               </div>
-              <p className="flex items-baseline gap-1.5">
+              <p className="flex items-baseline gap-2">
                 <span className="text-4xl font-semibold tabular-nums tracking-tight">${price(p, yearly)}</span>
                 <span className="text-sm text-muted">{p.monthly === 0 ? "for good" : yearly ? "a month, billed yearly" : "a month"}</span>
               </p>
@@ -55,7 +55,7 @@ export default function PricingTemplate({ hideNav = false }: { hideNav?: boolean
               </Button>
               <ul className="grid gap-2 text-sm">
                 {p.features.map((f) => (
-                  <li key={f} className="flex items-start gap-2"><CheckIcon aria-hidden className="mt-0.5 size-4 shrink-0 text-success" /> {f}</li>
+                  <li key={f} className="flex items-start gap-2"><CheckIcon aria-hidden className="mt-1 size-4 shrink-0 text-success" /> {f}</li>
                 ))}
               </ul>
             </li>

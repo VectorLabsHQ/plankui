@@ -43,15 +43,15 @@ function Showcase() {
   return (
     <div className="relative isolate hidden flex-col justify-between gap-10 overflow-hidden border-r border-rule bg-[color-mix(in_oklab,var(--accent)_7%,var(--paper))] p-10 @3xl:flex">
       <div aria-hidden className="absolute -right-24 -top-24 -z-10 size-80 rounded-full bg-accent/10 blur-3xl" />
-      <p className="flex items-center gap-2.5 font-semibold">
+      <p className="flex items-center gap-3 font-semibold">
         <span className="grid size-8 place-items-center rounded-input bg-accent text-accent-ink"><LayersIcon className="size-4" /></span>
-        Acme
+        Halyard
       </p>
 
       <div aria-hidden inert className="grid gap-3">
         <div className="grid gap-3 rounded-card border border-rule bg-paper p-4 shadow-[0_8px_24px_-12px_oklch(0%_0_0/0.18)]">
           <div className="flex items-center justify-between gap-3">
-            <div className="grid gap-0.5">
+            <div className="grid gap-1">
               <p className="text-sm font-semibold">Q4 launch</p>
               <p className="text-xs text-muted">18 of 25 tasks done</p>
             </div>
@@ -71,7 +71,7 @@ function Showcase() {
       </div>
 
       <div className="grid gap-2">
-        <h2 className="max-w-md text-[clamp(1.75rem,2.4vw+0.75rem,2.5rem)] leading-[1.05]">Pick up where your team left off.</h2>
+        <h2 className="max-w-md text-[clamp(1.875rem,2.4vw+0.75rem,2.25rem)] leading-[1.05]">Pick up where your team left off.</h2>
         <p className="max-w-md text-ink-2">Projects, reviews and releases in one workspace, waiting for you.</p>
       </div>
     </div>
@@ -87,22 +87,22 @@ export default function SignInTemplate() {
         <Showcase />
 
         <div className="flex flex-col">
-          <header className="flex items-center justify-between gap-3 p-5 @xl:px-8">
+          <header className="flex items-center justify-between gap-3 p-6 @xl:px-8">
             <p className="flex items-center gap-2 font-semibold @3xl:invisible">
               <span className="grid size-7 place-items-center rounded-input bg-accent text-accent-ink"><LayersIcon className="size-3.5" /></span>
-              Acme
+              Halyard
             </p>
             <p className="text-sm text-muted">
-              New to Acme? <a href="#" className="font-medium text-accent hover:underline">Create an account</a>
+              New to Halyard? <a href="#" className="font-medium text-accent hover:underline">Create an account</a>
             </p>
           </header>
 
-          <main className="grid flex-1 place-items-center px-5 py-8 @xl:px-8">
+          <main className="grid flex-1 place-items-center px-6 py-8 @xl:px-8">
             <div className="grid w-full max-w-sm gap-6">
               {step === "password" ? (
                 <>
-                  <div className="grid gap-1.5">
-                    <h1 className="text-[1.75rem] leading-tight">Sign in to Acme</h1>
+                  <div className="grid gap-2">
+                    <h1 className="text-3xl leading-tight">Sign in to Halyard</h1>
                     <p className="text-sm text-muted">Welcome back. Use your work account.</p>
                   </div>
                   <div className="grid grid-cols-2 gap-2">
@@ -118,11 +118,11 @@ export default function SignInTemplate() {
                       window.setTimeout(() => { setLoading(false); setStep("code"); }, 700);
                     }}
                   >
-                    <div className="grid gap-1.5">
+                    <div className="grid gap-2">
                       <label htmlFor="si-email" className="text-sm font-medium">Work email</label>
-                      <Input id="si-email" type="email" required autoComplete="email" defaultValue="ana@acme.com" leading={<MailIcon />} />
+                      <Input id="si-email" type="email" required autoComplete="email" defaultValue="ana@halyard.example" leading={<MailIcon />} />
                     </div>
-                    <div className="grid gap-1.5">
+                    <div className="grid gap-2">
                       <div className="flex items-center justify-between">
                         <label htmlFor="si-pass" className="text-sm font-medium">Password</label>
                         <a href="#" className="text-sm font-medium text-accent hover:underline">Forgot it?</a>
@@ -135,11 +135,11 @@ export default function SignInTemplate() {
                 </>
               ) : (
                 <>
-                  <button type="button" onClick={() => setStep("password")} className="flex w-fit items-center gap-1.5 rounded-input text-sm text-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-focus">
+                  <button type="button" onClick={() => setStep("password")} className="flex w-fit items-center gap-2 rounded-input text-sm text-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-focus">
                     <ArrowLeftIcon className="size-4" /> Back
                   </button>
-                  <div className="grid gap-1.5">
-                    <h1 className="text-[1.75rem] leading-tight">Check your phone</h1>
+                  <div className="grid gap-2">
+                    <h1 className="text-3xl leading-tight">Check your phone</h1>
                     <p className="text-sm text-muted">Enter the 6-digit code we sent to the number ending in 42.</p>
                   </div>
                   <InputOTP length={6} groupSize={3} aria-label="Code" onComplete={() => toast.success("Signed in", "Welcome back, Ana.")} />
@@ -149,9 +149,9 @@ export default function SignInTemplate() {
             </div>
           </main>
 
-          <footer className="flex flex-wrap items-center justify-between gap-2 px-5 pb-5 text-xs text-muted @xl:px-8">
+          <footer className="flex flex-wrap items-center justify-between gap-2 px-6 pb-6 text-xs text-muted @xl:px-8">
             <span>By signing in you agree to the <a href="#" className="underline underline-offset-2 hover:text-ink">Terms</a> and <a href="#" className="underline underline-offset-2 hover:text-ink">Privacy policy</a>.</span>
-            <span>© Acme</span>
+            <span>© Halyard</span>
           </footer>
         </div>
       </div>

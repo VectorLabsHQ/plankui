@@ -65,7 +65,7 @@ export default function InboxTemplate({ hideNav = false }: { hideNav?: boolean }
                       className="flex w-full items-start gap-3 px-4 py-3 text-left hover:bg-paper-2 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus aria-[current]:bg-accent-wash/50"
                     >
                       <Avatar size="sm" fallback={initials(m.from)} />
-                      <span className="grid min-w-0 flex-1 gap-0.5">
+                      <span className="grid min-w-0 flex-1 gap-1">
                         <span className="flex items-baseline justify-between gap-2">
                           <span className={cn("truncate text-sm", m.unread ? "font-semibold" : "text-ink-2")}>{m.from}</span>
                           <span className="shrink-0 text-xs text-muted">{m.time}</span>
@@ -88,7 +88,7 @@ export default function InboxTemplate({ hideNav = false }: { hideNav?: boolean }
             {!open ? (
               <EmptyState icon={<InboxIcon />} title="Pick a message" description="It opens here, with a reply box under it." className="h-full py-16" />
             ) : (
-              <article className="vx-glass grid gap-5 rounded-panel border border-card-border bg-card p-5 shadow-card">
+              <article className="vx-glass grid gap-6 rounded-panel border border-card-border bg-card p-6 shadow-card">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <Button variant="ghost" size="sm" onClick={() => setOpenId(null)} className="@4xl:hidden"><ArrowLeftIcon /> Inbox</Button>
                   <div className="ml-auto flex items-center gap-1">
@@ -98,14 +98,14 @@ export default function InboxTemplate({ hideNav = false }: { hideNav?: boolean }
                 </div>
                 <header className="flex items-start gap-3">
                   <Avatar fallback={initials(open.from)} />
-                  <div className="grid min-w-0 gap-0.5">
+                  <div className="grid min-w-0 gap-1">
                     <h3 className="text-lg font-semibold leading-snug">{open.subject}</h3>
                     <p className="text-sm text-muted">{open.from}, {open.time}</p>
                   </div>
                 </header>
                 <div className="grid max-w-prose gap-3 text-ink-2">{open.body.map((p) => <p key={p}>{p}</p>)}</div>
                 {sent === open.id ? (
-                  <p role="status" className="rounded-input bg-success-wash px-3 py-2.5 text-sm text-success-wash-ink">Reply sent to {open.from}.</p>
+                  <p role="status" className="rounded-input bg-success-wash px-3 py-3 text-sm text-success-wash-ink">Reply sent to {open.from}.</p>
                 ) : (
                   <form onSubmit={(e) => { e.preventDefault(); send(); }} className="grid gap-2 border-t border-rule pt-4">
                     <Textarea value={reply} onChange={(e) => setReply(e.target.value)} placeholder={`Reply to ${open.from.split(" ")[0]}`} aria-label={`Reply to ${open.from}`} />

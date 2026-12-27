@@ -27,7 +27,7 @@ export function SettingsSection({ title, description, rows, className }: Setting
   const id = React.useId();
   return (
     <section aria-labelledby={`${id}-t`} className={cn("vx-glass grid rounded-panel border border-card-border bg-card text-ink shadow-card", className)}>
-      <header className="grid gap-1 px-5 pb-3 pt-5">
+      <header className="grid gap-1 px-6 pb-3 pt-6">
         <h3 id={`${id}-t`} className="font-semibold">{title}</h3>
         {description && <p className="text-sm text-muted">{description}</p>}
       </header>
@@ -35,8 +35,8 @@ export function SettingsSection({ title, description, rows, className }: Setting
         {rows.map((r) => {
           const labelId = `${id}-${r.id}`;
           return (
-            <li key={r.id} className="flex items-center justify-between gap-4 rounded-input px-3 py-3">
-              <div className="grid min-w-0 gap-0.5">
+            <li key={r.id} className="flex items-center justify-between gap-4 rounded-input px-4 py-3">
+              <div className="grid min-w-0 gap-1">
                 <span id={labelId} className="text-sm font-medium">{r.label}</span>
                 {r.description && <span id={`${labelId}-d`} className="text-sm text-muted">{r.description}</span>}
               </div>

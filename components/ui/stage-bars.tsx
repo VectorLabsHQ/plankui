@@ -25,17 +25,17 @@ export function StageBars({ rows, format = (n) => n.toLocaleString(), legend = t
     <div className={cn("grid gap-3", className)}>
       {legend && (
         <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-2">
-          {stageNames.map((s, i) => <li key={s.label} className="flex items-center gap-1.5"><span aria-hidden className="size-2.5 rounded-[3px]" style={{ background: s.color ?? palette[i % 5] }} />{s.label}</li>)}
+          {stageNames.map((s, i) => <li key={s.label} className="flex items-center gap-2"><span aria-hidden className="size-2.5 rounded-[calc(3px*var(--radius-factor))]" style={{ background: s.color ?? palette[i % 5] }} />{s.label}</li>)}
         </ul>
       )}
-      <ul className="grid gap-2.5">
+      <ul className="grid gap-3">
         {rows.map((r, ri) => {
           const total = r.stages.reduce((a, s) => a + s.value, 0);
           return (
             <li key={r.label} className="grid grid-cols-[88px_minmax(0,1fr)_auto] items-center gap-3 text-sm">
               <span className="truncate text-ink-2">{r.label}</span>
               <span
-                className="vx-grow-x flex h-3 gap-0.5 overflow-hidden rounded-full"
+                className="vx-grow-x flex h-3 gap-1 overflow-hidden rounded-full"
                 style={{ width: `${(total / max) * 100}%`, animationDelay: `${ri * 60}ms` }}
                 role="img"
                 aria-label={`${r.label}: ${r.stages.map((s) => `${s.label} ${format(s.value)}`).join(", ")}`}

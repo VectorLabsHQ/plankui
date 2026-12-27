@@ -27,7 +27,7 @@ const initials = (name: string) => name.split(/\s+/).map((p) => p[0]).join("").s
 export function ProfileCard({ name, role, src, status, details = [], onContact, onView, className }: ProfileCardProps) {
   return (
     <section aria-label={`${name}'s profile`} className={cn("vx-glass grid w-full max-w-sm gap-2 rounded-panel border border-card-border bg-card p-2 text-ink shadow-card", className)}>
-      <header className="flex items-center gap-3 px-2.5 pt-2.5">
+      <header className="flex items-center gap-3 px-3 pt-3">
         <Avatar size="lg" src={src} alt={name} fallback={initials(name)} status={status} />
         <div className="min-w-0 flex-1">
           <p className="truncate font-medium">{name}</p>
@@ -40,9 +40,9 @@ export function ProfileCard({ name, role, src, status, details = [], onContact, 
         )}
       </header>
       {details.length > 0 && (
-        <dl className="grid gap-3 rounded-input bg-paper-2 p-3.5 text-sm">
+        <dl className="grid gap-3 rounded-input bg-paper-2 p-4 text-sm">
           {details.map((d) => (
-            <div key={d.label} className="grid gap-0.5">
+            <div key={d.label} className="grid gap-1">
               <dt className="text-xs text-muted">{d.label}</dt>
               <dd className="[overflow-wrap:anywhere]">{d.value}</dd>
             </div>

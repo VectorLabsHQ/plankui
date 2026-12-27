@@ -54,16 +54,16 @@ export default function ChatLandingTemplate({ hideNav = false }: { hideNav?: boo
       <main className={cn("mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-4 pb-4", empty ? "justify-center" : "justify-end pt-4")}>
         {empty ? (
           <div className="grid gap-6 text-center">
-            <h2 className="text-[clamp(1.6rem,4cqi,2.4rem)] leading-tight">What can I help with?</h2>
+            <h2 className="text-[clamp(1.5rem,4cqi,2.25rem)] leading-tight">What can I help with?</h2>
             <ul className="grid gap-2 text-left @lg:grid-cols-2">
               {suggestions.map(({ icon: Icon, text }) => (
                 <li key={text}>
                   <button
                     type="button"
                     onClick={() => send(text)}
-                    className="flex h-full w-full items-start gap-2.5 rounded-card border border-rule bg-paper p-3 text-sm text-ink-2 transition-[border-color,color] duration-[var(--dur-micro)] hover:border-rule-2 hover:text-ink focus-visible:outline-2 focus-visible:outline-focus"
+                    className="flex h-full w-full items-start gap-3 rounded-card border border-rule bg-paper p-3 text-sm text-ink-2 transition-[border-color,color] duration-[var(--dur-micro)] hover:border-rule-2 hover:text-ink focus-visible:outline-2 focus-visible:outline-focus"
                   >
-                    <Icon className="mt-0.5 size-4 shrink-0 text-accent" /> {text}
+                    <Icon className="mt-1 size-4 shrink-0 text-accent" /> {text}
                   </button>
                 </li>
               ))}
@@ -77,7 +77,7 @@ export default function ChatLandingTemplate({ hideNav = false }: { hideNav?: boo
               ) : (
                 <ChatMessage key={t.id} author="Assistant">
                   {t.text}
-                  <Citation index={1} title="Release notes, week 47" href="https://example.com/notes" snippet="Three fixes and one new export option." />
+                  <Citation index={1} title="Release notes, week 47" href="https://halyard.example/notes" snippet="Three fixes and one new export option." />
                 </ChatMessage>
               ),
             )}

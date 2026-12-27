@@ -45,7 +45,7 @@ export function SelectTrigger({ className, children, ...props }: Omit<React.Comp
       className={cn(
         "flex h-9 w-full items-center justify-between gap-2 rounded-input border border-field-border bg-field px-3 text-sm text-ink shadow-field vx-glass",
         "hover:field-hover focus-visible:field-focus focus-visible:outline-none",
-        "data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 [&>span]:truncate",
+        "data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 [&>span]:min-w-0 [&>span]:flex-1 [&>span]:truncate [&>span]:text-left",
         className,
       )}
       {...props}
@@ -87,9 +87,9 @@ export function SelectItem({
   ...props
 }: Omit<React.ComponentProps<typeof SelectPrimitive.Item>, "className" | "value"> & { className?: string; value: string }) {
   return (
-    <SelectPrimitive.Item className={cn(menuItem, "w-full pr-9", className)} {...props}>
+    <SelectPrimitive.Item className={cn(menuItem, "w-full pr-10", className)} {...props}>
       <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
-      <span className="absolute right-2.5 flex size-4 items-center justify-center [&_svg]:!text-accent">
+      <span className="absolute right-2 flex size-4 items-center justify-center [&_svg]:!text-accent">
         <SelectPrimitive.ItemIndicator>
           <CheckIcon className="size-4" />
         </SelectPrimitive.ItemIndicator>

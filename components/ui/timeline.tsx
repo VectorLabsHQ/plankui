@@ -28,7 +28,7 @@ export function Timeline({ items, className }: { items: TimelineItem[]; classNam
           <span className={cn("relative z-10 grid size-7 place-items-center rounded-full border [&_svg]:size-3.5", tones[it.tone ?? "neutral"])}>
             {it.icon ?? <span className="size-2 rounded-full bg-current" />}
           </span>
-          <div className="grid gap-1 pt-0.5">
+          <div className="grid gap-1 pt-1">
             <div className="flex flex-wrap items-baseline justify-between gap-x-3">
               <p className="text-sm font-medium text-ink">{it.title}</p>
               {it.time && <time className="text-xs text-muted">{it.time}</time>}

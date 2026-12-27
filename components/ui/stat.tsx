@@ -22,7 +22,7 @@ export function Stat({ label, value, delta, deltaLabel, invert, trend, className
   const good = delta === undefined ? undefined : invert ? delta < 0 : delta >= 0;
   const Icon = delta !== undefined && delta < 0 ? TrendingDownIcon : TrendingUpIcon;
   return (
-    <div className={cn("vx-glass grid gap-2 rounded-panel border border-card-border bg-card p-5 shadow-card", className)}>
+    <div className={cn("vx-glass grid gap-2 rounded-panel border border-card-border bg-card p-6 shadow-card", className)}>
       <p className="text-sm text-muted">{label}</p>
       <div className="flex items-end justify-between gap-3">
         <p className="shrink-0 font-display text-3xl font-semibold tabular-nums tracking-tight text-ink">{value}</p>
@@ -33,7 +33,7 @@ export function Stat({ label, value, delta, deltaLabel, invert, trend, className
         )}
       </div>
       {delta !== undefined && (
-        <p className="flex items-center gap-1.5 text-sm">
+        <p className="flex items-center gap-2 text-sm">
           <span className={cn("inline-flex items-center gap-1 font-medium tabular-nums", good ? "text-success-wash-ink" : "text-danger-wash-ink")}>
             <Icon className="size-3.5" />
             {delta > 0 ? "+" : ""}

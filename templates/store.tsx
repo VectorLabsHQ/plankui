@@ -62,7 +62,7 @@ export default function StoreTemplate({ hideNav = false }: { hideNav?: boolean }
 
   return (
     <div className="@container min-h-full bg-paper text-ink">
-      <main className="mx-auto grid max-w-6xl content-start gap-5 p-4 @xl:p-6">
+      <main className="mx-auto grid max-w-6xl content-start gap-6 p-4 @xl:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           {!hideNav ? (
             <header className="grid gap-1">
@@ -91,7 +91,7 @@ export default function StoreTemplate({ hideNav = false }: { hideNav?: boolean }
                   ))}
                 </ul>
               </div>
-              <div className="grid content-start gap-5">
+              <div className="grid content-start gap-6">
                 <div className="grid gap-2">
                   <Badge className="w-fit">{open.category}</Badge>
                   <h3 className="text-2xl font-semibold leading-tight">{open.name}</h3>
@@ -99,18 +99,18 @@ export default function StoreTemplate({ hideNav = false }: { hideNav?: boolean }
                   <p className="text-ink-2">{open.blurb}</p>
                 </div>
                 {open.sizes && (
-                  <div className="grid gap-1.5">
+                  <div className="grid gap-2">
                     <p aria-hidden className="text-sm font-medium">Size</p>
                     <Segmented aria-label="Size" value={size} onValueChange={setSize} options={open.sizes.map((s) => ({ value: s, label: s }))} className="w-fit" />
                   </div>
                 )}
                 {open.colours.length > 1 && (
-                  <div className="grid gap-1.5">
+                  <div className="grid gap-2">
                     <p aria-hidden className="text-sm font-medium">Colour</p>
                     <Segmented aria-label="Colour" value={colour} onValueChange={setColour} options={open.colours.map((c) => ({ value: c, label: c }))} className="w-fit" />
                   </div>
                 )}
-                <div className="grid gap-1.5">
+                <div className="grid gap-2">
                   <label htmlFor="store-qty" className="text-sm font-medium">Quantity</label>
                   <NumberInput id="store-qty" value={qty} onValueChange={setQty} min={1} max={10} className="w-fit" />
                 </div>
@@ -142,9 +142,9 @@ export default function StoreTemplate({ hideNav = false }: { hideNav?: boolean }
               <ul className="grid gap-3 @lg:grid-cols-2 @4xl:grid-cols-3">
                 {shown.map((p) => (
                   <li key={p.id}>
-                    <button type="button" onClick={() => pick(p)} className="vx-glass grid h-full w-full content-start gap-3 rounded-panel border border-card-border bg-card p-3 text-left shadow-card hover:border-rule-2 focus-visible:outline-2 focus-visible:outline-focus">
-                      <span aria-hidden className={cn("grid aspect-[4/3] place-items-center rounded-card [&_svg]:size-12", p.wash)}><PackageIcon /></span>
-                      <span className="grid gap-1 px-1 pb-1">
+                    <button type="button" onClick={() => pick(p)} className="vx-glass grid h-full w-full content-start gap-3 rounded-panel border border-card-border bg-card p-2 text-left shadow-card hover:border-rule-2 focus-visible:outline-2 focus-visible:outline-focus">
+                      <span aria-hidden className={cn("grid aspect-[4/3] place-items-center rounded-input [&_svg]:size-12", p.wash)}><PackageIcon /></span>
+                      <span className="grid gap-1 px-2 pb-2">
                         <span className="flex items-baseline justify-between gap-2">
                           <span className="font-semibold">{p.name}</span>
                           <span className="tabular-nums">{money(p.price)}</span>
@@ -173,7 +173,7 @@ export default function StoreTemplate({ hideNav = false }: { hideNav?: boolean }
               {cart.map((l) => (
                 <li key={l.key} className="grid gap-2 py-3">
                   <div className="flex items-start justify-between gap-2">
-                    <div className="grid gap-0.5">
+                    <div className="grid gap-1">
                       <p className="font-medium">{l.product.name}</p>
                       <p className="text-sm text-muted">{[l.size, l.colour].filter(Boolean).join(", ")} · {money(l.product.price)} each</p>
                     </div>

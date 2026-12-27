@@ -15,11 +15,11 @@ export interface ItemProps extends Omit<React.HTMLAttributes<HTMLElement>, "titl
 
 /** One row of a list: media, a title and description, and actions at the end. */
 export function Item({ title, description, media, actions, href, size = "md", className, ...props }: ItemProps) {
-  const pad = size === "sm" ? "gap-3 px-3 py-2" : "gap-3.5 px-4 py-3";
+  const pad = size === "sm" ? "gap-3 px-3 py-2" : "gap-4 px-4 py-3";
   return (
     <div {...props} className={cn("relative flex items-center rounded-tile", pad, href && "transition-colors duration-[var(--dur-micro)] hover:bg-paper-2", className)}>
       {media && <span className="grid size-9 shrink-0 place-items-center overflow-hidden rounded-tile bg-paper-2 text-ink [&_svg]:size-4.5">{media}</span>}
-      <span className="grid min-w-0 flex-1 gap-0.5">
+      <span className="grid min-w-0 flex-1 gap-1">
         {href ? (
           // The link's ::after covers the row, so the whole row is clickable with one Tab stop.
           <a href={href} className="truncate text-sm font-medium text-ink no-underline after:absolute after:inset-0 after:rounded-tile focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-focus">{title}</a>
@@ -28,12 +28,12 @@ export function Item({ title, description, media, actions, href, size = "md", cl
         )}
         {description && <span className="truncate text-sm text-muted">{description}</span>}
       </span>
-      {actions && <span className="relative z-10 flex shrink-0 items-center gap-1.5">{actions}</span>}
+      {actions && <span className="relative z-10 flex shrink-0 items-center gap-2">{actions}</span>}
     </div>
   );
 }
 
 /** Stacks items with even spacing. */
 export function ItemGroup({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div {...props} className={cn("grid gap-0.5", className)} />;
+  return <div {...props} className={cn("grid gap-1", className)} />;
 }

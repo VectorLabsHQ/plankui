@@ -35,13 +35,13 @@ export function InviteMembers({ members, roles = ["Owner", "Editor", "Viewer"], 
   const [copied, setCopied] = React.useState(false);
   const id = React.useId();
   return (
-    <section aria-labelledby={`${id}-t`} className={cn("vx-glass grid w-full max-w-md gap-2 rounded-panel border border-card-border bg-card p-2 text-ink shadow-card", className)}>
-      <header className="px-2.5 pt-2.5">
+    <section aria-labelledby={`${id}-t`} className={cn("vx-glass grid w-full max-w-md grid-cols-1 gap-2 rounded-panel border border-card-border bg-card p-2 text-ink shadow-card", className)}>
+      <header className="px-3 pt-3">
         <p id={`${id}-t`} className="font-medium">Invite to project</p>
         <p className="text-sm text-muted">Collaborate with members on this project.</p>
       </header>
       <form
-        className="flex gap-2 px-2.5"
+        className="flex gap-2 px-3"
         onSubmit={(e) => {
           e.preventDefault();
           if (!email.trim()) return;
@@ -53,10 +53,10 @@ export function InviteMembers({ members, roles = ["Owner", "Editor", "Viewer"], 
         <Button type="submit">Invite</Button>
       </form>
       <div className="grid gap-1 rounded-input bg-paper-2 p-2">
-        <p className="px-1.5 pb-1 pt-0.5 text-xs text-muted">Members with access</p>
+        <p className="px-2 pb-1 pt-1 text-xs text-muted">Members with access</p>
         <ul className="grid gap-1">
           {members.map((m) => (
-            <li key={m.id} className="flex items-center gap-3 rounded-input px-1.5 py-1.5">
+            <li key={m.id} className="flex items-center gap-3 rounded-input px-2 py-2">
               <Avatar size="sm" src={m.src} alt={m.name} fallback={initials(m.name)} />
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-medium">{m.name}</p>
@@ -70,7 +70,7 @@ export function InviteMembers({ members, roles = ["Owner", "Editor", "Viewer"], 
         </ul>
       </div>
       {shareLink && (
-        <div className="flex items-center gap-3 px-2.5 pb-1.5 pt-0.5">
+        <div className="flex items-center gap-3 px-3 pb-2 pt-1">
           <span className="grid size-8 shrink-0 place-items-center rounded-input bg-paper-2 text-ink-2 [&_svg]:size-4"><LinkIcon /></span>
           <div className="min-w-0 flex-1">
             <p className="text-sm font-medium">Anyone with the link</p>

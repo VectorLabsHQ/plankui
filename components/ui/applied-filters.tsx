@@ -32,7 +32,7 @@ export function AppliedFilters({ filters, onRemove, onClear, onAdd, className }:
           <FilterIcon /> Filter
         </Button>
       )}
-      <ul aria-label="Applied filters" aria-live="polite" className="flex flex-wrap items-center gap-1.5">
+      <ul aria-label="Applied filters" aria-live="polite" className="flex flex-wrap items-center gap-2">
         {filters.map((f) => (
           <li key={f.id}>
             <Chip onRemove={() => onRemove(f.id)} aria-label={`${f.field}: ${f.value}`}>

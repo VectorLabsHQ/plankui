@@ -48,15 +48,15 @@ export function ProductCard({ name, price, wasPrice, href, image, imageAlt = "",
   const id = React.useId();
   const chosen = colours?.find((c) => c.value === current);
   return (
-    <article className={cn("vx-glass grid content-start gap-4 rounded-panel border border-card-border bg-card p-3 text-ink shadow-card", className)}>
-      <AspectRatio ratio={4 / 5} className="overflow-hidden rounded-card bg-paper-2">
+    <article className={cn("vx-glass grid content-start gap-4 rounded-panel border border-card-border bg-card p-2 text-ink shadow-card", className)}>
+      <AspectRatio ratio={4 / 5} className="overflow-hidden rounded-input bg-paper-2">
         {image ? (
           <img src={image} alt={imageAlt} className="size-full object-cover" />
         ) : (
           <span aria-hidden className="grid size-full place-items-center text-muted [&_svg]:size-8"><ImageIcon /></span>
         )}
       </AspectRatio>
-      <div className="grid gap-3 px-1 pb-1">
+      <div className="grid gap-3 px-2 pb-2">
         <div className="grid gap-1">
           <h3 className="font-semibold">{href ? <a href={href} className="hover:underline focus-visible:outline-2 focus-visible:outline-focus">{name}</a> : name}</h3>
           <p className="flex items-baseline gap-2 tabular-nums">
@@ -64,16 +64,16 @@ export function ProductCard({ name, price, wasPrice, href, image, imageAlt = "",
             {wasPrice && <s className="text-sm text-muted"><span className="sr-only">Was </span>{wasPrice}</s>}
           </p>
           {rating != null && (
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-2">
               <Rating value={rating} readOnly size="sm" aria-label={`Rated ${rating} out of 5`} />
               {reviewCount != null && <span className="text-xs text-muted">({reviewCount})</span>}
             </div>
           )}
         </div>
         {colours && colours.length > 0 && (
-          <fieldset className="grid gap-1.5">
-            <legend className="mb-1.5 text-sm text-muted">Colour: <span className="text-ink">{chosen?.label}</span></legend>
-            <div className="flex flex-wrap gap-1.5">
+          <fieldset className="grid gap-2">
+            <legend className="mb-2 text-sm text-muted">Colour: <span className="text-ink">{chosen?.label}</span></legend>
+            <div className="flex flex-wrap gap-2">
               {colours.map((c) => (
                 <label key={c.value} className="relative grid size-7 cursor-pointer place-items-center rounded-full border border-rule has-[:checked]:border-ink has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus">
                   <input type="radio" name={id} value={c.value} checked={current === c.value} onChange={() => pick(c.value)} className="sr-only" aria-label={c.label} />

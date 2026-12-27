@@ -61,12 +61,12 @@ export function ApprovalCard({ title, description, children, status, onApprove, 
         <span aria-hidden className={cn("grid size-9 shrink-0 place-items-center rounded-input [&_svg]:size-[18px]", destructive ? "bg-danger-wash text-danger-wash-ink" : "bg-accent-wash text-accent-wash-ink")}>
           <ShieldIcon />
         </span>
-        <div className="grid min-w-0 gap-0.5">
+        <div className="grid min-w-0 gap-1">
           <h3 id={id} className="text-sm font-semibold">{title}</h3>
           {description && <p className="text-sm text-muted">{description}</p>}
         </div>
       </div>
-      {children && <div className="min-w-0 overflow-x-auto rounded-input bg-paper-2 px-3 py-2.5 text-[13px] text-ink-2">{children}</div>}
+      {children && <div className="min-w-0 overflow-x-auto rounded-input bg-paper-2 px-3 py-3 text-sm text-ink-2">{children}</div>}
       {now === "pending" ? (
         <div className="flex flex-wrap justify-end gap-2">
           <Button size="sm" variant="secondary" disabled={busy !== null} loading={busy === "rejected"} onClick={() => decide("rejected", onReject)}>{rejectLabel}</Button>

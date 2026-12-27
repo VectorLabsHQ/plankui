@@ -29,7 +29,7 @@ export function StatCard({ label, value, delta, comparison = "From last month", 
       <div className="grid gap-3 px-2 pt-2">
         <div className="flex items-start justify-between">
           {icon && (
-            <span className="grid size-8 place-items-center rounded-input text-[oklch(100%_0_0)] shadow-[inset_0_1.5px_0_oklch(100%_0_0/0.25)] [&_svg]:size-4" style={{ background: `linear-gradient(${color}, color-mix(in oklab, ${color} 82%, oklch(0% 0 0)))` }}>
+            <span className="grid size-8 place-items-center rounded-input text-[oklch(100%_0_0)] shadow-[inset_0_1.5px_0_oklch(100%_0_0/0.25)] [&_svg]:size-4" style={{ background: color }}>
               {icon}
             </span>
           )}
@@ -41,15 +41,15 @@ export function StatCard({ label, value, delta, comparison = "From last month", 
             </Tooltip>
           )}
         </div>
-        <div className="grid gap-0.5">
+        <div className="grid gap-1">
           <span className="text-sm text-muted">{label}</span>
-          <span className="text-[28px] font-semibold leading-tight tracking-[-0.02em] tabular-nums">{value}</span>
+          <span className="text-3xl font-semibold leading-tight tracking-[-0.02em] tabular-nums">{value}</span>
         </div>
       </div>
       {delta !== undefined && (
-        <div className="mt-auto flex items-center justify-between gap-2 rounded-input bg-paper py-1.5 pl-2.5 pr-1.5 text-sm text-muted shadow-[var(--elev-chart-panel,0_1px_1px_oklch(0%_0_0/0.05))]">
+        <div className="mt-auto flex items-center justify-between gap-2 rounded-input bg-paper p-2 text-sm text-muted shadow-[var(--elev-chart-panel,0_1px_1px_oklch(0%_0_0/0.05))]">
           {comparison}
-          <span className={cn("flex items-center gap-1 rounded-full py-0.5 pl-1 pr-2 text-xs font-semibold", good ? "bg-success-wash text-success-wash-ink" : "bg-danger-wash text-danger-wash-ink")}>
+          <span className={cn("flex items-center gap-1 rounded-full py-1 pl-1 pr-2 text-xs font-semibold", good ? "bg-success-wash text-success-wash-ink" : "bg-danger-wash text-danger-wash-ink")}>
             <Trend className="size-3.5" /> {Math.abs(delta)}%
           </span>
         </div>

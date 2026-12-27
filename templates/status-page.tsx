@@ -74,8 +74,8 @@ export default function StatusPageTemplate({ hideNav = false }: { hideNav?: bool
           </header>
         )}
 
-        <p role="status" className={cn("flex items-start gap-3 rounded-panel px-4 py-3.5 text-sm font-medium", trouble.length ? "bg-warning-wash text-warning-wash-ink" : "bg-success-wash text-success-wash-ink")}>
-          {trouble.length ? <InfoIcon aria-hidden className="mt-0.5 size-4 shrink-0" /> : <CheckCircleIcon aria-hidden className="mt-0.5 size-4 shrink-0" />}
+        <p role="status" className={cn("flex items-start gap-3 rounded-panel px-4 py-4 text-sm font-medium", trouble.length ? "bg-warning-wash text-warning-wash-ink" : "bg-success-wash text-success-wash-ink")}>
+          {trouble.length ? <InfoIcon aria-hidden className="mt-1 size-4 shrink-0" /> : <CheckCircleIcon aria-hidden className="mt-1 size-4 shrink-0" />}
           {trouble.length ? `${trouble.map((s) => s.name).join(", ")} ${trouble.length > 1 ? "are" : "is"} degraded. Everything else is working.` : "All systems are working."}
         </p>
 
@@ -130,19 +130,19 @@ export default function StatusPageTemplate({ hideNav = false }: { hideNav?: bool
           </ul>
         </section>
 
-        <section aria-labelledby="status-subscribe" className="vx-glass grid gap-3 rounded-panel border border-card-border bg-card p-5 shadow-card">
+        <section aria-labelledby="status-subscribe" className="vx-glass grid gap-3 rounded-panel border border-card-border bg-card p-6 shadow-card">
           <div className="grid gap-1">
             <h3 id="status-subscribe" className="text-lg font-semibold">Get updates by email</h3>
             <p className="text-sm text-muted">We email you when an incident opens, changes or closes.</p>
           </div>
           {subscribed ? (
-            <p role="status" className="rounded-input bg-success-wash px-3 py-2.5 text-sm text-success-wash-ink">Subscribed. Updates go to {subscribed}.</p>
+            <p role="status" className="rounded-input bg-success-wash px-3 py-3 text-sm text-success-wash-ink">Subscribed. Updates go to {subscribed}.</p>
           ) : (
             <form noValidate onSubmit={(e) => { e.preventDefault(); subscribe(); }} className="grid gap-2 @lg:grid-cols-[minmax(0,1fr)_auto] @lg:items-start">
               <Field label="Email" error={error}>
                 <Input type="email" autoComplete="email" value={email} onChange={(e) => { setEmail(e.target.value); if (error) setError(undefined); }} />
               </Field>
-              <Button type="submit" className="@lg:mt-6.5">Subscribe</Button>
+              <Button type="submit" className="@lg:mt-6">Subscribe</Button>
             </form>
           )}
         </section>

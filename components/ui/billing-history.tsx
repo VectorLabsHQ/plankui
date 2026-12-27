@@ -33,7 +33,7 @@ const word = { paid: "Paid", due: "Due", failed: "Failed", refunded: "Refunded" 
 /** Past invoices in a table: date, what was billed, amount, status and a PDF link. */
 export function BillingHistory({ invoices, title = "Billing history", emptyText = "No invoices yet. Your first one appears after the first payment.", action, className }: BillingHistoryProps) {
   return (
-    <section className={cn("vx-glass grid gap-4 rounded-panel border border-card-border bg-card p-5 text-ink shadow-card", className)}>
+    <section className={cn("vx-glass grid gap-4 rounded-panel border border-card-border bg-card p-6 text-ink shadow-card", className)}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h3 className="font-semibold">{title}</h3>
         {action}

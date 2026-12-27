@@ -32,7 +32,7 @@ export function ToggleGroup({ type, value, defaultValue, onValueChange, classNam
         if (type === "multiple") (onValueChange as Multiple["onValueChange"])?.(list);
         else (onValueChange as Single["onValueChange"])?.(list[0] ?? "");
       }}
-      className={cn("vx-glass inline-flex w-fit items-center gap-0.5 rounded-input border border-tray-border bg-tray p-1", className)}
+      className={cn("vx-glass inline-flex w-fit items-center gap-1 rounded-input border border-tray-border bg-tray p-1", className)}
       {...props}
     >
       <LookContext.Provider value={{ variant, size }}>{children}</LookContext.Provider>

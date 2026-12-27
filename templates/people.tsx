@@ -63,12 +63,12 @@ export default function PeopleTemplate({ hideNav = false }: { hideNav?: boolean 
                     type="button"
                     onClick={() => setPicked(p)}
                     className={cn(
-                      "vx-glass grid w-full justify-items-center gap-3 rounded-panel border border-card-border bg-card p-5 text-center shadow-card transition-[border-color,transform] duration-[var(--dur-micro)] hover:-translate-y-0.5 hover:border-rule-2 focus-visible:outline-2 focus-visible:outline-focus",
+                      "vx-glass grid w-full justify-items-center gap-3 rounded-panel border border-card-border bg-card p-6 text-center shadow-card transition-[border-color,transform] duration-[var(--dur-micro)] hover:-translate-y-0.5 hover:border-rule-2 focus-visible:outline-2 focus-visible:outline-focus",
                       picked?.id === p.id && "border-accent",
                     )}
                   >
                     <Avatar size="lg" fallback={initials(p.name)} status={p.status === "Working" ? "online" : p.status === "Away" ? "away" : "offline"} />
-                    <span className="grid gap-0.5">
+                    <span className="grid gap-1">
                       <span className="font-semibold">{p.name}</span>
                       <span className="text-sm text-muted">{p.role}</span>
                     </span>
@@ -80,19 +80,19 @@ export default function PeopleTemplate({ hideNav = false }: { hideNav?: boolean 
           ) : (
             <div className="overflow-x-auto rounded-panel border border-card-border bg-card shadow-card">
               <table className="w-full min-w-[560px] text-left text-sm">
-                <thead className="text-muted"><tr className="border-b border-rule"><th className="px-4 py-2.5 font-medium">Name</th><th className="px-4 py-2.5 font-medium">Team</th><th className="px-4 py-2.5 font-medium">City</th><th className="px-4 py-2.5 font-medium">Status</th></tr></thead>
+                <thead className="text-muted"><tr className="border-b border-rule"><th className="px-4 py-3 font-medium">Name</th><th className="px-4 py-3 font-medium">Team</th><th className="px-4 py-3 font-medium">City</th><th className="px-4 py-3 font-medium">Status</th></tr></thead>
                 <tbody className="divide-y divide-rule">
                   {shown.map((p) => (
                     <tr key={p.id} className={cn("cursor-pointer hover:bg-paper-2", picked?.id === p.id && "bg-paper-2")} onClick={() => setPicked(p)}>
-                      <td className="px-4 py-2.5">
-                        <button type="button" onClick={() => setPicked(p)} className="flex items-center gap-2.5 text-left focus-visible:outline-2 focus-visible:outline-focus">
+                      <td className="px-4 py-3">
+                        <button type="button" onClick={() => setPicked(p)} className="flex items-center gap-3 text-left focus-visible:outline-2 focus-visible:outline-focus">
                           <Avatar size="sm" fallback={initials(p.name)} />
                           <span className="grid"><span className="font-medium">{p.name}</span><span className="text-xs text-muted">{p.role}</span></span>
                         </button>
                       </td>
-                      <td className="px-4 py-2.5 text-ink-2">{p.team}</td>
-                      <td className="px-4 py-2.5 text-ink-2">{p.city}</td>
-                      <td className="px-4 py-2.5"><Badge variant={tone[p.status]}>{p.status}</Badge></td>
+                      <td className="px-4 py-3 text-ink-2">{p.team}</td>
+                      <td className="px-4 py-3 text-ink-2">{p.city}</td>
+                      <td className="px-4 py-3"><Badge variant={tone[p.status]}>{p.status}</Badge></td>
                     </tr>
                   ))}
                 </tbody>
@@ -102,7 +102,7 @@ export default function PeopleTemplate({ hideNav = false }: { hideNav?: boolean 
         </main>
 
         {picked && (
-          <aside aria-label={`${picked.name}'s profile`} className="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-5 border-t border-rule bg-paper-2 p-5 @4xl:border-l @4xl:border-t-0">
+          <aside aria-label={`${picked.name}'s profile`} className="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-6 border-t border-rule bg-paper-2 p-6 @4xl:border-l @4xl:border-t-0">
             <div className="flex items-start justify-between">
               <Avatar size="lg" fallback={initials(picked.name)} />
               <Button size="icon-sm" variant="ghost" aria-label="Close profile" onClick={() => setPicked(null)}><XIcon /></Button>

@@ -2,7 +2,7 @@ import * as React from "react";
 import { Avatar as AvatarPrimitive } from "@base-ui/react/avatar";
 import { cn } from "@/lib/cn";
 
-const sizes = { xs: "size-6 text-[10px]", sm: "size-8 text-xs", md: "size-10 text-sm", lg: "size-12 text-base" };
+const sizes = { xs: "size-6 text-xs", sm: "size-8 text-xs", md: "size-10 text-sm", lg: "size-12 text-base" };
 
 export interface AvatarProps extends Omit<React.ComponentProps<typeof AvatarPrimitive.Root>, "className"> {
   className?: string;
@@ -49,7 +49,7 @@ export function AvatarGroup({ children, max, className }: { children: React.Reac
   const shown = max ? items.slice(0, max) : items;
   const extra = items.length - shown.length;
   return (
-    <div className={cn("flex items-center -space-x-2", className)}>
+    <div className={cn("flex items-center -space-x-1", className)}>
       {shown}
       {extra > 0 && (
         <span className="relative inline-flex size-8 items-center justify-center rounded-full border border-rule bg-paper-2 text-xs font-medium text-ink-2 ring-2 ring-paper">

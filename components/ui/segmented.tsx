@@ -73,7 +73,7 @@ export function Segmented({ value, defaultValue, onValueChange, options, size = 
         setInner(v);
         onValueChange?.(v);
       }}
-      className={cn("vx-glass relative inline-flex w-fit items-center gap-0.5 rounded-input border border-tray-border bg-tray p-1", className)}
+      className={cn("vx-glass relative inline-flex w-fit items-center gap-1 rounded-input border border-tray-border bg-tray p-1", className)}
       {...rest}
     >
       <span ref={pill} aria-hidden className={pillClass} />
@@ -83,7 +83,7 @@ export function Segmented({ value, defaultValue, onValueChange, options, size = 
           value={o.value}
           disabled={o.disabled}
           className={cn(
-            "relative z-10 inline-flex items-center justify-center gap-1.5 rounded-[var(--pill-radius)] font-medium text-muted",
+            "relative z-10 inline-flex items-center justify-center gap-2 rounded-[var(--pill-radius)] font-medium text-muted",
             "transition-colors duration-[var(--dur-micro)] hover:text-ink",
             "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:opacity-50 [&_svg]:size-4",
             "data-[state=on]:text-ink",

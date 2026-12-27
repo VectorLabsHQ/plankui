@@ -60,11 +60,11 @@ export function BlogSection({ title = "From the blog", description, posts, tags,
       ) : (
         <ul className="grid gap-4 @2xl:grid-cols-2 @4xl:grid-cols-3">
           {shown.map((p) => (
-            <li key={p.id} className="vx-glass relative grid content-start gap-4 rounded-panel border border-card-border bg-card p-3 shadow-card has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-focus">
-              <AspectRatio ratio={16 / 9} className="rounded-card bg-paper-2">
+            <li key={p.id} className="vx-glass relative grid content-start gap-4 rounded-panel border border-card-border bg-card p-2 shadow-card has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-focus">
+              <AspectRatio ratio={16 / 9} className="rounded-input bg-paper-2">
                 {p.cover ?? <span aria-hidden className="grid place-items-center text-muted [&_svg]:size-6"><ImageIcon /></span>}
               </AspectRatio>
-              <div className="grid gap-2 px-1 pb-1">
+              <div className="grid gap-2 px-2 pb-2">
                 {p.tag && <Badge variant="accent" className="justify-self-start">{p.tag}</Badge>}
                 <h3 className="font-semibold leading-snug">
                   {/* The link covers the whole card, so the card is one click target. */}

@@ -35,7 +35,7 @@ export function Rating({ value, defaultValue = 0, onValueChange, max = 5, readOn
       role="radiogroup"
       aria-label={rest["aria-label"] ?? "Rating"}
       aria-readonly={readOnly || undefined}
-      className={cn("inline-flex items-center gap-0.5", className)}
+      className={cn("inline-flex items-center", className)}
       onMouseLeave={() => setHover(null)}
     >
       {Array.from({ length: max }, (_, i) => i + 1).map((n) => (
@@ -53,7 +53,7 @@ export function Rating({ value, defaultValue = 0, onValueChange, max = 5, readOn
             if (e.key === "ArrowRight" || e.key === "ArrowUp") { e.preventDefault(); set(Math.min(max, current + 1)); }
             if (e.key === "ArrowLeft" || e.key === "ArrowDown") { e.preventDefault(); set(Math.max(0, current - 1)); }
           }}
-          className="rounded-sm p-0.5 vx-press [--press-scale:0.8] enabled:hover:scale-110 focus-visible:outline-2 focus-visible:outline-focus disabled:cursor-default"
+          className="rounded-sm p-1 vx-press [--press-scale:0.8] enabled:hover:scale-110 focus-visible:outline-2 focus-visible:outline-focus disabled:cursor-default"
         >
           <StarIcon key={touched && n <= current ? `on-${current}` : "off"} style={{ animationDelay: `${(n - 1) * 35}ms` }} className={cn(sizes[size], touched && n <= current && "vx-check", n <= shown ? "fill-warning text-warning" : "fill-transparent text-rule-2")} />
         </button>

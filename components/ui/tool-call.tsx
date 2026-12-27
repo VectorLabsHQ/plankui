@@ -33,8 +33,8 @@ export function ToolCall({ name, status = "done", summary, input, output, durati
     <>
       <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-sm bg-paper-2 text-muted [&_svg]:size-4"><WrenchIcon /></span>
       <span className="grid min-w-0 flex-1 text-left">
-        <code className="truncate font-mono text-[13px] font-medium text-ink">{name}</code>
-        {summary && <span className="truncate text-[13px] text-muted">{summary}</span>}
+        <code className="truncate font-mono text-sm font-medium text-ink">{name}</code>
+        {summary && <span className="truncate text-sm text-muted">{summary}</span>}
       </span>
       {duration && <span className="shrink-0 text-xs tabular-nums text-muted">{duration}</span>}
       <span aria-live="polite" className="flex shrink-0 items-center [&_svg]:size-4">
@@ -43,7 +43,7 @@ export function ToolCall({ name, status = "done", summary, input, output, durati
       </span>
     </>
   );
-  const row = "flex w-full items-center gap-2.5 rounded-card p-2 pr-3";
+  const row = "flex w-full items-center gap-3 rounded-card p-2 pr-3";
   return (
     <div className={cn("vx-glass w-full max-w-md overflow-hidden rounded-card border border-card-border bg-card text-ink shadow-card", className)}>
       {parts.length ? (

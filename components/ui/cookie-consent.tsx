@@ -32,7 +32,7 @@ export function CookieConsent({ onDecide, policyHref, className }: CookieConsent
     ["marketing", "Marketing", "Measures our ads on other sites."],
   ];
   return (
-    <section aria-labelledby={`${id}-t`} className={cn("vx-glass grid w-full max-w-lg gap-4 rounded-panel border border-pop-border bg-pop p-5 text-ink shadow-pop", className)}>
+    <section aria-labelledby={`${id}-t`} className={cn("vx-glass grid w-full max-w-lg gap-4 rounded-panel border border-pop-border bg-pop p-6 text-ink shadow-pop", className)}>
       <div className="grid gap-1">
         <h2 id={`${id}-t`} className="font-semibold">Cookies on this site</h2>
         <p className="text-sm text-ink-2">
@@ -41,10 +41,10 @@ export function CookieConsent({ onDecide, policyHref, className }: CookieConsent
         </p>
       </div>
       {choosing && (
-        <ul className="vx-fade-up grid gap-1 rounded-input bg-paper-2 p-1.5">
+        <ul className="vx-fade-up grid gap-1 rounded-input bg-paper-2 p-2">
           {kinds.map(([key, label, help]) => (
-            <li key={key} className="flex items-center justify-between gap-4 rounded-input px-2.5 py-2">
-              <span className="grid gap-0.5">
+            <li key={key} className="flex items-center justify-between gap-4 rounded-input px-3 py-2">
+              <span className="grid gap-1">
                 <span id={`${id}-${key}`} className="text-sm font-medium">{label}</span>
                 <span className="text-xs text-muted">{help}</span>
               </span>

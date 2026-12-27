@@ -5,7 +5,7 @@ import { cn } from "@/lib/cn";
 
 export const toggleVariants = cva(
   [
-    "vx-press inline-flex items-center justify-center gap-1.5 rounded-input text-sm font-medium text-ink-2",
+    "vx-press inline-flex items-center justify-center gap-2 rounded-input text-sm font-medium text-ink-2",
     "hover:bg-paper-3 hover:text-ink",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
     "data-[pressed]:bg-accent-wash data-[pressed]:text-accent-wash-ink [&_svg]:size-4 [&_svg]:shrink-0",
@@ -16,7 +16,7 @@ export const toggleVariants = cva(
         ghost: "",
         outline: "vx-glass border border-[color:var(--key-border)] bg-key-face shadow-key data-[pressed]:border-accent/40",
       },
-      size: { sm: "h-8 min-w-8 px-2", md: "h-9 min-w-9 px-2.5", lg: "h-11 min-w-11 px-3" },
+      size: { sm: "h-8 min-w-8 px-2", md: "h-9 min-w-9 px-3", lg: "h-11 min-w-11 px-3" },
     },
     defaultVariants: { variant: "ghost", size: "md" },
   },

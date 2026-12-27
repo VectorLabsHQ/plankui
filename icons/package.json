@@ -1,8 +1,11 @@
 {
   "name": "@plankui/icons",
-  "version": "0.9.1",
-  "description": "PlankUI Icons: rounded outline icons on a 24 px grid for PlankUI. React components and raw SVGs.",
+  "version": "0.10.0",
+  "description": "PlankUI Icons: outline, solid, duotone, two-tone, bulk and sharp icons on a 24 px grid for PlankUI. React components and raw SVGs.",
   "type": "module",
+  "scripts": {
+    "prepublishOnly": "node ../scripts/build-icons.mjs"
+  },
   "main": "./lib/index.js",
   "module": "./lib/index.js",
   "types": "./lib/index.d.ts",
@@ -10,6 +13,26 @@
     ".": {
       "types": "./lib/index.d.ts",
       "default": "./lib/index.js"
+    },
+    "./solid": {
+      "types": "./lib/solid.d.ts",
+      "default": "./lib/solid.js"
+    },
+    "./duotone": {
+      "types": "./lib/duotone.d.ts",
+      "default": "./lib/duotone.js"
+    },
+    "./twotone": {
+      "types": "./lib/twotone.d.ts",
+      "default": "./lib/twotone.js"
+    },
+    "./bulk": {
+      "types": "./lib/bulk.d.ts",
+      "default": "./lib/bulk.js"
+    },
+    "./sharp": {
+      "types": "./lib/sharp.d.ts",
+      "default": "./lib/sharp.js"
     },
     "./icons.json": "./lib/icons.json",
     "./motion.css": "./lib/motion.css",
@@ -39,6 +62,8 @@
     "react-icons",
     "icon-set",
     "outline-icons",
+    "solid-icons",
+    "duotone-icons",
     "tailwindcss",
     "plankui",
     "design-system"

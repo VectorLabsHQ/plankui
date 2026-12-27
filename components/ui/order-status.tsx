@@ -34,14 +34,14 @@ const STEPS: { id: OrderStep; label: string }[] = [
 export function OrderStatus({ order, step, times, trackingNumber, carrier, estimate, helpHref, className }: OrderStatusProps) {
   const at = STEPS.findIndex((s) => s.id === step);
   return (
-    <section aria-label={`Order ${order}`} className={cn("@container vx-glass grid gap-5 rounded-panel border border-card-border bg-card p-5 text-ink shadow-card", className)}>
+    <section aria-label={`Order ${order}`} className={cn("@container vx-glass grid gap-6 rounded-panel border border-card-border bg-card p-6 text-ink shadow-card", className)}>
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="grid gap-0.5">
+        <div className="grid gap-1">
           <h3 className="font-semibold">Order {order}</h3>
           <p className="text-sm text-muted">{step === "delivered" ? "Delivered." : estimate ? <>Arrives <span className="text-ink">{estimate}</span></> : "On its way."}</p>
         </div>
         {helpHref && (
-          <a href={helpHref} className="inline-flex items-center gap-1.5 rounded-input text-sm font-medium text-accent hover:underline focus-visible:outline-2 focus-visible:outline-focus">
+          <a href={helpHref} className="inline-flex items-center gap-2 rounded-input text-sm font-medium text-accent hover:underline focus-visible:outline-2 focus-visible:outline-focus">
             <LifeBuoyIcon className="size-4" /> Get help
           </a>
         )}
@@ -51,7 +51,7 @@ export function OrderStatus({ order, step, times, trackingNumber, carrier, estim
           const done = i < at || step === "delivered";
           const current = i === at;
           return (
-            <li key={s.id} aria-current={current ? "step" : undefined} className="flex items-center gap-3 @lg:grid @lg:justify-items-start @lg:gap-2">
+            <li key={s.id} aria-current={current ? "step" : undefined} className="flex items-center gap-3 @lg:grid @lg:content-start @lg:justify-items-start @lg:gap-2">
               <span className="flex items-center gap-2 @lg:w-full">
                 <span
                   className={cn(
@@ -63,7 +63,7 @@ export function OrderStatus({ order, step, times, trackingNumber, carrier, estim
                 </span>
                 {i < STEPS.length - 1 && <span aria-hidden className={cn("hidden h-0.5 flex-1 rounded-full @lg:block", i < at ? "bg-accent" : "bg-rule")} />}
               </span>
-              <span className="grid gap-0.5">
+              <span className="grid gap-1">
                 <span className={cn("text-sm", current ? "font-semibold" : done ? "font-medium" : "text-muted")}>
                   {s.label}
                   <span className="sr-only">{done ? ", done" : current ? ", current step" : ", not yet"}</span>
@@ -75,8 +75,8 @@ export function OrderStatus({ order, step, times, trackingNumber, carrier, estim
         })}
       </ol>
       {trackingNumber && (
-        <div className="flex flex-wrap items-center gap-3 rounded-input bg-paper-2 px-3 py-2.5">
-          <div className="grid min-w-0 flex-1 gap-0.5">
+        <div className="flex flex-wrap items-center gap-3 rounded-input bg-paper-2 px-3 py-3">
+          <div className="grid min-w-0 flex-1 gap-1">
             <span className="text-xs text-muted">{carrier ? `${carrier} tracking number` : "Tracking number"}</span>
             <code className="truncate font-mono text-sm">{trackingNumber}</code>
           </div>

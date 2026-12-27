@@ -71,7 +71,7 @@ export function BarChart({ data, height = 200, format = (n) => n.toLocaleString(
                 onMouseEnter={() => setHover(i)}
                 onFocus={() => setHover(i)}
                 onBlur={() => setHover(null)}
-                className="group relative flex-1 rounded-[calc(6px*var(--radius-factor))] bg-[var(--chart-track,var(--paper-2))] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                className="group relative flex-1 rounded-[calc(6px*var(--radius-factor))] bg-[var(--chart-track,var(--paper-2))] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
               >
                 {other !== undefined && (
                   <span
@@ -99,8 +99,9 @@ export function BarChart({ data, height = 200, format = (n) => n.toLocaleString(
         {average && <span aria-hidden className="pointer-events-none absolute inset-x-0 border-t border-dashed border-ink-2" style={{ bottom: `${(mean / top) * 100}%` }} />}
       </div>
       <span />
+      {/* Each label may use half the gap on either side of its bar, so short names fit under thin bars. */}
       <div className="flex gap-[6%] px-[2%] text-center text-xs text-muted">
-        {data.map((d, i) => <span key={i} className="flex-1 truncate">{d.label}</span>)}
+        {data.map((d, i) => <span key={i} className="-mx-[3%] flex-1 truncate">{d.label}</span>)}
       </div>
     </div>
   );

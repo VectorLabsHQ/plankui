@@ -88,7 +88,7 @@ export default function ChatLandingTemplate({ hideNav = false }: { hideNav?: boo
 
         <form
           onSubmit={(e) => { e.preventDefault(); send(draft); }}
-          className="vx-glass grid gap-2 rounded-panel border border-field-border bg-field p-2 shadow-field focus-within:border-accent"
+          className="vx-glass grid gap-2 rounded-panel border border-field-border bg-field p-2 shadow-field has-[textarea:focus]:border-accent"
         >
           <Textarea
             aria-label="Message"
@@ -97,7 +97,7 @@ export default function ChatLandingTemplate({ hideNav = false }: { hideNav?: boo
             onChange={(e) => setDraft(e.target.value)}
             onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(draft); } }}
             placeholder="Ask anything. Enter sends, Shift+Enter adds a line."
-            className="min-h-0 resize-none border-0 bg-transparent shadow-none focus-visible:outline-none"
+            className="min-h-0 resize-none border-0 bg-transparent shadow-none focus-visible:shadow-none"
           />
           <div className="flex items-center justify-between gap-2">
             <span className="px-2 text-xs text-muted">Answers can be wrong. Check the sources.</span>

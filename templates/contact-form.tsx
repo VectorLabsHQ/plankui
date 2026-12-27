@@ -87,9 +87,9 @@ export default function ContactFormTemplate({ hideNav = false }: { hideNav?: boo
           )}
         </main>
 
-        <aside className="grid content-start gap-4">
-          <h3 className="text-sm font-medium text-muted">Other ways to reach us</h3>
-          <ItemGroup className="-mx-3">
+        <aside className="-mx-3 grid content-start gap-4">
+          <h3 className="px-3 text-sm font-medium text-muted">Other ways to reach us</h3>
+          <ItemGroup>
             <Item media={<MailIcon />} title="hello@halyard.example" description="For anything else" href="mailto:hello@halyard.example" />
             <Item media={<MapPinIcon />} title="Halyard, 21 Rope Walk" description="Bristol, United Kingdom" />
             <Item media={<ClockIcon />} title="Monday to Friday" description="9:00 to 18:00 UK time" />

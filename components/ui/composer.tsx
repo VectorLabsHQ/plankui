@@ -73,7 +73,7 @@ export function Composer({ placeholder = "Ask me anything", loading = false, glo
         ref={shell}
         className={cn(
           "vx-glass relative flex items-end gap-2 border bg-field p-2 shadow-field transition-[border-color,box-shadow] duration-500",
-          loading ? "border-transparent shadow-[0_10px_40px_-12px_oklch(0%_0_0/calc(var(--sh-a)*3))]" : "border-field-border", // taste-skill-ignore: lifts only while the agent works
+          loading ? "border-transparent shadow-[0_10px_40px_-12px_oklch(0%_0_0/calc(var(--sh-a)*3))]" : "border-field-border has-[textarea:focus]:field-focus", // taste-skill-ignore: lifts only while the agent works
         )}
         style={{ borderRadius: box.r }}
       >

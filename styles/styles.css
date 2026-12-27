@@ -136,7 +136,8 @@ html[data-backdrop="plain"] .vx-stage:is(:scope, :scope *) { background: var(--p
 }
 .dark { --glass-glow: 24%; }
 ::selection { background: color-mix(in oklab, var(--accent) 22%, transparent); color: var(--ink); }
-:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+/* In the base layer, so a part that draws its own focus (a field's ring) can drop the outline with outline-none. */
+@layer base { :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; } }
 /* Menu items show focus with their highlight background; a ring there gets clipped by the menu's scroll area. */
 [role="option"]:focus-visible, [role^="menuitem"]:focus-visible { outline: none; }
 h1, h2, h3, h4 {

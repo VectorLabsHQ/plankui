@@ -70,7 +70,7 @@ export function LineChart({ labels, series, height = 240, curved = true, legend 
             ref={ref}
             viewBox={`0 0 ${W} ${H}`}
             preserveAspectRatio="none"
-            className="block w-full overflow-visible outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
+            className="block w-full overflow-visible focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
             style={{ height: H }}
             tabIndex={0}
             role="img"

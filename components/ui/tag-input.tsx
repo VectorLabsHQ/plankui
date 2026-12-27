@@ -42,7 +42,7 @@ export function TagInput({ value, defaultValue = [], onValueChange, placeholder 
         onClick={() => input.current?.focus()}
         className={cn(
           "vx-glass flex min-h-9 flex-wrap items-center gap-2 rounded-input border border-field-border bg-field px-2 py-1 shadow-field",
-          "focus-within:field-focus",
+          "has-[input:focus]:field-focus",
         )}
       >
         {tags.map((t) => (

@@ -14,7 +14,7 @@ export function AccordionTrigger({ className, children, ...props }: React.Compon
     <AccordionPrimitive.Header className="flex">
       <AccordionPrimitive.Trigger
         className={cn(
-          "group flex flex-1 items-center justify-between gap-4 py-4 text-left text-sm font-medium text-ink",
+          "group flex flex-1 overflow-clip items-center justify-between gap-4 py-4 text-left text-sm font-medium text-ink",
           "hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
           className,
         )}

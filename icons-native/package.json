@@ -1,10 +1,10 @@
 {
   "name": "@plankui/icons-native",
-  "version": "0.10.0",
-  "description": "PlankUI Icons for React Native: outline, solid, duotone, two-tone, bulk and sharp icons on a 24 px grid, drawn with react-native-svg, with the same names as @plankui/icons.",
+  "version": "0.11.0",
+  "description": "PlankUI Icons for React Native: outline and solid icons on a 24 px grid, drawn with react-native-svg, with the same names as @plankui/icons.",
   "type": "module",
   "scripts": {
-    "prepublishOnly": "node ../scripts/build-icons.mjs"
+    "prepublishOnly": "node ../scripts/build-icons.mjs && node ../scripts/check-free.mjs"
   },
   "main": "./lib/index.js",
   "module": "./lib/index.js",
@@ -22,22 +22,6 @@
     "./solid/*": {
       "types": "./lib/icon.d.ts",
       "default": "./lib/solid/*.js"
-    },
-    "./duotone/*": {
-      "types": "./lib/icon.d.ts",
-      "default": "./lib/duotone/*.js"
-    },
-    "./twotone/*": {
-      "types": "./lib/icon.d.ts",
-      "default": "./lib/twotone/*.js"
-    },
-    "./bulk/*": {
-      "types": "./lib/icon.d.ts",
-      "default": "./lib/bulk/*.js"
-    },
-    "./sharp/*": {
-      "types": "./lib/icon.d.ts",
-      "default": "./lib/sharp/*.js"
     },
     "./package.json": "./package.json"
   },
@@ -60,7 +44,6 @@
     "icon-set",
     "outline-icons",
     "solid-icons",
-    "duotone-icons",
     "plankui",
     "design-system"
   ],

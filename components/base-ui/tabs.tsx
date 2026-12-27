@@ -94,5 +94,5 @@ export function TabsContent({
   className,
   ...props
 }: Omit<React.ComponentProps<typeof TabsPrimitive.Panel>, "className" | "value"> & { className?: string; value: string }) {
-  return <TabsPrimitive.Panel className={cn("vx-fade outline-none", className)} {...props} />;
+  return <TabsPrimitive.Panel className={cn("vx-fade", className)} {...props} />;
 }

@@ -33,10 +33,10 @@ export function ActiveDaysCard({ values = [62, 78, 96, 84, 70, 34, 28], unit = "
             onMouseLeave={() => setHover(null)}
             onFocus={() => setHover(i)}
             onBlur={() => setHover(null)}
-            className="group relative flex h-full flex-1 items-end rounded-[calc(8px*var(--radius-factor))] bg-[var(--chart-track,var(--paper-2))] focus-visible:outline-2 focus-visible:outline-focus"
+            className="group relative flex h-full flex-1 items-end rounded-[calc(var(--chart-bar-radius,6px)*var(--radius-factor))] bg-[var(--chart-track,var(--paper-2))] focus-visible:outline-2 focus-visible:outline-focus"
           >
             <span
-              className={cn("vx-rise w-full rounded-[calc(8px*var(--radius-factor))] transition-colors duration-[var(--dur-micro)]", i === shown ? "bg-accent [background-image:var(--control-on-image)]" : "bg-accent/20 group-hover:bg-accent/35")}
+              className={cn("vx-rise w-full rounded-[calc(var(--chart-bar-radius,6px)*var(--radius-factor))] transition-colors duration-[var(--dur-micro)]", i === shown ? "bg-accent [background-image:var(--control-on-image)]" : "bg-accent/45 group-hover:bg-accent/60")}
               style={{ height: `${(v / max) * 100}%`, transformOrigin: "bottom", animationDelay: `${i * 40}ms` }}
             />
           </button>

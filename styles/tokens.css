@@ -370,6 +370,9 @@
   --chart-panel-border: transparent;
   --elev-chart-panel: none;
   --chart-track: var(--paper-2);
+  --chart-bar-radius: 6px;
+  --chart-bar-guide: var(--rule);
+  --chart-tile: initial; /* legend tiles: a light grey unless the style says otherwise */
 }
 
 [data-style="flat"],
@@ -402,7 +405,8 @@
   --tray-border: transparent;
   --surface-filter: none;
   --stage: none;
-  /* Chart cards: grey with no edge, the chart drawn straight on the grey; tracks, tiles and controls on it turn white (below). */
+  /* Chart cards: grey with no edge, the chart drawn straight on the grey. Bars are rounder, stand on tracks a step
+   * darker (below) and need no guide lines. */
   --chart-shell: var(--paper-2);
   --chart-panel: var(--paper-2);
   --chart-panel-border: transparent;
@@ -672,6 +676,9 @@
   --thumb-image: none;
   --elev-thumb: 0 1px 3px var(--overlay);
   --float-border: var(--tray-border);
+  --chart-bar-radius: 6px;
+  --chart-bar-guide: var(--rule);
+  --chart-tile: initial; /* legend tiles: a light grey unless the style says otherwise */
   --pill-radius: max(0px, calc(10px * var(--radius-factor) - 5px));
 }
 [data-style="flat"], :where([data-style="flat"]) :where([data-theme], .dark) {
@@ -681,6 +688,8 @@
   --field-focus-ring: inset 0 0 0 2px var(--accent);
   --track-off: var(--paper-3);
   --float-border: transparent;
+  --chart-bar-radius: 10px;
+  --chart-bar-guide: transparent;
 }
 /* Dark trays: the chosen key is lighter than its tray in every style. Brutal opts out, its hard outline marks the choice. */
 :where(.dark .bg-tray) > * {
@@ -717,20 +726,23 @@
   --thumb-image: none;
 }
 /* Flat alternates by depth: inside a grey card, fields, keys and cards turn white; one level further, grey again.
- * Counted from the nearest style root, so a flat preview inside another style starts at its own top. */
+ * Counted from the nearest style root, so a flat preview inside another style starts at its own top. A root that is
+ * itself a surface needs :scope, because scoped rules only look below the root. */
 @scope ([data-style="flat"]) to ([data-style]) {
-  :where(.bg-card, .bg-inset, [data-surface]) > * {
+  :where(.bg-card, .bg-inset, [data-surface], :scope[data-surface]) > * {
     --card: var(--paper);
-    --chart-track: var(--paper);
+    --chart-track: var(--paper-3);
+    --chart-tile: var(--dark-key, var(--paper));
     --field: var(--paper);
     --field-hover: color-mix(in oklab, var(--ink) 3%, var(--paper));
     --key-face: var(--paper);
     --key-hover: color-mix(in oklab, var(--ink) 4%, var(--paper));
     --track-off: var(--paper-3);
   }
-  :where(.bg-card, .bg-inset, [data-surface]) :where(.bg-card, .bg-inset, [data-surface]) > * {
+  :where(.bg-card, .bg-inset, [data-surface], :scope[data-surface]) :where(.bg-card, .bg-inset, [data-surface]) > * {
     --card: var(--paper-2);
     --chart-track: var(--paper-3);
+    --chart-tile: var(--paper-2);
     --field: color-mix(in oklab, var(--ink) 6%, var(--paper-2));
     --field-hover: color-mix(in oklab, var(--ink) 9%, var(--paper-2));
     --key-face: var(--paper-3);
@@ -745,6 +757,10 @@
   }
   :where(.bg-tray) > * {
     --key-face: var(--dark-pill, var(--paper));
+  }
+  /* On a chart surface the switcher has no tray: only the chosen pill shows, white on the grey. */
+  :where([data-surface], :scope[data-surface]) > * {
+    --tray: transparent;
   }
 }
 [data-style="keycap"], :where([data-style="keycap"]) :where([data-theme], .dark) {
@@ -785,6 +801,9 @@
   --chart-shift: -24;
   --chart-lift: 0.07;
   --chart-area-a: 0.55;
+  /* Empty tracks and legend tiles are a wash on the pane, never a second pane. */
+  --chart-track: color-mix(in oklab, var(--ink) 7%, transparent);
+  --chart-tile: color-mix(in oklab, var(--ink) 4%, transparent);
 }
 [data-style="flat"], :where([data-style="flat"]) :where([data-theme], .dark) {
   --chart-shift: 0;

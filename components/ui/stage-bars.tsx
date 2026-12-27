@@ -34,6 +34,7 @@ export function StageBars({ rows, format = (n) => n.toLocaleString(), legend = t
           return (
             <li key={r.label} className="grid grid-cols-[88px_minmax(0,1fr)_auto] items-center gap-3 text-sm">
               <span className="truncate text-ink-2">{r.label}</span>
+              <span className="rounded-full bg-[var(--chart-track,var(--paper-2))]">
               <span
                 className="vx-grow-x flex h-3 gap-1 overflow-hidden rounded-full"
                 style={{ width: `${(total / max) * 100}%`, animationDelay: `${ri * 60}ms` }}
@@ -42,7 +43,8 @@ export function StageBars({ rows, format = (n) => n.toLocaleString(), legend = t
               >
                 {r.stages.map((s, i) => <span key={s.label} title={`${s.label}: ${format(s.value)}`} className="h-full first:rounded-l-full last:rounded-r-full" style={{ flexGrow: s.value, background: s.color ?? palette[i % 5] }} />)}
               </span>
-              <span className="text-right tabular-nums text-ink">{format(total)}</span>
+              </span>
+              <span className="min-w-12 text-right tabular-nums text-ink">{format(total)}</span>
             </li>
           );
         })}

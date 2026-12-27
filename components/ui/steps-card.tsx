@@ -23,18 +23,15 @@ export function StepsCard({ days = week, goal = 10000, className }: StepsCardPro
   const hit = days.filter((d) => d.value >= goal).length;
   const H = 150;
   return (
-    <ChartCard className={className} title="Steps" value={Math.round(total / days.length).toLocaleString()} caption="a day on average" footer={`Goal met on ${hit} of ${days.length} days.`}>
+    <ChartCard className={className} title="Steps" value={Math.round(total / days.length).toLocaleString()} caption="a day on average" footer={`Goal of ${goal.toLocaleString()} met on ${hit} of ${days.length} days.`}>
       <div className="relative" style={{ height: H }}>
-        <span aria-hidden className="absolute inset-x-0 border-t border-dashed border-muted/60" style={{ bottom: (goal / max) * H }}>
-          <span className="absolute -top-2.5 right-0 bg-[var(--chart-panel,var(--paper))] pl-1 text-xs text-muted">{goal.toLocaleString()}</span>
-        </span>
         <ul className="relative flex h-full items-end gap-2" aria-label="Steps by day">
           {days.map((d, i) => {
             const over = d.value >= goal;
             return (
               <li
                 key={d.label}
-                className="relative flex h-full flex-1 items-end"
+                className="relative flex h-full flex-1 items-end rounded-[calc(var(--chart-bar-radius,6px)*var(--radius-factor))] bg-[var(--chart-track,var(--paper-2))]"
                 onMouseEnter={() => setHover(i)}
                 onMouseLeave={() => setHover(null)}
                 tabIndex={0}
@@ -43,7 +40,7 @@ export function StepsCard({ days = week, goal = 10000, className }: StepsCardPro
                 aria-label={`${d.label}: ${d.value.toLocaleString()} steps`}
               >
                 <span
-                  className={cn("vx-rise w-full rounded-[calc(6px*var(--radius-factor))] transition-opacity duration-[var(--dur-micro)]", over ? "bg-accent [background-image:var(--control-on-image)]" : "bg-accent/45", hover !== null && hover !== i && "opacity-50")}
+                  className={cn("vx-rise w-full rounded-[calc(var(--chart-bar-radius,6px)*var(--radius-factor))] transition-opacity duration-[var(--dur-micro)]", over ? "bg-accent [background-image:var(--control-on-image)]" : "bg-accent/45", hover !== null && hover !== i && "opacity-50")}
                   style={{ height: `${(d.value / max) * 100}%`, transformOrigin: "bottom", animationDelay: `${i * 40}ms` }}
                 />
                 {hover === i && (
@@ -53,6 +50,7 @@ export function StepsCard({ days = week, goal = 10000, className }: StepsCardPro
             );
           })}
         </ul>
+        <span aria-hidden className="pointer-events-none absolute inset-x-0 border-t border-dashed border-ink/50" style={{ bottom: (goal / max) * H }} />
       </div>
       <div aria-hidden className="mt-2 flex gap-2 text-center text-xs text-muted">{days.map((d) => <span key={d.label} className="flex-1">{d.label}</span>)}</div>
     </ChartCard>

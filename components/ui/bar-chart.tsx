@@ -55,7 +55,7 @@ export function BarChart({ data, height = 200, format = (n) => n.toLocaleString(
       </div>
       <div className="relative" style={{ height }}>
         {Array.from({ length: ticks + 1 }, (_, i) => (
-          <span key={i} aria-hidden className="absolute inset-x-0 border-t border-dashed border-rule" style={{ top: `${(i / ticks) * 100}%` }} />
+          <span key={i} aria-hidden className="absolute inset-x-0 border-t border-dashed border-[var(--chart-bar-guide,var(--rule))]" style={{ top: `${(i / ticks) * 100}%` }} />
         ))}
         <div className="absolute inset-0 flex items-stretch gap-[6%] px-[2%]" onMouseLeave={() => setHover(null)}>
           {data.map((d, i) => {
@@ -71,7 +71,7 @@ export function BarChart({ data, height = 200, format = (n) => n.toLocaleString(
                 onMouseEnter={() => setHover(i)}
                 onFocus={() => setHover(i)}
                 onBlur={() => setHover(null)}
-                className="group relative flex-1 rounded-[calc(6px*var(--radius-factor))] bg-[var(--chart-track,var(--paper-2))] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                className="group relative flex-1 rounded-[calc(var(--chart-bar-radius,6px)*var(--radius-factor))] bg-[var(--chart-track,var(--paper-2))] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
               >
                 {other !== undefined && (
                   <span
@@ -81,11 +81,11 @@ export function BarChart({ data, height = 200, format = (n) => n.toLocaleString(
                 )}
                 <span
                   className={cn(
-                    "vx-bar absolute inset-0 rounded-[calc(6px*var(--radius-factor))] transition-[clip-path,opacity] duration-[var(--dur-spring)] ease-[var(--spring)]",
+                    "vx-bar absolute inset-0 rounded-[calc(var(--chart-bar-radius,6px)*var(--radius-factor))] transition-[clip-path,opacity] duration-[var(--dur-spring)] ease-[var(--spring)]",
                     other !== undefined && "left-[54%]",
                     on ? "opacity-100" : hover !== null ? "opacity-35" : highlight === undefined ? "opacity-100" : "opacity-80",
                   )}
-                  style={{ backgroundImage: barFill(d.color ?? (colorful ? SERIES[i % 5] : SERIES[0])), backgroundSize: `100% ${Math.max(pct, 1)}%`, backgroundPosition: "bottom", backgroundRepeat: "no-repeat", clipPath: `inset(${100 - pct}% 0 0 0 round 6px)`, animationDelay: `${i * 35}ms` }}
+                  style={{ backgroundImage: barFill(d.color ?? (colorful ? SERIES[i % 5] : SERIES[0])), backgroundSize: `100% ${Math.max(pct, 1)}%`, backgroundPosition: "bottom", backgroundRepeat: "no-repeat", clipPath: `inset(${100 - pct}% 0 0 0 round calc(var(--chart-bar-radius, 6px) * var(--radius-factor)))`, animationDelay: `${i * 35}ms` }}
                 />
                 {hover === i && (
                   <span className="vx-fade-up pointer-events-none absolute left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-input bg-graphite px-2 py-1 text-xs font-medium text-graphite-ink shadow-pop" style={{ bottom: `calc(${high}% + 8px)` }}>
@@ -115,6 +115,36 @@ export function niceMax(n: number) {
 }
 
 /* ───────── Shared chart helpers, used by the other charts ───────── */
+
+export interface LegendItem {
+  label: string;
+  value: React.ReactNode;
+  color: string;
+}
+
+/** One tile per series: a swatch, its name and its value. Tiles fill every row; four go two by two when narrow. */
+export function ChartLegend({ items, hover = null, onHover, className }: { items: LegendItem[]; hover?: number | null; onHover?: (i: number | null) => void; className?: string }) {
+  return (
+    <div className={cn("@container w-full [contain-intrinsic-inline-size:12rem]", className)}>
+      <ul className={cn("gap-2", items.length === 4 ? "grid grid-cols-2 @md:grid-cols-4" : "flex flex-wrap")}>
+        {items.map((d, i) => (
+          <li
+            key={d.label}
+            onMouseEnter={() => onHover?.(i)}
+            onMouseLeave={() => onHover?.(null)}
+            className={cn("grid min-w-0 flex-[1_1_6rem] gap-1 rounded-input bg-[var(--chart-tile,var(--paper-2))] px-2 py-2 @3xs:px-3 transition-opacity duration-[var(--dur-micro)]", hover !== null && hover !== i && "opacity-45")}
+          >
+            <span className="flex min-w-0 items-center gap-1 text-xs text-muted @3xs:gap-2">
+              <span aria-hidden className="size-2.5 shrink-0 rounded-[calc(3px*var(--radius-factor))]" style={{ background: d.color }} />
+              <span className="min-w-0 truncate">{d.label}</span>
+            </span>
+            <span className="text-sm font-medium tabular-nums text-ink">{d.value}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 /** A point on a chart, in SVG units. */
 export type Point = readonly [number, number];

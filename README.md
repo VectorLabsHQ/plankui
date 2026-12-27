@@ -13,7 +13,7 @@
 
 <a href="https://www.producthunt.com/products/plankui?utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-plankui"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1324147&theme=light" alt="PlankUI on Product Hunt" width="250" height="54"></a>
 
-**103 free React components and 35 ready-made blocks for Tailwind CSS v4.** Choose Radix UI or Base UI and copy the components into your project. Shared CSS variables power six themes, five styles, and light and dark mode.
+**103 free React components and 45 ready-made blocks for Tailwind CSS v4.** Choose Radix UI or Base UI and copy the components into your project. Shared CSS variables power six themes, five styles, and light and dark mode.
 
 [Website](https://plankui.com) · [Docs](https://plankui.com/docs) · [Component playground](https://plankui.com/docs/components) · [MCP setup](https://plankui.com/docs/mcp)
 
@@ -254,6 +254,13 @@ Select a component to see its live preview and usage examples. Run its CLI comma
 | [File list](https://plankui.com/docs/components/file-list) | A list of files with a type icon, a readable size, a note and a remove button. | `npx plankui@latest add file-list` |
 | [Auth card](https://plankui.com/docs/components/auth-card) | Sign in, sign up and a one-time code step in one card. Uncontrolled, it hands you FormData. | `npx plankui@latest add auth-card` |
 | [Stat cards](https://plankui.com/docs/components/stat-cards) | KPI cards: a grey shell, a lit icon tile, the number and a white footer with the change. | `npx plankui@latest add stat-cards` |
+| [Product card](https://plankui.com/docs/components/product-card) | A shop product with picture, name, price and old price, rating, colour swatches and an Add to cart button that shows when it is added. | `npx plankui@latest add product-card` |
+| [Cart summary](https://plankui.com/docs/components/cart-summary) | A cart with quantity steppers, remove, a promo code field, subtotal, discount, shipping, a live total and a Checkout button. | `npx plankui@latest add cart-summary` |
+| [Order status](https://plankui.com/docs/components/order-status) | Where an order is, from placed to delivered, with the current step marked, a tracking number to copy, the delivery estimate and a help link. | `npx plankui@latest add order-status` |
+| [Search results](https://plankui.com/docs/components/search-results) | Results for a query with a count heading, removable filter chips, matches highlighted with <mark> and an empty state that clears filters. | `npx plankui@latest add search-results` |
+| [Integrations grid](https://plankui.com/docs/components/integrations-grid) | A searchable grid of apps filtered by category, each with a lettered tile, a one-line description and a Connect or Connected button. | `npx plankui@latest add integrations-grid` |
+| [Members table](https://plankui.com/docs/components/members-table) | A team's people in a table with avatar, name, email, a role menu and last active, plus Invite and a confirmed remove. | `npx plankui@latest add members-table` |
+| [Security sessions](https://plankui.com/docs/components/security-sessions) | Signed-in devices with place and last active, Sign out per device, a confirmed sign-out of all others and a two-factor switch. | `npx plankui@latest add security-sessions` |
 
 ### AI
 
@@ -278,7 +285,10 @@ Select a component to see its live preview and usage examples. Run its CLI comma
 | [Logo cloud](https://plankui.com/docs/components/logo-cloud) | One line of text over a row of customer or partner logos that wraps on small screens. | `npx plankui@latest add logo-cloud` |
 | [Stats section](https://plankui.com/docs/components/stats-section) | Two to four large figures, each with what it counts and how it was measured. | `npx plankui@latest add stats-section` |
 | [Team section](https://plankui.com/docs/components/team-section) | The people behind a product: photo or initials, role, a line about them and their links. | `npx plankui@latest add team-section` |
+| [How it works](https://plankui.com/docs/components/how-it-works) | A page section that explains a product in numbered steps, each with a title, a line of text and an optional small visual. | `npx plankui@latest add how-it-works` |
+| [Blog section](https://plankui.com/docs/components/blog-section) | A page section of blog post cards with a topic filter, each with cover, tag, title link, excerpt, author, date and read time. | `npx plankui@latest add blog-section` |
+| [Contact section](https://plankui.com/docs/components/contact-section) | A page section with a short contact form, with field errors and sending and sent states, beside the email, office area and hours. | `npx plankui@latest add contact-section` |
 
-**Templates** · [People](https://plankui.com/docs/templates/people) · [Calendar](https://plankui.com/docs/templates/calendar) · [Contact form](https://plankui.com/docs/templates/contact-form) · [Card grid](https://plankui.com/docs/templates/card-grid) · [Chat landing](https://plankui.com/docs/templates/chat-landing) · [Sign in](https://plankui.com/docs/templates/sign-in) · [Pricing](https://plankui.com/docs/templates/pricing) · [Inbox](https://plankui.com/docs/templates/inbox)
+**Templates** · [People](https://plankui.com/docs/templates/people) · [Calendar](https://plankui.com/docs/templates/calendar) · [Contact form](https://plankui.com/docs/templates/contact-form) · [Card grid](https://plankui.com/docs/templates/card-grid) · [Chat landing](https://plankui.com/docs/templates/chat-landing) · [Sign in](https://plankui.com/docs/templates/sign-in) · [Pricing](https://plankui.com/docs/templates/pricing) · [Inbox](https://plankui.com/docs/templates/inbox) · [Blog](https://plankui.com/docs/templates/blog) · [Docs page](https://plankui.com/docs/templates/docs-page) · [Waitlist](https://plankui.com/docs/templates/waitlist) · [Status page](https://plankui.com/docs/templates/status-page) · [Changelog](https://plankui.com/docs/templates/changelog-page) · [Store](https://plankui.com/docs/templates/store)
 
 [MIT license](LICENSE) · Built by Vector Labs

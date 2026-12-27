@@ -107,7 +107,8 @@ export default function ChangelogPageTemplate({ hideNav = false }: { hideNav?: b
               <Field label="Email" error={error}>
                 <Input type="email" autoComplete="email" value={email} onChange={(e) => { setEmail(e.target.value); if (error) setError(undefined); }} />
               </Field>
-              <Button type="submit" className="@lg:mt-6">Sign up</Button>
+              {/* plankui-allow S2: the label's height plus its gap, so the button lines up with the field */}
+              <Button type="submit" className="@lg:mt-7">Sign up</Button>
             </form>
           )}
         </section>

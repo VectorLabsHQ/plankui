@@ -93,7 +93,7 @@ export default function SignInTemplate() {
               Halyard
             </p>
             <p className="text-sm text-muted">
-              New to Halyard? <a href="#" className="font-medium text-accent hover:underline">Create an account</a>
+              <span className="hidden @md:inline">New to Halyard? </span><a href="#" className="font-medium text-accent hover:underline">Create an account</a>
             </p>
           </header>
 
@@ -125,7 +125,7 @@ export default function SignInTemplate() {
                     <div className="grid gap-2">
                       <div className="flex items-center justify-between">
                         <label htmlFor="si-pass" className="text-sm font-medium">Password</label>
-                        <a href="#" className="text-sm font-medium text-accent hover:underline">Forgot it?</a>
+                        <a href="#" className="-my-1 py-1 text-sm font-medium text-accent hover:underline">Forgot it?</a>
                       </div>
                       <PasswordInput id="si-pass" required autoComplete="current-password" defaultValue="plankui-demo" />
                     </div>

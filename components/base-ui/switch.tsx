@@ -13,7 +13,7 @@ export const Switch = React.forwardRef<
       "bg-[color:var(--track-off)] shadow-[inset_0_1px_2px_oklch(0%_0_0/calc(var(--sh-a)*1.2))] transition-[background-color,box-shadow] duration-[var(--dur-short)]",
       "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
       "data-[checked]:bg-accent data-[checked]:[background-image:var(--control-on-image)] data-[checked]:shadow-[var(--elev-control-on)] data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50",
-      size === "md" ? "h-6 w-[42px]" : "h-4 w-7",
+      size === "md" ? "h-6 w-[42px]" : "relative h-4 w-7 after:absolute after:-inset-1 after:content-['']",
       className,
     )}
     {...props}

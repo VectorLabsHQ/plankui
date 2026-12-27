@@ -59,8 +59,8 @@ export function BillingHistory({ invoices, title = "Billing history", emptyText 
                   <TableCell className="whitespace-nowrap">{v.date}</TableCell>
                   <TableCell>
                     <span className="grid">
-                      <span className="font-medium">{v.id}</span>
-                      {v.description && <span className="text-sm text-muted">{v.description}</span>}
+                      <span className="whitespace-nowrap font-medium">{v.id}</span>
+                      {v.description && <span className="whitespace-nowrap text-sm text-muted">{v.description}</span>}
                     </span>
                   </TableCell>
                   <TableCell><Badge variant={tone[v.status]}>{word[v.status]}</Badge></TableCell>

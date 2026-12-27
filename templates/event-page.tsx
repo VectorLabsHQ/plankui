@@ -69,7 +69,7 @@ export default function EventPageTemplate({ hideNav = false }: { hideNav?: boole
             ]} />
           </section>
         </div>
-        <FaqSection title="Before you book" items={[
+        <FaqSection className="px-4 pb-16" title="Before you book" items={[
           { question: "Can I give my ticket to someone else?", answer: "Yes. Change the name in your order until the day before." },
           { question: "Will talks be recorded?", answer: "Yes. Everyone with a ticket gets the recordings within a week." },
           { question: "Is the venue step-free?", answer: "Yes, including the stage and the workshop room." },

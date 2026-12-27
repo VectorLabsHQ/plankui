@@ -35,7 +35,7 @@ export default function PeopleTemplate({ hideNav = false }: { hideNav?: boolean 
   const shown = people.filter((p) => (team === "All" || p.team === team) && `${p.name} ${p.role} ${p.city}`.toLowerCase().includes(q.toLowerCase()));
 
   return (
-    <div className="@container min-h-full bg-paper text-ink">
+    <div className="@container grid grid-cols-[minmax(0,1fr)] min-h-full bg-paper text-ink">
       <div className={cn("grid min-h-full", picked && "@4xl:grid-cols-[minmax(0,1fr)_320px]")}>
         <main className="grid content-start gap-4 p-4 @xl:p-6">
           {!hideNav && (

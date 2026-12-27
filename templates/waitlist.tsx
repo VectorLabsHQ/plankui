@@ -30,8 +30,8 @@ export default function WaitlistTemplate({ hideNav = false }: { hideNav?: boolea
   };
 
   return (
-    <div className="@container min-h-full bg-paper text-ink">
-      <main className="mx-auto grid min-h-full max-w-3xl content-center gap-10 p-4 py-12 @xl:p-8">
+    <div className="@container grid grid-cols-[minmax(0,1fr)] min-h-full bg-paper text-ink">
+      <main className="mx-auto grid w-full max-w-3xl content-center gap-10 p-4 py-12 @xl:p-8">
         <section aria-labelledby="waitlist-title" className="grid justify-items-center gap-6 text-center">
           {!hideNav && <Badge variant="accent">Halyard private pages</Badge>}
           <h2 id="waitlist-title" className="text-[clamp(1.875rem,5cqi,3rem)] leading-tight">Status pages only your team can see</h2>

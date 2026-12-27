@@ -25,7 +25,7 @@ export const Checkbox = React.forwardRef<HTMLElement, CheckboxProps>(({ classNam
       indeterminate={mixed}
       onCheckedChange={(next) => onCheckedChange?.(next)}
       className={cn(
-        "vx-press [--press-scale:0.86] peer grid size-4 shrink-0 place-items-center rounded-[calc(4px*var(--radius-factor))] border border-[color:var(--control-border)] bg-[color:var(--control)] shadow-[var(--elev-control)]",
+        "vx-press [--press-scale:0.86] peer relative grid size-4 shrink-0 after:absolute after:-inset-1 after:content-[''] place-items-center rounded-[calc(4px*var(--radius-factor))] border border-[color:var(--control-border)] bg-[color:var(--control)] shadow-[var(--elev-control)]",
         "hover:border-muted",
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
         "data-[checked]:border-transparent data-[checked]:bg-accent data-[checked]:[background-image:var(--control-on-image)] data-[checked]:shadow-[var(--elev-control-on)] data-[checked]:text-accent-ink",

@@ -76,7 +76,7 @@ export default function StatusPageTemplate({ hideNav = false }: { hideNav?: bool
 
         <p role="status" className={cn("flex items-start gap-3 rounded-panel px-4 py-4 text-sm font-medium", trouble.length ? "bg-warning-wash text-warning-wash-ink" : "bg-success-wash text-success-wash-ink")}>
           {trouble.length ? <InfoIcon aria-hidden className="mt-1 size-4 shrink-0" /> : <CheckCircleIcon aria-hidden className="mt-1 size-4 shrink-0" />}
-          {trouble.length ? `${trouble.map((s) => s.name).join(", ")} ${trouble.length > 1 ? "are" : "is"} degraded. Everything else is working.` : "All systems are working."}
+          {trouble.length ? `Degraded: ${trouble.map((s) => s.name).join(", ")}. Everything else is working.` : "All systems are working."}
         </p>
 
         <section aria-labelledby="status-services" className="grid gap-3">
@@ -142,7 +142,8 @@ export default function StatusPageTemplate({ hideNav = false }: { hideNav?: bool
               <Field label="Email" error={error}>
                 <Input type="email" autoComplete="email" value={email} onChange={(e) => { setEmail(e.target.value); if (error) setError(undefined); }} />
               </Field>
-              <Button type="submit" className="@lg:mt-6">Subscribe</Button>
+              {/* plankui-allow S2: the label's height plus its gap, so the button lines up with the field */}
+              <Button type="submit" className="@lg:mt-7">Subscribe</Button>
             </form>
           )}
         </section>

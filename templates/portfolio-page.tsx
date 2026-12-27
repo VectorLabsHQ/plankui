@@ -14,7 +14,7 @@ const work: { id: string; name: string; year: string; kind: Kind; text: string; 
   { id: "halyard", name: "Halyard", year: "2026", kind: "Product", text: "Status pages that write their own updates.", cover: <div className="flex items-end gap-1 bg-accent-wash p-8">{Array.from({ length: 24 }, (_, i) => <span key={i} className={cn("flex-1 rounded-sm", i === 17 ? "bg-warning" : "bg-accent")} style={{ height: `${50 + ((i * 17) % 40)}%` }} />)}</div> },
   { id: "corner", name: "Corner Bakery", year: "2025", kind: "Brand", text: "A name, a mark and forty bags of flour.", cover: <div className="grid place-items-center bg-[var(--chart-4)] font-display text-6xl font-semibold tracking-tight text-black">corner</div> },
   { id: "northline", name: "Northline Post", year: "2025", kind: "Product", text: "Tracking a parcel without a tracking number.", cover: <div className="grid place-items-center bg-graphite p-8"><svg viewBox="0 0 200 100" className="w-full" fill="none" stroke="var(--graphite-ink)" strokeWidth="2"><path d="M10 80C60 80 50 20 100 20S150 60 190 30" strokeDasharray="4 6" /><circle cx="10" cy="80" r="5" fill="var(--graphite-ink)" /><circle cx="190" cy="30" r="5" fill="var(--accent)" stroke="none" /></svg></div> },
-  { id: "tide", name: "Tide Table", year: "2024", kind: "Brand", text: "Posters for a harbour swimming club.", cover: <div className="overflow-hidden bg-paper-3"><svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice" fill="none" stroke="var(--ink)" strokeWidth="3">{Array.from({ length: 9 }, (_, i) => <path key={i} d={`M-10 ${i * 15}q26 -14 52 0t52 0 52 0 52 0 52 0`} />)}</svg></div> },
+  { id: "tide", name: "Tide Table", year: "2024", kind: "Brand", text: "Posters for a harbour swimming club.", cover: <div className="overflow-hidden bg-paper-3"><svg className="size-full" viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice" fill="none" stroke="var(--ink)" strokeWidth="3">{Array.from({ length: 9 }, (_, i) => <path key={i} d={`M-10 ${i * 15}q26 -14 52 0t52 0 52 0 52 0 52 0`} />)}</svg></div> },
 ];
 const EMAIL = "hello@ines-okafor.example";
 
@@ -58,7 +58,7 @@ export default function PortfolioPageTemplate({ hideNav = false }: { hideNav?: b
             <div className="grid gap-3"><h2 id="portfolio-change" className="text-2xl font-semibold tracking-tight">Before and after</h2><p className="text-muted">Halyard showed every check at once. Now it shows the one that failed.</p></div>
             <ImageCompare
               before={<div className="grid grid-cols-8 gap-1 bg-paper-3 p-8">{Array.from({ length: 40 }, (_, i) => <span key={i} className={cn("rounded-sm", i === 19 ? "bg-warning" : "bg-success")} />)}</div>}
-              after={<div className="grid place-items-center bg-paper-3 p-8"><span className="flex items-center gap-3 rounded-card bg-warning-wash p-4 font-medium text-warning-wash-ink"><span className="size-3 rounded-full bg-warning" />Payments are slow</span></div>}
+              after={<div className="grid items-center justify-items-end bg-paper-3 p-4 @xl:p-8"><span className="flex items-center gap-2 rounded-card bg-warning-wash p-2 text-xs font-medium @xl:gap-3 @xl:p-4 @xl:text-base text-warning-wash-ink"><span className="size-3 rounded-full bg-warning" />Payments are slow</span></div>}
             />
           </section>
 

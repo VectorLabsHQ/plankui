@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { cn } from "@/lib/cn";
-import { blendFrom, niceMax, smoothPath, type Point } from "./bar-chart";
+import { blendFrom, ChartMarks, niceMax, smoothPath, type ChartMark, type Point } from "./bar-chart";
 
 export interface LineSeries {
   name: string;
@@ -10,6 +10,8 @@ export interface LineSeries {
   color?: string;
   /** Draw as a dashed line, for targets or last period. */
   dashed?: boolean;
+  /** The lowest and highest likely value at each point, drawn as error bars. */
+  ranges?: (readonly [low: number, high: number])[];
 }
 
 export interface LineChartProps {
@@ -22,6 +24,8 @@ export interface LineChartProps {
   legend?: boolean;
   /** Most x-axis labels to show; longer ranges show every nth label so they never overlap. */
   maxLabels?: number;
+  /** Target lines and bands. */
+  marks?: ChartMark[];
   format?: (n: number) => string;
   className?: string;
   "aria-label"?: string;
@@ -34,10 +38,10 @@ function toPath(pts: Point[], curved: boolean) {
 }
 
 /** Lines with a y axis, a legend and dashed comparison series. Hover or arrow through points. */
-export function LineChart({ labels, series, height = 240, curved = true, legend = true, maxLabels = 12, format = (n) => n.toLocaleString(), className, ...rest }: LineChartProps) {
+export function LineChart({ labels, series, height = 240, curved = true, legend = true, maxLabels = 12, marks = [], format = (n) => n.toLocaleString(), className, ...rest }: LineChartProps) {
   const W = 600;
   const H = height;
-  const top = niceMax(Math.max(...series.flatMap((s) => s.values), 1));
+  const top = niceMax(Math.max(...series.flatMap((s) => [...s.values, ...(s.ranges ?? []).map((r) => r[1])]), ...marks.map((m) => Math.max(m.value, m.to ?? 0)), 1));
   const [hover, setHover] = React.useState<number | null>(null);
   const ref = React.useRef<SVGSVGElement>(null);
   const id = React.useId().replace(/:/g, "");
@@ -122,6 +126,12 @@ export function LineChart({ labels, series, height = 240, curved = true, legend 
             ))}
             </g>
           </svg>
+          {marks.length > 0 && <div className="pointer-events-none absolute inset-x-0 top-0" style={{ height: H }}><ChartMarks marks={marks} top={top} format={format} /></div>}
+          {series.map((s, i) => s.ranges?.map(([low, high], j) => (
+            <span key={`${s.name}-${j}`} aria-hidden className="pointer-events-none absolute w-2 -translate-x-1/2 border-y-2" style={{ left: `${(j / Math.max(1, labels.length - 1)) * 100}%`, top: y(high), height: y(low) - y(high), borderColor: color(s, i) }}>
+              <span className="absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2" style={{ background: color(s, i) }} />
+            </span>
+          )))}
           {hover !== null && (
             <>
               {series.map((s, i) => (
@@ -141,7 +151,7 @@ export function LineChart({ labels, series, height = 240, curved = true, legend 
                   <span key={s.name} className="flex items-center gap-2 text-ink-2">
                     <span className="size-2 rounded-full" style={{ background: color(s, i) }} />
                     {s.name}
-                    <span className="ml-auto font-medium tabular-nums text-ink">{format(s.values[hover])}</span>
+                    <span className="ml-auto font-medium tabular-nums text-ink">{format(s.values[hover])}{s.ranges?.[hover] && <span className="ml-1 font-normal text-muted">{format(s.ranges[hover][0])} to {format(s.ranges[hover][1])}</span>}</span>
                   </span>
                 ))}
               </div>

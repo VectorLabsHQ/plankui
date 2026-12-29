@@ -10,6 +10,33 @@ export interface BarDatum {
   color?: string;
   /** A second value, drawn beside the bar, such as last month. Needs the chart's `compare`. */
   compare?: number;
+  /** The lowest and highest likely value, drawn as an error bar. */
+  range?: readonly [low: number, high: number];
+}
+
+/** A value worth pointing at: a target line, or a band when `to` is set. */
+export interface ChartMark {
+  value: number;
+  to?: number;
+  label?: string;
+  color?: string;
+}
+
+/** Lines and bands over a chart whose axis runs from 0 to `top`. */
+export function ChartMarks({ marks, top, format }: { marks: ChartMark[]; top: number; format: (n: number) => string }) {
+  const at = (n: number) => Math.min(100, Math.max(0, (n / top) * 100));
+  return marks.map((m, i) => {
+    const color = m.color ?? "var(--ink-2)";
+    const low = at(Math.min(m.value, m.to ?? m.value));
+    const high = at(Math.max(m.value, m.to ?? m.value));
+    return (
+      <span key={i} role="note" aria-label={`${m.label ?? "Mark"}: ${format(m.value)}${m.to === undefined ? "" : ` to ${format(m.to)}`}`} className="pointer-events-none absolute inset-x-0" style={{ bottom: `${low}%`, height: `${high - low}%` }}>
+        {m.to !== undefined && <span className="absolute inset-0 opacity-15" style={{ background: color }} />}
+        <span className="absolute inset-x-0 top-0 border-t border-dashed" style={{ borderColor: color }} />
+        {m.label && <span className={cn("absolute right-0 rounded-sm bg-card px-1 text-xs font-medium text-ink", high > 88 ? "top-1" : "bottom-full mb-1")}>{m.label}</span>}
+      </span>
+    );
+  });
 }
 
 export interface BarChartProps {
@@ -29,6 +56,8 @@ export interface BarChartProps {
   compare?: { name: string; color?: string };
   /** Draw a dashed line at the mean of the values. */
   average?: boolean;
+  /** Target lines and bands. */
+  marks?: ChartMark[];
   className?: string;
   "aria-label"?: string;
 }
@@ -38,8 +67,8 @@ const barFill = (c: string) => `linear-gradient(to top, ${blendFrom(c)}, ${c})`;
 const SERIES = ["var(--accent)", "var(--chart-2)", "var(--chart-3)", "var(--chart-4)", "var(--chart-5)"];
 
 /** Rounded bars on a track. Bars grow in one after another; hover or focus a bar for its value. */
-export function BarChart({ data, height = 200, format = (n) => n.toLocaleString(), ticks = 4, highlight, axis = true, colorful = false, compare, average = false, className, ...rest }: BarChartProps) {
-  const max = Math.max(...data.map((d) => Math.max(d.value, compare ? d.compare ?? 0 : 0)), 1);
+export function BarChart({ data, height = 200, format = (n) => n.toLocaleString(), ticks = 4, highlight, axis = true, colorful = false, compare, average = false, marks = [], className, ...rest }: BarChartProps) {
+  const max = Math.max(...data.map((d) => Math.max(d.value, compare ? d.compare ?? 0 : 0, d.range?.[1] ?? 0)), ...marks.map((m) => Math.max(m.value, m.to ?? 0)), 1);
   const top = niceMax(max);
   const mean = data.reduce((a, d) => a + d.value, 0) / (data.length || 1);
   const [hover, setHover] = React.useState<number | null>(null);
@@ -61,13 +90,13 @@ export function BarChart({ data, height = 200, format = (n) => n.toLocaleString(
           {data.map((d, i) => {
             const pct = (d.value / top) * 100;
             const other = compare ? d.compare : undefined;
-            const high = Math.max(pct, ((other ?? 0) / top) * 100);
+            const high = Math.max(pct, ((other ?? 0) / top) * 100, ((d.range?.[1] ?? 0) / top) * 100);
             const on = hover === i || (hover === null && (highlight === i || !!compare));
             return (
               <button
                 key={i}
                 type="button"
-                aria-label={`${d.label}: ${format(d.value)}${other === undefined ? "" : `, ${compare!.name} ${format(other)}`}`}
+                aria-label={`${d.label}: ${format(d.value)}${other === undefined ? "" : `, ${compare!.name} ${format(other)}`}${d.range ? `, between ${format(d.range[0])} and ${format(d.range[1])}` : ""}`}
                 onMouseEnter={() => setHover(i)}
                 onFocus={() => setHover(i)}
                 onBlur={() => setHover(null)}
@@ -87,15 +116,21 @@ export function BarChart({ data, height = 200, format = (n) => n.toLocaleString(
                   )}
                   style={{ backgroundImage: barFill(d.color ?? (colorful ? SERIES[i % 5] : SERIES[0])), backgroundSize: `100% ${Math.max(pct, 1)}%`, backgroundPosition: "bottom", backgroundRepeat: "no-repeat", clipPath: `inset(${100 - pct}% 0 0 0 round calc(var(--chart-bar-radius, 6px) * var(--radius-factor)))`, animationDelay: `${i * 35}ms` }}
                 />
+                {d.range && (
+                  <span aria-hidden className={cn("absolute w-3 -translate-x-1/2 border-y-2 border-ink", other === undefined ? "left-1/2" : "left-[77%]")} style={{ bottom: `${(d.range[0] / top) * 100}%`, height: `${((d.range[1] - d.range[0]) / top) * 100}%` }}>
+                    <span className="absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 bg-ink" />
+                  </span>
+                )}
                 {hover === i && (
                   <span className="vx-fade-up pointer-events-none absolute left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-input bg-graphite px-2 py-1 text-xs font-medium text-graphite-ink shadow-pop" style={{ bottom: `calc(${high}% + 8px)` }}>
-                    {d.label} · {format(d.value)}{other !== undefined && `, ${compare!.name} ${format(other)}`}
+                    {d.label} · {format(d.value)}{other !== undefined && `, ${compare!.name} ${format(other)}`}{d.range && ` (${format(d.range[0])} to ${format(d.range[1])})`}
                   </span>
                 )}
               </button>
             );
           })}
         </div>
+        {marks.length > 0 && <ChartMarks marks={marks} top={top} format={format} />}
         {average && <span aria-hidden className="pointer-events-none absolute inset-x-0 border-t border-dashed border-ink-2" style={{ bottom: `${(mean / top) * 100}%` }} />}
       </div>
       <span />

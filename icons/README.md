@@ -1,6 +1,6 @@
 # PlankUI Icons
 
-6,164 icons for [PlankUI](https://plankui.com) on a 24 px grid, as outlines and as solids. React components and plain SVG. MIT licence, by Vector Labs.
+6,349 icons for [PlankUI](https://plankui.com) on a 24 px grid, as outlines and as solids. React components and plain SVG. MIT licence, by Vector Labs.
 
 Browse, search and copy them at [plankui.com/docs/icons](https://plankui.com/docs/icons).
 
@@ -58,8 +58,8 @@ import { HomeIcon as HomeSolid } from "@plankui/icons/solid";
 
 | Style | Import | Icons | What it looks like |
 | --- | --- | --- | --- |
-| Outline | `@plankui/icons` | 6,164 | Lines with round ends, the default |
-| Solid | `@plankui/icons/solid` | 6,164 | Filled, details cut out; plain strokes are drawn heavier |
+| Outline | `@plankui/icons` | 6,349 | Lines with round ends, the default |
+| Solid | `@plankui/icons/solid` | 6,349 | Filled, details cut out; plain strokes are drawn heavier |
 
 Arrows, letters and other plain strokes have no area to fill, so their solids are the same lines, heavier. `strokeWidth` does nothing on solids.
 

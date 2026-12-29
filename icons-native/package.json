@@ -1,6 +1,6 @@
 {
   "name": "@plankui/icons-native",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "description": "PlankUI Icons for React Native: outline and solid icons on a 24 px grid, drawn with react-native-svg, with the same names as @plankui/icons.",
   "type": "module",
   "scripts": {

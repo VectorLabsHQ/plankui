@@ -1,6 +1,6 @@
 {
   "name": "@plankui/icons",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "description": "PlankUI Icons: outline and solid icons on a 24 px grid for PlankUI. React components and raw SVGs.",
   "type": "module",
   "scripts": {

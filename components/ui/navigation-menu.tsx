@@ -16,6 +16,8 @@ export interface NavItem {
   href?: string;
   /** Or a panel of links that opens under the item. */
   links?: NavLink[];
+  /** Or your own content for that panel, as wide as the menu itself. */
+  panel?: React.ReactNode;
   /** Marks the item for the current page. */
   active?: boolean;
 }
@@ -67,8 +69,8 @@ export function NavigationMenu({ items, label = "Main", className, ...props }: N
     >
       <ul className="flex items-center gap-1">
         {items.map((item, i) => (
-          <li key={item.label} onPointerEnter={item.links ? hover(i) : hover(null)} onPointerLeave={hover(null)}>
-            {item.links ? (
+          <li key={item.label} onPointerEnter={item.links || item.panel ? hover(i) : hover(null)} onPointerLeave={hover(null)}>
+            {item.links || item.panel ? (
               <>
                 <button
                   type="button"
@@ -85,10 +87,10 @@ export function NavigationMenu({ items, label = "Main", className, ...props }: N
                 <div
                   id={`${id}-${i}`}
                   hidden={open !== i}
-                  className="vx-glass absolute left-0 top-full z-[300] mt-2 w-[min(30rem,calc(100vw-2rem))] rounded-panel border border-pop-border bg-pop p-2 shadow-pop"
+                  className={cn("vx-glass absolute left-0 top-full z-[300] mt-2 rounded-panel border border-pop-border bg-pop p-2 shadow-pop", item.panel ? "w-full" : "w-[min(30rem,calc(100vw-2rem))]")}
                 >
-                  <ul className="grid gap-1 sm:grid-cols-2">
-                    {item.links.map((l) => (
+                  {item.panel ?? <ul className="grid gap-1 sm:grid-cols-2">
+                    {item.links!.map((l) => (
                       <li key={l.href}>
                         <a href={l.href} className="flex gap-3 rounded-input p-3 hover:bg-paper-3 focus-visible:outline-2 focus-visible:outline-focus">
                           {l.icon && <span className="mt-1 shrink-0 text-muted [&_svg]:size-4">{l.icon}</span>}
@@ -99,7 +101,7 @@ export function NavigationMenu({ items, label = "Main", className, ...props }: N
                         </a>
                       </li>
                     ))}
-                  </ul>
+                  </ul>}
                 </div>
               </>
             ) : (

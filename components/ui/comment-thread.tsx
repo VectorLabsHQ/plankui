@@ -44,7 +44,7 @@ export function CommentThread({ comments, me, onPost, className }: CommentThread
   };
   return (
     <section aria-label="Comments" className={cn("grid gap-6", className)}>
-      <ul className="grid gap-4">
+      <ul className="grid gap-4 empty:hidden">
         {comments.map((c) => (
           <li key={c.id} className="grid grid-cols-[auto_minmax(0,1fr)] gap-3">
             <Avatar size="sm" src={c.avatar} alt="" fallback={initials(c.author)} />

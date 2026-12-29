@@ -13,7 +13,7 @@
 
 <a href="https://www.producthunt.com/products/plankui?utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-plankui"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1324147&theme=light" alt="PlankUI on Product Hunt" width="250" height="54"></a>
 
-**150 free React components and 54 ready-made blocks for Tailwind CSS v4.** Choose Radix UI or Base UI and copy the components into your project. Shared CSS variables power six themes, five styles, and light and dark mode.
+**153 free React components and 54 ready-made blocks for Tailwind CSS v4.** Choose Radix UI or Base UI and copy the components into your project. Shared CSS variables power six themes, five styles, and light and dark mode.
 
 [Website](https://plankui.com) · [Docs](https://plankui.com/docs) · [Component playground](https://plankui.com/docs/components) · [MCP setup](https://plankui.com/docs/mcp)
 
@@ -78,7 +78,7 @@ Try asking your agent to build a settings panel with PlankUI's Tabs, Switch, and
 | Folder | Contents |
 | --- | --- |
 | [components/ui](components/ui) | Free components, including the Radix UI implementations |
-| [components/base-ui](components/base-ui) | 27 dedicated Base UI implementations. The other components use shared source |
+| [components/base-ui](components/base-ui) | 28 dedicated Base UI implementations. The other components use shared source |
 | [styles](styles) and [lib](lib) | Theme tokens, base styles, and the class helper |
 | [templates](templates) | Complete screens built from PlankUI components |
 | [cli](cli) | The `plankui` installer |
@@ -134,6 +134,7 @@ Select a component to see its live preview and usage examples. Run its CLI comma
 | [File upload](https://plankui.com/docs/components/file-upload) | A drop zone that is also a button, with a list of files and their progress. | `npx plankui@latest add file-upload` |
 | [Date picker](https://plankui.com/docs/components/date-picker) | A field that opens a calendar, plus DateRangePicker with quick presets. | `npx plankui@latest add date-picker` |
 | [Password input](https://plankui.com/docs/components/password-input) | A password field with a show and hide key and an optional strength meter. | `npx plankui@latest add password-input` |
+| [Autocomplete](https://plankui.com/docs/components/autocomplete) | A text field that suggests as people type. They can pick a suggestion or keep their own words. | `npx plankui@latest add autocomplete` |
 | [Tag input](https://plankui.com/docs/components/tag-input) | Type and press Enter or comma to add tags, with suggestions and a limit. | `npx plankui@latest add tag-input` |
 | [Rating](https://plankui.com/docs/components/rating) | Stars as a radio group with hover preview, arrow keys and a read-only mode. | `npx plankui@latest add rating` |
 | [Search field](https://plankui.com/docs/components/search-field) | A search input with a clear button, a focus shortcut and a loading state. Escape clears it. | `npx plankui@latest add search-field` |
@@ -198,6 +199,7 @@ Select a component to see its live preview and usage examples. Run its CLI comma
 
 | Component | Description | CLI command |
 | --- | --- | --- |
+| [Direction](https://plankui.com/docs/components/direction) | Sets left-to-right or right-to-left for everything inside, including which way the arrow keys move. | `npx plankui@latest add direction` |
 | [Figure](https://plankui.com/docs/components/figure) | Group an image, diagram, or code sample with a caption. | `npx plankui@latest add figure` |
 | [Typewriter](https://plankui.com/docs/components/typewriter) | Types words letter by letter with a blinking caret, then deletes them and types the next. | `npx plankui@latest add typewriter` |
 | [Text rotate](https://plankui.com/docs/components/text-rotate) | Swaps one word in a sentence on a timer, each new word rising into place. | `npx plankui@latest add text-rotate` |
@@ -270,6 +272,7 @@ Select a component to see its live preview and usage examples. Run its CLI comma
 | [Sparkline](https://plankui.com/docs/components/sparkline) | A small trend line for tables, stats and cards. | `npx plankui@latest add sparkline` |
 | [Line chart](https://plankui.com/docs/components/line-chart) | Lines with a y axis and legend. Dash a series for targets or last period. Hover or arrow through points. | `npx plankui@latest add line-chart` |
 | [Bar list](https://plankui.com/docs/components/bar-list) | Ranked rows with a bar behind each name, for top pages, sources or countries. | `npx plankui@latest add bar-list` |
+| [Stacked bar chart](https://plankui.com/docs/components/stacked-bar-chart) | Bars split into parts that add up to a total, as amounts or as shares. Hover or focus a bar for its numbers. | `npx plankui@latest add stacked-bar-chart` |
 | [Stage bars](https://plankui.com/docs/components/stage-bars) | Horizontal bars split into stages, such as a pipeline per rep or sleep phases per night. | `npx plankui@latest add stage-bars` |
 | [Chart card](https://plankui.com/docs/components/chart-card) | The shell every chart card shares: title, number and change, the chart on a white panel, a footer. | `npx plankui@latest add chart-card` |
 | [Steps card](https://plankui.com/docs/components/steps-card) | Daily steps against a dashed goal line. Days over the goal are lit. | `npx plankui@latest add steps-card` |

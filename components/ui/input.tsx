@@ -29,17 +29,17 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className={cn("relative flex items-center", className)}>
         {leading && (
-          <span className="pointer-events-none absolute left-3 flex items-center text-muted [&_svg]:size-4">
+          <span className="pointer-events-none absolute start-3 flex items-center text-muted [&_svg]:size-4">
             {leading}
           </span>
         )}
         <input
           ref={ref}
-          className={cn(fieldBase, sizes[inputSize], leading && "pl-10", trailing && "pr-10")}
+          className={cn(fieldBase, sizes[inputSize], leading && "ps-10", trailing && "pe-10")}
           {...props}
         />
         {trailing && (
-          <span className="absolute right-2 flex items-center text-muted [&_svg]:size-4">{trailing}</span>
+          <span className="absolute end-2 flex items-center text-muted [&_svg]:size-4">{trailing}</span>
         )}
       </div>
     );

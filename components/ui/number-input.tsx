@@ -45,7 +45,7 @@ export function NumberInput({
         className,
       )}
     >
-      <button type="button" tabIndex={-1} aria-label="Decrease" className={cn(key, "border-r border-rule")} disabled={disabled || current <= min} onClick={() => commit(current - step)}>
+      <button type="button" tabIndex={-1} aria-label="Decrease" className={cn(key, "border-e border-rule")} disabled={disabled || current <= min} onClick={() => commit(current - step)}>
         <MinusIcon />
       </button>
       <input
@@ -69,7 +69,7 @@ export function NumberInput({
         }}
         className="w-16 min-w-0 flex-1 bg-transparent text-center text-sm tabular-nums text-ink outline-none"
       />
-      <button type="button" tabIndex={-1} aria-label="Increase" className={cn(key, "border-l border-rule")} disabled={disabled || current >= max} onClick={() => commit(current + step)}>
+      <button type="button" tabIndex={-1} aria-label="Increase" className={cn(key, "border-s border-rule")} disabled={disabled || current >= max} onClick={() => commit(current + step)}>
         <PlusIcon />
       </button>
     </div>

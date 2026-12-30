@@ -64,16 +64,16 @@ export function StackedBarChart({ data, series, height = 200, format = (n) => n.
   const read = (b: (typeof bars)[number], i: number) => (percent ? `${format(b.values[i])} (${b.shares[i]}%)` : format(b.values[i]));
   // The first part sits at the bottom of the bar, so lists read from the top down.
   const down = series.map((_, i) => i).reverse();
+  // The axis is as wide as its longest number, which is not always the top one.
+  const names = Array.from({ length: ticks + 1 }, (_, i) => tick(Math.round((top - (top / ticks) * i) * 100) / 100));
 
   return (
     <div className={cn("grid gap-4", className)}>
       <div className={cn("grid gap-x-3 gap-y-2", axis ? "grid-cols-[auto_minmax(0,1fr)]" : "grid-cols-[0_minmax(0,1fr)] gap-x-0")} role="group" aria-label={rest["aria-label"] ?? "Stacked bar chart"}>
         <div aria-hidden className={cn("relative text-end text-xs tabular-nums text-muted", !axis && "invisible")} style={{ height }}>
-          {axis && <span className="invisible">{tick(top)}</span>}
-          {Array.from({ length: ticks + 1 }, (_, i) => (
-            <span key={i} className="absolute end-0 -translate-y-1/2" style={{ top: `${(i / ticks) * 100}%` }}>
-              {tick(Math.round((top - (top / ticks) * i) * 100) / 100)}
-            </span>
+          {axis && <span className="invisible">{names.reduce((a, b) => (b.length > a.length ? b : a))}</span>}
+          {axis && names.map((name, i) => (
+            <span key={i} className="absolute end-0 -translate-y-1/2" style={{ top: `${(i / ticks) * 100}%` }}>{name}</span>
           ))}
         </div>
         <div className="relative" style={{ height }}>

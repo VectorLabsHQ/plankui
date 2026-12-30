@@ -75,7 +75,7 @@ export default function StoreTemplate({ hideNav = false }: { hideNav?: boolean }
 
         {open ? (
           <article className="grid gap-6">
-            <Button variant="ghost" size="sm" onClick={() => setOpenId(null)} className="w-fit"><ArrowLeftIcon /> All products</Button>
+            <Button variant="ghost" size="sm" onClick={() => setOpenId(null)} className="w-fit"><ArrowLeftIcon className="rtl:rotate-180" /> All products</Button>
             <div className="grid gap-6 @3xl:grid-cols-2">
               <div className="grid content-start gap-3">
                 <div role="img" aria-label={`${open.name}, ${views[view].toLowerCase()} view`} className={cn("grid aspect-square place-items-center rounded-panel [&_svg]:size-1/4", open.wash)}>
@@ -127,7 +127,7 @@ export default function StoreTemplate({ hideNav = false }: { hideNav?: boolean }
               <SearchField value={q} onValueChange={setQ} placeholder="Search the shop" aria-label="Search the shop" className="min-w-[200px] flex-1 @3xl:max-w-xs" />
               <Segmented size="sm" aria-label="Category" value={cat} onValueChange={setCat} options={["All", "Clothing", "Desk", "Stickers"].map((c) => ({ value: c, label: c }))} />
               <Select value={sort} onValueChange={setSort}>
-                <SelectTrigger aria-label="Sort by" className="w-44 @3xl:ml-auto"><SelectValue /></SelectTrigger>
+                <SelectTrigger aria-label="Sort by" className="w-44 @3xl:ms-auto"><SelectValue /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="newest">Newest first</SelectItem>
                   <SelectItem value="low">Price, low to high</SelectItem>
@@ -142,7 +142,7 @@ export default function StoreTemplate({ hideNav = false }: { hideNav?: boolean }
               <ul className="grid gap-3 @lg:grid-cols-2 @4xl:grid-cols-3">
                 {shown.map((p) => (
                   <li key={p.id}>
-                    <button type="button" onClick={() => pick(p)} className="vx-glass grid h-full w-full content-start gap-3 rounded-panel border border-card-border bg-card p-2 text-left shadow-card hover:border-rule-2 focus-visible:outline-2 focus-visible:outline-focus">
+                    <button type="button" onClick={() => pick(p)} className="vx-glass grid h-full w-full content-start gap-3 rounded-panel border border-card-border bg-card p-2 text-start shadow-card hover:border-rule-2 focus-visible:outline-2 focus-visible:outline-focus">
                       <span aria-hidden className={cn("grid aspect-[4/3] place-items-center rounded-input [&_svg]:size-12", p.wash)}><PackageIcon /></span>
                       <span className="grid gap-1 px-2 pb-2">
                         <span className="flex items-baseline justify-between gap-2">

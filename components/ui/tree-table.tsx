@@ -57,7 +57,7 @@ export function TreeTable<T extends TreeRow>({ rows, columns, label, defaultExpa
     <Table role="treegrid" aria-label={label} className={className}>
       <TableHeader>
         <TableRow className="hover:bg-transparent">
-          {columns.map((c) => <TableHead key={c.key} className={cn(c.align === "right" && "text-right", c.className)}>{c.header}</TableHead>)}
+          {columns.map((c) => <TableHead key={c.key} className={cn(c.align === "right" && "text-end", c.className)}>{c.header}</TableHead>)}
         </TableRow>
       </TableHeader>
       <TableBody ref={body}>
@@ -75,14 +75,15 @@ export function TreeTable<T extends TreeRow>({ rows, columns, label, defaultExpa
               tabIndex={stop === row.id ? 0 : -1}
               onFocus={(e) => { if (e.target === e.currentTarget) setFocus(row.id); }}
               onKeyDown={(e) => {
+                const [into, out] = getComputedStyle(e.currentTarget).direction === "rtl" ? ["ArrowLeft", "ArrowRight"] : ["ArrowRight", "ArrowLeft"];
                 // Keys pressed inside a cell's own controls belong to them.
                 if (e.target !== e.currentTarget) return;
                 if (e.key === "ArrowDown") go(flat[i + 1]?.row.id);
                 else if (e.key === "ArrowUp") go(flat[i - 1]?.row.id);
                 else if (e.key === "Home") go(flat[0].row.id);
                 else if (e.key === "End") go(flat[flat.length - 1].row.id);
-                else if (e.key === "ArrowRight" && branch) { if (isOpen) go(row.children![0].id); else toggle(row.id, true); }
-                else if (e.key === "ArrowLeft") { if (isOpen) toggle(row.id, false); else go(parent); }
+                else if (e.key === into && branch) { if (isOpen) go(row.children![0].id); else toggle(row.id, true); }
+                else if (e.key === out) { if (isOpen) toggle(row.id, false); else go(parent); }
                 else if ((e.key === "Enter" || e.key === " ") && branch) toggle(row.id, !isOpen);
                 else return;
                 e.preventDefault();
@@ -90,9 +91,9 @@ export function TreeTable<T extends TreeRow>({ rows, columns, label, defaultExpa
               className="focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus"
             >
               {columns.map((c, k) => (
-                <TableCell key={c.key} className={cn(k > 0 && "font-normal text-ink-2", c.align === "right" && "text-right tabular-nums", c.className)}>
+                <TableCell key={c.key} className={cn(k > 0 && "font-normal text-ink-2", c.align === "right" && "text-end tabular-nums", c.className)}>
                   {k === 0 ? (
-                    <span className="flex items-center gap-2" style={{ paddingLeft: (level - 1) * 24 }}>
+                    <span className="flex items-center gap-2" style={{ paddingInlineStart: (level - 1) * 24 }}>
                       {branch ? (
                         <button
                           type="button"
@@ -101,7 +102,7 @@ export function TreeTable<T extends TreeRow>({ rows, columns, label, defaultExpa
                           onClick={() => { toggle(row.id, !isOpen); setFocus(row.id); }}
                           className="-my-1 grid size-6 shrink-0 place-items-center rounded-sm text-muted hover:bg-paper-3 hover:text-ink"
                         >
-                          <ChevronRightIcon className={cn("size-4 transition-transform duration-[var(--dur-micro)]", isOpen && "rotate-90")} />
+                          <ChevronRightIcon className={cn("rtl:-scale-x-100 size-4 transition-transform duration-[var(--dur-micro)]", isOpen && "rotate-90 rtl:-rotate-90")} />
                         </button>
                       ) : <span aria-hidden className="w-6 shrink-0" />}
                       {c.cell(row)}

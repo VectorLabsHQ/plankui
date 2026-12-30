@@ -89,10 +89,10 @@ export default function TeamMessagingTemplate({ hideNav = false }: { hideNav?: b
           <ul className="grid gap-1">
             {(list as Room[]).map((r) => (
               <li key={r.id}>
-                <button type="button" aria-current={r.id === at ? "page" : undefined} onClick={() => go(r.id)} className={cn("flex h-9 w-full items-center gap-2 rounded-input px-2 text-left text-sm hover:bg-paper-3 focus-visible:outline-2 focus-visible:outline-focus", r.id === at && "bg-paper-3 font-medium", r.unread && "font-semibold")}>
+                <button type="button" aria-current={r.id === at ? "page" : undefined} onClick={() => go(r.id)} className={cn("flex h-9 w-full items-center gap-2 rounded-input px-2 text-start text-sm hover:bg-paper-3 focus-visible:outline-2 focus-visible:outline-focus", r.id === at && "bg-paper-3 font-medium", r.unread && "font-semibold")}>
                   {r.person ? <Avatar size="sm" className="size-6 text-xs" fallback={initials(r.name)} alt="" status={r.person} /> : <HashIcon aria-hidden className="mx-1 size-4 text-muted" />}
                   <span className="min-w-0 flex-1 truncate">{r.name}</span>
-                  {r.unread && <Badge variant="accent" aria-label={`${r.unread} unread`}>{r.unread}</Badge>}
+                  {r.unread && <Badge variant="accent">{r.unread}<span className="sr-only"> unread</span></Badge>}
                 </button>
               </li>
             ))}
@@ -105,7 +105,7 @@ export default function TeamMessagingTemplate({ hideNav = false }: { hideNav?: b
   return (
     <div className="@container h-full min-h-[40rem] bg-paper text-ink">
       <div className={cn("grid h-full min-h-[40rem] @3xl:grid-cols-[15rem_minmax(0,1fr)]", topic && "@5xl:grid-cols-[15rem_minmax(0,1fr)_20rem]")}>
-        <aside className="hidden border-r border-rule bg-paper-2 @3xl:block">{nav}</aside>
+        <aside className="hidden border-e border-rule bg-paper-2 @3xl:block">{nav}</aside>
         <main className={cn("flex min-h-0 min-w-0 flex-col bg-card", topic && "hidden @5xl:flex")}>
           <header className="flex items-center gap-3 border-b border-rule p-3">
             <Sheet open={menu} onOpenChange={setMenu}>
@@ -123,7 +123,7 @@ export default function TeamMessagingTemplate({ hideNav = false }: { hideNav?: b
           <Write key={at} label={room.person ? `Message ${room.name}` : `Message #${room.name}`} onSend={(t) => change((ms) => [...ms, mine(t)])} />
         </main>
         {topic && (
-          <aside aria-label="Thread" className="flex min-h-0 flex-col border-l border-rule bg-card">
+          <aside aria-label="Thread" className="flex min-h-0 flex-col border-s border-rule bg-card">
             <header className="flex items-center justify-between gap-2 border-b border-rule p-3"><h2 className="font-semibold">Thread</h2><IconButton label="Close thread" icon={<XIcon />} onClick={() => setThread(null)} /></header>
             <ul className="grid min-h-0 flex-1 content-start gap-2 overflow-y-auto p-3"><Row m={topic} small />{!!topic.replies?.length && <li aria-hidden className="mx-2 border-t border-rule" />}{topic.replies?.map((r) => <Row key={r.id} m={r} small />)}</ul>
             <Write key={topic.id} label="Reply in the thread" onSend={(t) => change((ms) => ms.map((m) => (m.id === topic.id ? { ...m, replies: [...(m.replies ?? []), mine(t)] } : m)))} />

@@ -34,7 +34,7 @@ export function ChartCard({ title, value, delta, invert, caption, action, footer
             <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
               <span className="text-2xl font-semibold tracking-[-0.02em] tabular-nums">{value}</span>
               {delta !== undefined && (
-                <span className={cn("flex items-center gap-1 self-center rounded-full py-1 pl-1 pr-2 text-xs font-semibold", good ? "bg-success-wash text-success-wash-ink" : "bg-danger-wash text-danger-wash-ink")}>
+                <span className={cn("flex items-center gap-1 self-center rounded-full py-1 ps-1 pe-2 text-xs font-semibold", good ? "bg-success-wash text-success-wash-ink" : "bg-danger-wash text-danger-wash-ink")}>
                   <Trend className="size-3" /> {Math.abs(delta)}%
                 </span>
               )}

@@ -79,7 +79,7 @@ function List({ list, level }: { list: Tokens.List; level: number }) {
   const Tag = list.ordered ? "ol" : "ul";
   const tasks = list.items.some((i) => i.task);
   return (
-    <Tag start={list.ordered && list.start !== "" && list.start !== 1 ? list.start : undefined} className={cn("grid gap-1", tasks ? "" : list.ordered ? "list-decimal pl-6 marker:tabular-nums marker:text-muted" : "list-disc pl-6 marker:text-muted")}>
+    <Tag start={list.ordered && list.start !== "" && list.start !== 1 ? list.start : undefined} className={cn("grid gap-1", tasks ? "" : list.ordered ? "list-decimal ps-6 marker:tabular-nums marker:text-muted" : "list-disc ps-6 marker:text-muted")}>
       {list.items.map((item, i) => {
         const body = item.tokens.map((t, k) => (t.type === "text" ? <React.Fragment key={k}>{inline((t as Tokens.Text).tokens ?? [t])}</React.Fragment> : <Block key={k} token={t} level={level} />));
         if (!item.task) return <li key={i} className="[&>*+*]:mt-1">{body}</li>;
@@ -108,12 +108,12 @@ const Block = React.memo(function Block({ token, level }: { token: Token; level:
       return <Tag className={cn("mt-2 font-semibold leading-snug text-ink first:mt-0", sizes[t.depth - 1])}>{inline(t.tokens)}</Tag>;
     }
     case "code": return <CodeBlock code={t.text} filename={t.lang || undefined} syntax={!t.lang || /^(js|jsx|ts|tsx|javascript|typescript|json)\b/i.test(t.lang)} />;
-    case "blockquote": return <blockquote className="grid gap-3 border-l-2 border-rule-2 pl-4 text-muted">{(t.tokens ?? []).map((c, i) => <Block key={i} token={c} level={level} />)}</blockquote>;
+    case "blockquote": return <blockquote className="grid gap-3 border-s-2 border-rule-2 ps-4 text-muted">{(t.tokens ?? []).map((c, i) => <Block key={i} token={c} level={level} />)}</blockquote>;
     case "list": return <List list={t as Tokens.List} level={level} />;
     case "hr": return <hr className="my-2 border-rule" />;
     case "table": {
       const table = t as Tokens.Table;
-      const side = (i: number) => (table.align[i] === "right" ? "text-right" : table.align[i] === "center" ? "text-center" : "");
+      const side = (i: number) => (table.align[i] === "right" ? "text-end" : table.align[i] === "center" ? "text-center" : "");
       return (
         <Table>
           <TableHeader><TableRow className="hover:bg-transparent">{table.header.map((c, i) => <TableHead key={i} className={side(i)}>{inline(c.tokens)}</TableHead>)}</TableRow></TableHeader>

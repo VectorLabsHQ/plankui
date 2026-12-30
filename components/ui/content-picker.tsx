@@ -36,7 +36,7 @@ export function ContentPicker({ label, display, placeholder = "Choose", children
     <div className={cn("relative w-full", className)}>
       <Popover open={shown} onOpenChange={set}>
         <PopoverTrigger asChild>
-          <button ref={trigger} type="button" disabled={disabled} aria-invalid={invalid || undefined} className={cn(fieldBase, "flex h-9 items-center gap-2 px-3 text-left", filled && onClear && "pr-16")}>
+          <button ref={trigger} type="button" disabled={disabled} aria-invalid={invalid || undefined} className={cn(fieldBase, "flex h-9 items-center gap-2 px-3 text-start", filled && onClear && "pe-16")}>
             <span className="sr-only">{label}: </span>
             <span className={cn("flex min-w-0 flex-1 items-center gap-2 truncate", !filled && "text-muted")}>{filled ? display : placeholder}</span>
             <ChevronDownIcon aria-hidden className="size-4 shrink-0 text-muted" />
@@ -45,7 +45,7 @@ export function ContentPicker({ label, display, placeholder = "Choose", children
         <PopoverContent align="start" aria-label={label} className={panelClassName}>{children(() => set(false))}</PopoverContent>
       </Popover>
       {filled && onClear && !disabled && (
-        <button type="button" aria-label={`Clear ${label.toLowerCase()}`} onClick={() => { onClear(); trigger.current?.focus(); }} className="absolute right-9 top-1/2 grid size-6 -translate-y-1/2 place-items-center rounded-sm text-muted hover:bg-paper-3 hover:text-ink focus-visible:outline-2 focus-visible:outline-focus">
+        <button type="button" aria-label={`Clear ${label.toLowerCase()}`} onClick={() => { onClear(); trigger.current?.focus(); }} className="absolute end-9 top-1/2 grid size-6 -translate-y-1/2 place-items-center rounded-sm text-muted hover:bg-paper-3 hover:text-ink focus-visible:outline-2 focus-visible:outline-focus">
           <XIcon aria-hidden className="size-4" />
         </button>
       )}

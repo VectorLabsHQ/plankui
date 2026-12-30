@@ -42,7 +42,7 @@ export function Stepper({ steps, current, orientation = "horizontal", className 
                 />
               )}
             </div>
-            <div className={cn("grid gap-1", !vertical && !last && "pr-4")}>
+            <div className={cn("grid gap-1", !vertical && !last && "pe-4")}>
               <span className={cn("text-sm font-medium", state === "todo" ? "text-muted" : "text-ink")}>{s.title}</span>
               {s.description && <span className="text-sm text-muted">{s.description}</span>}
             </div>

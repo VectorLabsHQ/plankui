@@ -43,8 +43,9 @@ export function Lightbox({ images, columns = 3, className }: LightboxProps) {
         <DialogContent
           className="max-w-4xl gap-3 p-3"
           onKeyDown={(e) => {
-            if (e.key === "ArrowLeft") go(-1);
-            if (e.key === "ArrowRight") go(1);
+            const flip = getComputedStyle(e.currentTarget).direction === "rtl" ? -1 : 1;
+            if (e.key === "ArrowLeft") go(-flip);
+            if (e.key === "ArrowRight") go(flip);
           }}
         >
           {img && (
@@ -81,10 +82,10 @@ function NavButton({ side, onClick }: { side: "left" | "right"; onClick: () => v
       aria-label={side === "left" ? "Previous image" : "Next image"}
       className={cn(
         "absolute top-1/2 grid size-9 -translate-y-1/2 place-items-center rounded-pill bg-paper/85 text-ink shadow-key backdrop-blur hover:bg-paper focus-visible:outline-2 focus-visible:outline-focus",
-        side === "left" ? "left-3" : "right-3",
+        side === "left" ? "start-3" : "end-3",
       )}
     >
-      <Icon className="size-4" />
+      <Icon className="size-4 rtl:rotate-180" />
     </button>
   );
 }

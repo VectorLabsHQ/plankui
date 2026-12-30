@@ -39,11 +39,11 @@ export default function KnowledgeBaseTemplate({ hideNav = false }: { hideNav?: b
   const go = (id: string) => { setAt(id); setMenu(false); setDraft(null); setQ(""); };
 
   const item = (p: Page, depth: number, parent: boolean) => (
-    <div className={cn("flex items-center rounded-input", p.id === at ? "bg-paper-3 font-medium" : "text-ink-2 hover:bg-paper-3")} style={{ paddingLeft: depth * 16 }}>
+    <div className={cn("flex items-center rounded-input", p.id === at ? "bg-paper-3 font-medium" : "text-ink-2 hover:bg-paper-3")} style={{ paddingInlineStart: depth * 16 }}>
       {parent ? (
-        <button type="button" aria-expanded={!closed.has(p.id)} aria-label={`Pages under ${p.title}`} onClick={() => setClosed((c) => { const n = new Set(c); if (!n.delete(p.id)) n.add(p.id); return n; })} className="grid size-8 shrink-0 place-items-center rounded-input text-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-focus"><ChevronRightIcon className={cn("size-3 transition-transform duration-[var(--dur-short)]", !closed.has(p.id) && "rotate-90")} /></button>
+        <button type="button" aria-expanded={!closed.has(p.id)} aria-label={`Pages under ${p.title}`} onClick={() => setClosed((c) => { const n = new Set(c); if (!n.delete(p.id)) n.add(p.id); return n; })} className="grid size-8 shrink-0 place-items-center rounded-input text-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-focus"><ChevronRightIcon className={cn("rtl:-scale-x-100 size-3 transition-transform duration-[var(--dur-short)]", !closed.has(p.id) && "rotate-90 rtl:-rotate-90")} /></button>
       ) : <FileTextIcon aria-hidden className="mx-2 size-4 shrink-0 text-muted" />}
-      <button type="button" aria-current={p.id === at ? "page" : undefined} onClick={() => go(p.id)} className="min-h-8 min-w-0 flex-1 truncate rounded-input pr-2 text-left text-sm focus-visible:outline-2 focus-visible:outline-focus">{p.title}</button>
+      <button type="button" aria-current={p.id === at ? "page" : undefined} onClick={() => go(p.id)} className="min-h-8 min-w-0 flex-1 truncate rounded-input pe-2 text-start text-sm focus-visible:outline-2 focus-visible:outline-focus">{p.title}</button>
     </div>
   );
   const branch = (parent: string | undefined, depth: number): React.ReactNode => (
@@ -64,7 +64,7 @@ export default function KnowledgeBaseTemplate({ hideNav = false }: { hideNav?: b
   return (
     <div className="@container min-h-full bg-paper text-ink">
       <div className="mx-auto grid max-w-7xl @3xl:grid-cols-[16rem_minmax(0,1fr)]">
-        <aside className="hidden border-r border-rule p-4 @3xl:block">
+        <aside className="hidden border-e border-rule p-4 @3xl:block">
           {!hideNav && <p className="mb-4 px-2 font-semibold">Halyard wiki</p>}
           {nav}
         </aside>
@@ -76,7 +76,7 @@ export default function KnowledgeBaseTemplate({ hideNav = false }: { hideNav?: b
                 <SheetContent side="left"><SheetHeader><SheetTitle>Pages</SheetTitle></SheetHeader>{nav}</SheetContent>
               </Sheet>
               <ol aria-label="Where this page is" className="flex min-w-0 items-center gap-2 text-sm text-muted">
-                {trail.map((p, i) => <li key={p.id} className="flex min-w-0 items-center gap-2">{i > 0 && <ChevronRightIcon aria-hidden className="size-3 shrink-0" />}{i < trail.length - 1 ? <button type="button" onClick={() => go(p.id)} className="truncate rounded-sm hover:text-ink focus-visible:outline-2 focus-visible:outline-focus">{p.title}</button> : <span className="truncate text-ink-2">{p.title}</span>}</li>)}
+                {trail.map((p, i) => <li key={p.id} className="flex min-w-0 items-center gap-2">{i > 0 && <ChevronRightIcon aria-hidden className="size-3 shrink-0 rtl:rotate-180" />}{i < trail.length - 1 ? <button type="button" onClick={() => go(p.id)} className="truncate rounded-sm hover:text-ink focus-visible:outline-2 focus-visible:outline-focus">{p.title}</button> : <span className="truncate text-ink-2">{p.title}</span>}</li>)}
               </ol>
             </div>
             {draft === null && <Button size="sm" variant="secondary" onClick={() => setDraft(page.body)}><PenLineIcon /> Edit</Button>}
@@ -93,7 +93,7 @@ export default function KnowledgeBaseTemplate({ hideNav = false }: { hideNav?: b
             {draft === null && kids.length > 0 && (
               <section aria-labelledby="kb-inside" className="grid gap-3 border-t border-rule pt-6">
                 <h2 id="kb-inside" className="font-semibold">Inside this page</h2>
-                <ul className="grid gap-3 @lg:grid-cols-2">{kids.map((k) => <li key={k.id}><button type="button" onClick={() => go(k.id)} className="flex min-h-14 w-full items-center gap-3 rounded-card border border-card-border bg-card px-4 text-left text-sm font-medium shadow-card hover:border-rule-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"><FileTextIcon className="size-4 shrink-0 text-muted" /> {k.title}</button></li>)}</ul>
+                <ul className="grid gap-3 @lg:grid-cols-2">{kids.map((k) => <li key={k.id}><button type="button" onClick={() => go(k.id)} className="flex min-h-14 w-full items-center gap-3 rounded-card border border-card-border bg-card px-4 text-start text-sm font-medium shadow-card hover:border-rule-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"><FileTextIcon className="size-4 shrink-0 text-muted" /> {k.title}</button></li>)}</ul>
               </section>
             )}
           </article>

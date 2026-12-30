@@ -70,6 +70,7 @@ export function Command({ groups, placeholder = "Type a command or search", empt
             if (e.key === "Enter") { e.preventDefault(); choose(activeItem); }
           }}
           placeholder={placeholder}
+          aria-label={placeholder}
           role="combobox"
           aria-expanded
           aria-controls={listId}
@@ -77,7 +78,7 @@ export function Command({ groups, placeholder = "Type a command or search", empt
           className="h-11 flex-1 bg-transparent text-sm outline-none placeholder:text-muted"
         />
       </div>
-      <div id={listId} role="listbox" className="max-h-72 overflow-y-auto p-2">
+      <div id={listId} role="listbox" aria-label="Results" className="max-h-72 overflow-y-auto p-2">
         {filtered.length === 0 && <p className="px-3 py-6 text-center text-sm text-muted">{emptyText}</p>}
         {filtered.map((g, gi) => (
           <div key={gi} role="group" aria-label={g.heading} className="pb-1">

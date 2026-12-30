@@ -84,7 +84,7 @@ export function DropdownMenuItem({
       {...props}
     >
       {children}
-      {shortcut && <span className="ml-auto font-mono text-xs text-muted">{shortcut}</span>}
+      {shortcut && <span className="ms-auto font-mono text-xs text-muted">{shortcut}</span>}
     </Menu.Item>
   );
 }
@@ -95,8 +95,8 @@ export function DropdownMenuCheckboxItem({
   ...props
 }: Omit<React.ComponentProps<typeof Menu.CheckboxItem>, "className"> & { className?: string }) {
   return (
-    <Menu.CheckboxItem className={cn(item, "pl-10", className)} {...props}>
-      <span className="absolute left-2.5 flex size-4 items-center justify-center">
+    <Menu.CheckboxItem className={cn(item, "ps-10", className)} {...props}>
+      <span className="absolute start-2.5 flex size-4 items-center justify-center">
         <Menu.CheckboxItemIndicator>
           <CheckIcon className="!text-accent" />
         </Menu.CheckboxItemIndicator>
@@ -112,8 +112,8 @@ export function DropdownMenuRadioItem({
   ...props
 }: Omit<React.ComponentProps<typeof Menu.RadioItem>, "className" | "value"> & { className?: string; value: string }) {
   return (
-    <Menu.RadioItem className={cn(item, "pl-10", className)} {...props}>
-      <span className="absolute left-2.5 flex size-4 items-center justify-center">
+    <Menu.RadioItem className={cn(item, "ps-10", className)} {...props}>
+      <span className="absolute start-2.5 flex size-4 items-center justify-center">
         <Menu.RadioItemIndicator>
           <span className="block size-1.5 rounded-full bg-accent" />
         </Menu.RadioItemIndicator>
@@ -140,7 +140,7 @@ export function DropdownMenuSubTrigger({
   return (
     <Menu.SubmenuTrigger className={cn(item, "data-[popup-open]:bg-paper-3", className)} {...props}>
       {children}
-      <ChevronRightIcon className="ml-auto" />
+      <ChevronRightIcon className="ms-auto rtl:rotate-180" />
     </Menu.SubmenuTrigger>
   );
 }
@@ -148,7 +148,7 @@ export function DropdownMenuSubTrigger({
 export function DropdownMenuSubContent({ className, ...props }: Omit<React.ComponentProps<typeof Menu.Popup>, "className"> & { className?: string }) {
   return (
     <Menu.Portal>
-      <Menu.Positioner side="right" align="start" sideOffset={4} className="z-[450]">
+      <Menu.Positioner side="inline-end" align="start" sideOffset={4} className="z-[450]">
         <Menu.Popup className={cn(panel, className)} {...props} />
       </Menu.Positioner>
     </Menu.Portal>

@@ -65,7 +65,7 @@ export default function BlogTemplate({ hideNav = false }: { hideNav?: boolean })
     return (
       <div className="@container min-h-full bg-paper text-ink">
         <main className="mx-auto grid max-w-5xl content-start gap-6 p-4 @xl:p-8">
-          <Button variant="ghost" size="sm" onClick={() => setOpenId(null)} className="w-fit"><ArrowLeftIcon /> All posts</Button>
+          <Button variant="ghost" size="sm" onClick={() => setOpenId(null)} className="w-fit"><ArrowLeftIcon className="rtl:rotate-180" /> All posts</Button>
           <div className="grid gap-8 @3xl:grid-cols-[minmax(0,1fr)_200px]">
             <article className="grid max-w-prose content-start gap-6">
               <header className="grid gap-3">
@@ -87,7 +87,7 @@ export default function BlogTemplate({ hideNav = false }: { hideNav?: boolean })
             </article>
             <nav aria-label="On this page" className="order-first grid content-start gap-2 text-sm @3xl:sticky @3xl:top-4 @3xl:order-none @3xl:self-start">
               <p className="font-medium">On this page</p>
-              <ul className="grid gap-2 border-l border-rule pl-3">
+              <ul className="grid gap-2 border-s border-rule ps-3">
                 {open.sections.map((s, i) => <li key={s.heading}><a href={`#${anchor(open.id, i)}`} className="text-muted no-underline hover:text-ink">{s.heading}</a></li>)}
               </ul>
             </nav>
@@ -127,7 +127,7 @@ export default function BlogTemplate({ hideNav = false }: { hideNav?: boolean })
                 <button
                   type="button"
                   onClick={() => setOpenId(p.id)}
-                  className="grid w-full gap-2 rounded-card py-6 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus group"
+                  className="grid w-full gap-2 rounded-card py-6 text-start focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus group"
                 >
                   <span className="flex flex-wrap items-center gap-2 text-sm text-muted">
                     <Badge variant={tone[p.tag]}>{p.tag}</Badge>

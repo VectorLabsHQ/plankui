@@ -81,7 +81,7 @@ export function JsonViewer({ data, defaultDepth = 2, label = "JSON", className }
 
   return (
     <section aria-label={label} className={cn("vx-glass w-full overflow-hidden rounded-card border border-card-border bg-card text-ink shadow-card", className)}>
-      <div className="flex items-center gap-2 border-b border-rule py-2 pl-4 pr-2">
+      <div className="flex items-center gap-2 border-b border-rule py-2 ps-4 pe-2">
         <SearchIcon aria-hidden className="size-4 shrink-0 text-muted" />
         <input
           aria-label={`Search ${label}`}
@@ -94,13 +94,13 @@ export function JsonViewer({ data, defaultDepth = 2, label = "JSON", className }
         <span role="status" className="shrink-0 text-xs tabular-nums text-muted">{q.trim() ? (hits.length ? `${(at % hits.length) + 1} of ${hits.length}` : "No match") : ""}</span>
         <Button type="button" size="sm" variant="ghost" onClick={() => copy("all", JSON.stringify(data, null, 2) ?? "")}>{copied === "all" ? <CheckIcon /> : <CopyIcon />} {copied === "all" ? "Copied" : "Copy all"}</Button>
       </div>
-      <div ref={box} tabIndex={0} role="region" aria-label={`${label}, contents`} className="max-h-96 overflow-auto py-2 font-mono text-xs leading-6 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus">
+      <div ref={box} dir="ltr" tabIndex={0} role="region" aria-label={`${label}, contents`} className="max-h-96 overflow-auto py-2 font-mono text-xs leading-6 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus">
         {rows.map((r) => {
           const array = Array.isArray(r.value);
           if (r.close) return <div key={r.id} className="px-4 text-muted" style={{ paddingLeft: 16 + r.depth * 16 + 20 }}>{array ? "]" : "}"}</div>;
           const open = !!r.size && isOpen(r.id, r.depth);
           return (
-            <div key={r.id} data-now={r.id === now} className={cn("group/row flex items-start pr-2 hover:bg-paper-2", hitIds.has(r.id) && "bg-warning-wash", r.id === now && "shadow-[inset_2px_0_0_var(--warning)]")} style={{ paddingLeft: 16 + r.depth * 16 }}>
+            <div key={r.id} data-now={r.id === now} className={cn("group/row flex items-start pe-2 hover:bg-paper-2", hitIds.has(r.id) && "bg-warning-wash", r.id === now && "shadow-[inset_2px_0_0_var(--warning)]")} style={{ paddingLeft: 16 + r.depth * 16 }}>
               {r.size ? (
                 <button type="button" aria-expanded={open} aria-label={r.path.length ? pathText(r.path) : label} onClick={() => setFlipped((s) => ({ ...s, [r.id]: !open }))} className="grid h-6 w-5 shrink-0 place-items-center rounded-sm text-muted hover:text-ink focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus">
                   <ChevronRightIcon className={cn("size-3 transition-transform duration-[var(--dur-short)]", open && "rotate-90")} />

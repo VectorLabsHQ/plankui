@@ -50,7 +50,7 @@ export default function ServiceMonitoringTemplate({ hideNav = false }: { hideNav
             <ul aria-label="Services in the chart" className="grid gap-3 @lg:grid-cols-2 @4xl:grid-cols-4">
               {services.map((s) => (
                 <li key={s.id}>
-                  <button type="button" aria-pressed={on.includes(s.id)} onClick={() => flip(s.id)} className={cn("grid w-full gap-3 rounded-card border bg-card p-4 text-left shadow-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus", on.includes(s.id) ? "border-accent" : "border-card-border hover:border-rule-2")}>
+                  <button type="button" aria-pressed={on.includes(s.id)} onClick={() => flip(s.id)} className={cn("grid w-full gap-3 rounded-card border bg-card p-4 text-start shadow-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus", on.includes(s.id) ? "border-accent" : "border-card-border hover:border-rule-2")}>
                     <span className="flex items-center justify-between gap-2 text-sm"><span className="font-medium">{s.name}</span><StatusIndicator tone={s.slow ? "warning" : "success"} label={s.slow ? "Slow" : "Up"} /></span>
                     <span className="flex items-end justify-between gap-2"><span className="text-2xl font-semibold tabular-nums tracking-tight">{read(s.base, 12, s.slow).at(-1)} <span className="text-sm font-normal text-muted">ms</span></span><Sparkline aria-label={`${s.name}, answer time`} width={72} height={28} values={read(s.base, 16, s.slow)} color={s.slow ? "var(--warning)" : "var(--accent)"} /></span>
                   </button>

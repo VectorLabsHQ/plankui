@@ -51,7 +51,7 @@ export function CommentThread({ comments, me, onPost, className }: CommentThread
             <div className="grid gap-1">
               <p className="text-sm">
                 <span className="font-medium text-ink">{c.author}</span>
-                <time dateTime={c.dateTime} className="ml-2 text-xs text-muted">{c.time}</time>
+                <time dateTime={c.dateTime} className="ms-2 text-xs text-muted">{c.time}</time>
               </p>
               <div className="text-sm leading-relaxed text-ink-2">{c.body}</div>
             </div>

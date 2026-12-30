@@ -41,7 +41,7 @@ export default function OrderDetailTemplate({ hideNav = false }: { hideNav?: boo
   return (
     <div className="@container min-h-full bg-paper text-ink">
       <div className="mx-auto grid max-w-6xl gap-6 px-4 py-6 @3xl:px-8">
-        {!hideNav && <header><Button asChild variant="ghost" size="sm" className="-ml-3"><a href="#orders"><ArrowLeftIcon /> Orders</a></Button></header>}
+        {!hideNav && <header><Button asChild variant="ghost" size="sm" className="-ms-3"><a href="#orders"><ArrowLeftIcon className="rtl:rotate-180" /> Orders</a></Button></header>}
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="grid gap-1">
             <h1 className="flex flex-wrap items-center gap-3 text-2xl font-semibold tracking-tight">Order 1047 <Badge variant={tones[state]}>{steps[state]}</Badge></h1>
@@ -67,21 +67,21 @@ export default function OrderDetailTemplate({ hideNav = false }: { hideNav?: boo
               <CardHeader><CardTitle>Items</CardTitle></CardHeader>
               <CardContent className="grid gap-4">
                 <Table>
-                  <TableHeader><TableRow><TableHead>Item</TableHead><TableHead className="text-right">Count</TableHead><TableHead className="text-right">Total</TableHead></TableRow></TableHeader>
+                  <TableHeader><TableRow><TableHead>Item</TableHead><TableHead className="text-end">Count</TableHead><TableHead className="text-end">Total</TableHead></TableRow></TableHeader>
                   <TableBody>
                     {lines.map((l) => (
                       <TableRow key={l.id}>
                         <TableCell>{l.name}<span className="block font-normal text-muted">{l.option}</span></TableCell>
-                        <TableCell className="text-right font-normal tabular-nums">{l.count}</TableCell>
-                        <TableCell className="text-right font-normal tabular-nums">{money(l.count * l.price)}</TableCell>
+                        <TableCell className="text-end font-normal tabular-nums">{l.count}</TableCell>
+                        <TableCell className="text-end font-normal tabular-nums">{money(l.count * l.price)}</TableCell>
                       </TableRow>
                     ))}
                   </TableBody>
                 </Table>
-                <dl className="ml-auto grid w-full max-w-64 grid-cols-2 gap-2 px-3 text-sm">
-                  <dt className="text-muted">Items</dt><dd className="text-right tabular-nums">{money(subtotal)}</dd>
-                  <dt className="text-muted">Shipping</dt><dd className="text-right tabular-nums">{money(SHIPPING)}</dd>
-                  <dt className="text-base font-semibold">Total</dt><dd className="text-right text-base font-semibold tabular-nums">{money(total)}</dd>
+                <dl className="ms-auto grid w-full max-w-64 grid-cols-2 gap-2 px-3 text-sm">
+                  <dt className="text-muted">Items</dt><dd className="text-end tabular-nums">{money(subtotal)}</dd>
+                  <dt className="text-muted">Shipping</dt><dd className="text-end tabular-nums">{money(SHIPPING)}</dd>
+                  <dt className="text-base font-semibold">Total</dt><dd className="text-end text-base font-semibold tabular-nums">{money(total)}</dd>
                 </dl>
               </CardContent>
             </Card>

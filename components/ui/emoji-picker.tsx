@@ -98,7 +98,8 @@ export function EmojiPicker({ onPick, groups = emojiGroups, storageKey = "plank-
       const top = Math.min(...other.map((x) => Math.abs(x.getBoundingClientRect().top - from.top)));
       return other.filter((x) => Math.abs(Math.abs(x.getBoundingClientRect().top - from.top) - top) < 4).sort((a, b) => Math.abs(a.getBoundingClientRect().left - from.left) - Math.abs(b.getBoundingClientRect().left - from.left))[0];
     };
-    const to = { ArrowRight: cells[at + 1], ArrowLeft: cells[at - 1], ArrowDown: row(1), ArrowUp: row(-1) ?? document.getElementById(`${id}-q`), Home: cells[0], End: cells.at(-1) }[e.key];
+    const flip = getComputedStyle(cells[at]).direction === "rtl" ? -1 : 1;
+    const to = { ArrowRight: cells[at + flip], ArrowLeft: cells[at - flip], ArrowDown: row(1), ArrowUp: row(-1) ?? document.getElementById(`${id}-q`), Home: cells[0], End: cells.at(-1) }[e.key];
     if (!to) return;
     e.preventDefault();
     to.focus();

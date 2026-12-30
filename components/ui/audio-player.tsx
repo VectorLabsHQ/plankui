@@ -106,6 +106,7 @@ export function AudioPlayer({ src, title, peaks, duration, speeds = [1, 1.25, 1.
           onClick={() => { const a = audio.current!; if (playing) a.pause(); else { a.playbackRate = speed; a.play().catch(() => setFailed(true)); } }}
         />
         <div
+          dir="ltr"
           role="slider"
           tabIndex={failed ? -1 : 0}
           aria-label="Position"

@@ -21,6 +21,9 @@ export interface ComboboxProps {
   emptyText?: string;
   className?: string;
   "aria-label"?: string;
+  id?: string;
+  "aria-describedby"?: string;
+  "aria-invalid"?: React.AriaAttributes["aria-invalid"];
 }
 
 /** A select with a search field, for long option lists. */
@@ -38,9 +41,13 @@ export function Combobox({
   const [inner, setInner] = React.useState(value);
   const [q, setQ] = React.useState("");
   const [active, setActive] = React.useState(0);
+  const listId = React.useId();
   const current = value ?? inner;
   const selected = options.find((o) => o.value === current);
   const list = options.filter((o) => o.label.toLowerCase().includes(q.toLowerCase()));
+
+  // Keep the highlighted option in view while the arrow keys move through a long list.
+  React.useEffect(() => { if (open) document.getElementById(`${listId}-${active}`)?.scrollIntoView({ block: "nearest" }); }, [open, active, listId]);
 
   const pick = (o: ComboboxOption) => {
     setInner(o.value);
@@ -54,7 +61,7 @@ export function Combobox({
       <PopoverPrimitive.Trigger
         role="combobox"
         aria-expanded={open}
-        aria-label={rest["aria-label"]}
+        {...rest}
         className={cn(
           "flex h-9 w-full items-center justify-between gap-2 rounded-input border border-field-border bg-field px-3 text-sm shadow-field vx-glass",
           "hover:field-hover focus-visible:field-focus focus-visible:outline-none",
@@ -68,12 +75,18 @@ export function Combobox({
         <PopoverPrimitive.Content
           align="start"
           sideOffset={6}
+          aria-label={rest["aria-label"] ?? placeholder}
           className={cn(menuPanel, "w-[var(--radix-popover-trigger-width)] min-w-56 p-0")}
         >
           <div className="flex items-center gap-2 border-b border-rule px-3">
             <SearchIcon className="size-4 text-muted" />
             <input
               autoFocus
+              role="combobox"
+              aria-expanded={list.length > 0}
+              aria-controls={list.length ? listId : undefined}
+              aria-activedescendant={list[active] ? `${listId}-${active}` : undefined}
+              aria-autocomplete="list"
               value={q}
               onChange={(e) => { setQ(e.target.value); setActive(0); }}
               onKeyDown={(e) => {
@@ -86,11 +99,12 @@ export function Combobox({
               className="h-10 min-w-0 flex-1 bg-transparent text-sm outline-none focus-visible:outline-none placeholder:text-muted"
             />
           </div>
-          <ul role="listbox" className="max-h-64 overflow-y-auto p-2">
-            {list.length === 0 && <li className="px-3 py-6 text-center text-sm text-muted">{emptyText}</li>}
+          <p role="status" className={list.length ? "sr-only" : "px-3 py-8 text-center text-sm text-muted"}>{list.length ? "" : emptyText}</p>
+          <ul id={listId} role="listbox" aria-label={rest["aria-label"] ?? placeholder} className={cn("max-h-64 overflow-y-auto p-2", !list.length && "hidden")}>
             {list.map((o, i) => (
               <li
                 key={o.value}
+                id={`${listId}-${i}`}
                 role="option"
                 aria-selected={o.value === current}
                 onMouseMove={() => setActive(i)}

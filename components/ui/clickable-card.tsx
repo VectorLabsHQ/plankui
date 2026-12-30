@@ -26,7 +26,7 @@ export type ClickableCardLinkProps =
 
 /** The card's one link or button. Screen readers hear its text, so make that the title and not "Read more". */
 export function ClickableCardLink({ className, ...props }: ClickableCardLinkProps) {
-  const cls = cn("text-left outline-none after:absolute after:inset-0 after:rounded-panel after:content-['']", className);
+  const cls = cn("text-start outline-none after:absolute after:inset-0 after:rounded-panel after:content-['']", className);
   if (props.href !== undefined) return <a data-card-link="" className={cls} {...props} />;
   return <button type="button" data-card-link="" className={cls} {...props} />;
 }

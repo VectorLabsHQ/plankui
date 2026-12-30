@@ -48,9 +48,9 @@ export default function HelpCenterTemplate({ hideNav = false }: { hideNav?: bool
     <ul className="divide-y divide-rule overflow-hidden rounded-card border border-card-border bg-card shadow-card">
       {items.map((a) => (
         <li key={a.id}>
-          <button type="button" onClick={() => go(a.topic, a)} className="flex min-h-14 w-full items-center justify-between gap-4 px-4 py-3 text-left font-medium hover:bg-paper-2 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus">
+          <button type="button" onClick={() => go(a.topic, a)} className="flex min-h-14 w-full items-center justify-between gap-4 px-4 py-3 text-start font-medium hover:bg-paper-2 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus">
             <span className="grid gap-1">{a.title}{words.length > 0 && <span className="text-sm font-normal text-muted">{topics.find((t) => t.id === a.topic)?.name}</span>}</span>
-            <ChevronRightIcon className="size-4 shrink-0 text-muted" />
+            <ChevronRightIcon className="size-4 shrink-0 text-muted rtl:rotate-180" />
           </button>
         </li>
       ))}
@@ -94,8 +94,8 @@ export default function HelpCenterTemplate({ hideNav = false }: { hideNav?: bool
                 <aside aria-labelledby="help-more" className="grid content-start gap-3">
                   <h2 id="help-more" className="text-sm font-semibold">More in {inTopic?.name}</h2>
                   <ul className="grid gap-2 text-sm">
-                    {articles.filter((a) => a.topic === open.topic && a.id !== open.id).map((a) => <li key={a.id}><button type="button" onClick={() => go(a.topic, a)} className="rounded-sm text-left text-ink-2 underline decoration-rule-2 underline-offset-4 hover:decoration-accent focus-visible:outline-2 focus-visible:outline-focus">{a.title}</button></li>)}
-                    <li><Button size="sm" variant="ghost" className="-ml-3" onClick={() => go(open.topic, null)}><ArrowLeftIcon /> All in this topic</Button></li>
+                    {articles.filter((a) => a.topic === open.topic && a.id !== open.id).map((a) => <li key={a.id}><button type="button" onClick={() => go(a.topic, a)} className="rounded-sm text-start text-ink-2 underline decoration-rule-2 underline-offset-4 hover:decoration-accent focus-visible:outline-2 focus-visible:outline-focus">{a.title}</button></li>)}
+                    <li><Button size="sm" variant="ghost" className="-ms-3" onClick={() => go(open.topic, null)}><ArrowLeftIcon className="rtl:rotate-180" /> All in this topic</Button></li>
                   </ul>
                 </aside>
               </div>
@@ -107,7 +107,7 @@ export default function HelpCenterTemplate({ hideNav = false }: { hideNav?: bool
           <>
             <div className="grid justify-items-center gap-6 text-center">
               <h1 ref={heading} tabIndex={-1} className="text-balance text-3xl font-semibold tracking-tight outline-none @3xl:text-4xl">How can we help?</h1>
-              <SearchField size="lg" aria-label="Search help" placeholder="Search, for example “refund”" value={q} onValueChange={setQ} className="w-full max-w-xl text-left" />
+              <SearchField size="lg" aria-label="Search help" placeholder="Search, for example “refund”" value={q} onValueChange={setQ} className="w-full max-w-xl text-start" />
             </div>
             {words.length ? (
               <section aria-label="Results" className="grid gap-4">
@@ -119,7 +119,7 @@ export default function HelpCenterTemplate({ hideNav = false }: { hideNav?: bool
                 <ul className="grid gap-4 @lg:grid-cols-2 @4xl:grid-cols-3">
                   {topics.map(({ id, name, text, icon: Icon }) => (
                     <li key={id}>
-                      <button type="button" onClick={() => go(id, null)} className="grid h-full w-full content-start gap-3 rounded-card border border-card-border bg-card p-6 text-left shadow-card hover:border-rule-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
+                      <button type="button" onClick={() => go(id, null)} className="grid h-full w-full content-start gap-3 rounded-card border border-card-border bg-card p-6 text-start shadow-card hover:border-rule-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
                         <Icon className="size-6 text-accent" />
                         <span className="grid gap-1"><span className="font-semibold">{name}</span><span className="text-sm text-muted">{text}</span></span>
                         <span className="text-sm tabular-nums text-muted">{articles.filter((a) => a.topic === id).length === 1 ? "1 article" : `${articles.filter((a) => a.topic === id).length} articles`}</span>

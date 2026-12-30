@@ -64,7 +64,7 @@ export default function PortfolioPageTemplate({ hideNav = false }: { hideNav?: b
 
           <section id="portfolio-contact" aria-labelledby="portfolio-contact-h" className="grid justify-items-start gap-4 border-t border-rule py-16">
             <h2 id="portfolio-contact-h" className="text-balance font-display text-3xl font-semibold tracking-tight @3xl:text-5xl">Two projects open from February</h2>
-            <div className="flex flex-wrap items-center gap-3"><Button asChild size="lg"><a href={`mailto:${EMAIL}`}>Write to me<ArrowRightIcon /></a></Button><span className="flex items-center gap-2 text-muted">{EMAIL}<CopyButton value={EMAIL} /></span></div>
+            <div className="flex flex-wrap items-center gap-3"><Button asChild size="lg"><a href={`mailto:${EMAIL}`}>Write to me<ArrowRightIcon className="rtl:rotate-180" /></a></Button><span className="flex items-center gap-2 text-muted">{EMAIL}<CopyButton value={EMAIL} /></span></div>
           </section>
         </main>
       </div>

@@ -40,7 +40,7 @@ export function Thumbnail({ src, alt, size = "md", progress, error, selected, on
       <div className={cn("relative", sizes[size])}>
         {onSelect ? <button type="button" aria-pressed={!!selected} onClick={onSelect} className={cn(frame, "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus")}>{face}</button> : <div className={frame}>{face}</div>}
         {onRemove && (
-          <button type="button" aria-label={`Remove ${alt}`} onClick={onRemove} className="absolute -right-2 -top-2 grid size-6 place-items-center rounded-full border border-pop-border bg-pop text-ink shadow-key hover:bg-paper-2 focus-visible:outline-2 focus-visible:outline-focus">
+          <button type="button" aria-label={`Remove ${alt}`} onClick={onRemove} className="absolute -end-2 -top-2 grid size-6 place-items-center rounded-full border border-pop-border bg-pop text-ink shadow-key hover:bg-paper-2 focus-visible:outline-2 focus-visible:outline-focus">
             <XIcon aria-hidden className="size-3.5" />
           </button>
         )}

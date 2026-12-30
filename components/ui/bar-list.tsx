@@ -43,7 +43,7 @@ export function BarList({ items, sorted = true, limit, format = (n) => n.toLocal
             <>
               <span
                 aria-hidden
-                className="vx-grow-x absolute inset-y-0 left-0 rounded-sm bg-accent/28 group-hover:bg-accent/38 dark:bg-accent/45 dark:group-hover:bg-accent/55"
+                className="vx-grow-x absolute inset-y-0 start-0 rounded-sm bg-accent/28 group-hover:bg-accent/38 dark:bg-accent/45 dark:group-hover:bg-accent/55"
                 style={{ width: `${(item.value / max) * 100}%`, animationDelay: `${i * 40}ms` }}
               />
               <span className="relative flex min-w-0 items-center gap-2 [&_svg]:size-4 [&_svg]:text-muted">

@@ -58,7 +58,7 @@ export const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputPro
                   <span key={i} className={cn("h-1.5 rounded-full transition-[background-color] duration-[var(--dur-short)]", score >= i ? tone[score] : "bg-paper-3")} />
                 ))}
               </div>
-              {v && <span className="w-16 text-right text-xs text-muted">{levels[score]}</span>}
+              {v && <span className="w-16 text-end text-xs text-muted">{levels[score]}</span>}
             </div>
             <ul className="grid grid-cols-2 gap-x-3 gap-y-1 text-xs">
               {rules.map((r) => {

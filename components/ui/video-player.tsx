@@ -98,7 +98,7 @@ export function VideoPlayer({ src, title, poster, captions = [], chapters = [], 
             <button type="button" tabIndex={-1} aria-hidden onClick={toggle} className="absolute left-1/2 top-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-black/60 hover:bg-black/75"><PlayIcon className="size-7" /></button>
           )}
           <div className={cn("absolute inset-x-0 bottom-0 grid grid-cols-1 gap-1 bg-[linear-gradient(to_top,rgb(0_0_0/0.8),transparent)] px-3 pb-2 pt-8 transition-opacity duration-200 focus-within:opacity-100", hidden && "opacity-0")}>{/* taste-skill-ignore: the shade that keeps the controls readable on any video */}
-            <div className="relative flex h-6 items-center">
+            <div dir="ltr" className="relative flex h-6 items-center">
               <span aria-hidden className="absolute inset-x-0 h-1 overflow-hidden rounded-full bg-white/25">
                 <span className="absolute inset-y-0 left-0 bg-white/30" style={{ width: `${length ? (loaded / length) * 100 : 0}%` }} />
                 <span className="absolute inset-y-0 left-0 bg-white" style={{ width: `${length ? (at / length) * 100 : 0}%` }} />
@@ -114,7 +114,7 @@ export function VideoPlayer({ src, title, poster, captions = [], chapters = [], 
             <div className="flex items-center gap-1">
               <button type="button" className={key} aria-label={playing ? "Pause" : "Play"} onClick={toggle}>{playing ? <PauseIcon /> : <PlayIcon />}</button>
               <button type="button" className={key} aria-label={muted ? "Turn sound on" : "Mute"} onClick={mute}>{muted ? <VolumeOffIcon /> : <VolumeIcon />}</button>
-              <span className="min-w-0 flex-1 truncate px-1 text-xs tabular-nums">{clock(at)} / {clock(length)}{now && <span className="ml-3 text-white/80">{now.title}</span>}</span>
+              <span className="min-w-0 flex-1 truncate px-1 text-xs tabular-nums">{clock(at)} / {clock(length)}{now && <span className="ms-3 text-white/80">{now.title}</span>}</span>
               {captions.length > 0 && <button type="button" className={cn(key, subs && "bg-white/20")} aria-label="Captions" aria-pressed={subs} onClick={() => setSubs(!subs)}><CaptionsIcon /></button>}
               {speeds.length > 1 && <button type="button" className={cn(key, "w-auto min-w-9 px-2 text-xs font-medium tabular-nums")} aria-label={`Speed, ${speed} times`} onClick={faster}>{speed}×</button>}
               <button type="button" className={key} aria-label={full ? "Leave full screen" : "Full screen"} onClick={screen}>{full ? <MinimizeIcon /> : <MaximizeIcon />}</button>

@@ -49,7 +49,7 @@ export function MoneyInput({ value, defaultValue = null, onValueChange, currency
 
   return (
     <div className={cn("relative flex items-center", className)}>
-      <span aria-hidden className={cn("pointer-events-none absolute z-[1] text-sm text-muted", parts.after ? "right-3" : "left-3")}>{parts.symbol}</span>
+      <span aria-hidden className={cn("pointer-events-none absolute z-[1] text-sm text-muted", parts.after ? "end-3" : "start-3")}>{parts.symbol}</span>
       <input
         {...props}
         type="text"
@@ -58,7 +58,7 @@ export function MoneyInput({ value, defaultValue = null, onValueChange, currency
         value={draft ?? show(amount)}
         onChange={(e) => type(e.target.value)}
         onBlur={(e) => { setDraft(null); onBlur?.(e); }}
-        className={cn(fieldBase, "h-9 px-3 tabular-nums", parts.after ? "pr-10" : parts.symbol.length > 1 ? "pl-12" : "pl-8")}
+        className={cn(fieldBase, "h-9 px-3 tabular-nums", parts.after ? "pe-10" : parts.symbol.length > 1 ? "ps-12" : "ps-8")}
       />
     </div>
   );

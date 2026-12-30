@@ -137,7 +137,7 @@ export const Autocomplete = React.forwardRef<HTMLInputElement, AutocompleteProps
         <div
           ref={list}
           popover="manual"
-          className={cn(menuPanel, "fixed right-auto m-0 min-w-0 overflow-y-auto")}
+          className={cn(menuPanel, "fixed end-auto m-0 min-w-0 overflow-y-auto")}
           // Keep the caret in the field.
           onMouseDown={(e) => e.preventDefault()}
         >

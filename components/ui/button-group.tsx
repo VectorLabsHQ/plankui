@@ -10,7 +10,7 @@ export function ButtonGroup({ className, ...props }: React.HTMLAttributes<HTMLDi
     <div
       role="group"
       className={cn(
-        "inline-flex items-stretch [&>*]:rounded-none [&>*:first-child]:rounded-l-input [&>*:last-child]:rounded-r-input [&>*:not(:first-child)]:-ml-px [&>*]:shadow-none [&>*:focus-visible]:z-10 [&>*:hover]:z-10",
+        "inline-flex items-stretch [&>*]:rounded-none [&>*:first-child]:rounded-s-input [&>*:last-child]:rounded-e-input [&>*:not(:first-child)]:-ms-px [&>*]:shadow-none [&>*:focus-visible]:z-10 [&>*:hover]:z-10",
         className,
       )}
       {...props}

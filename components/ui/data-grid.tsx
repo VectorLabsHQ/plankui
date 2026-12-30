@@ -129,8 +129,8 @@ export function DataGrid<T extends { id: string | number }>({ rows, columns, lab
   const lead = renderDetail ? EXPANDER : 0;
   const template = [renderDetail && `${EXPANDER}px`, ...shown.map((c, i) => (i === shown.length - 1 ? `minmax(${widthOf(c)}px, 1fr)` : `${widthOf(c)}px`))].filter(Boolean).join(" ");
   const pinnedCount = shown.filter(isPinned).length;
-  const place = (i: number): React.CSSProperties | undefined => (i < pinnedCount ? { left: lead + shown.slice(0, i).reduce((n, c) => n + widthOf(c), 0) } : undefined);
-  const pinClass = (i: number) => (i < pinnedCount ? cn("sticky z-10", solid, i === pinnedCount - 1 && "border-r border-rule") : "");
+  const place = (i: number): React.CSSProperties | undefined => (i < pinnedCount ? { insetInlineStart: lead + shown.slice(0, i).reduce((n, c) => n + widthOf(c), 0) } : undefined);
+  const pinClass = (i: number) => (i < pinnedCount ? cn("sticky z-10", solid, i === pinnedCount - 1 && "border-e border-rule") : "");
 
   const flip = (set: React.Dispatch<React.SetStateAction<Set<string>>>, key: string) =>
     set((s) => { const n = new Set(s); if (n.has(key)) n.delete(key); else n.add(key); return n; });
@@ -150,8 +150,9 @@ export function DataGrid<T extends { id: string | number }>({ rows, columns, lab
     e.preventDefault();
     const el = e.currentTarget;
     const from = e.clientX, start = el.parentElement!.offsetWidth;
+    const flip = getComputedStyle(el).direction === "rtl" ? -1 : 1;
     el.setPointerCapture(e.pointerId);
-    const onMove = (ev: PointerEvent) => resize(c, start + ev.clientX - from);
+    const onMove = (ev: PointerEvent) => resize(c, start + (ev.clientX - from) * flip);
     const stop = () => { el.removeEventListener("pointermove", onMove); el.removeEventListener("pointerup", stop); el.removeEventListener("pointercancel", stop); };
     el.addEventListener("pointermove", onMove);
     el.addEventListener("pointerup", stop);
@@ -194,7 +195,7 @@ export function DataGrid<T extends { id: string | number }>({ rows, columns, lab
         <div className="min-w-fit">
           <div role="rowgroup" className="sticky top-0 z-20">
             <div role="row" aria-rowindex={1} className={cn("grid h-11 border-b border-rule", solid)} style={{ gridTemplateColumns: template, ...tint }}>
-              {renderDetail && <div role="columnheader" className={cn("sticky left-0 z-10", solid)}><span className="sr-only">Details</span></div>}
+              {renderDetail && <div role="columnheader" className={cn("sticky start-0 z-10", solid)}><span className="sr-only">Details</span></div>}
               {shown.map((c, i) => {
                 const dir = sort?.key === c.key ? sort.dir : false;
                 return (
@@ -203,7 +204,7 @@ export function DataGrid<T extends { id: string | number }>({ rows, columns, lab
                     role="columnheader"
                     aria-colindex={i + 1 + (renderDetail ? 1 : 0)}
                     aria-sort={c.sortable ? ariaSort(dir) : undefined}
-                    className={cn("group/head relative flex min-w-0 items-center gap-1 pl-3 pr-2 font-medium text-muted", pinClass(i))}
+                    className={cn("group/head relative flex min-w-0 items-center gap-1 ps-3 pe-2 font-medium text-muted", pinClass(i))}
                     style={place(i)}
                   >
                     <span className={cn("flex min-w-0 flex-1 items-center gap-1", c.align === "right" && "justify-end")}>
@@ -225,8 +226,8 @@ export function DataGrid<T extends { id: string | number }>({ rows, columns, lab
                             <DropdownMenuSeparator />
                           </>
                         )}
-                        <DropdownMenuItem disabled={!canMove(i, -1)} onSelect={() => move(c, -1)}><ArrowLeftIcon /> Move left</DropdownMenuItem>
-                        <DropdownMenuItem disabled={!canMove(i, 1)} onSelect={() => move(c, 1)}><ArrowRightIcon /> Move right</DropdownMenuItem>
+                        <DropdownMenuItem disabled={!canMove(i, -1)} onSelect={() => move(c, -1)}><ArrowLeftIcon className="rtl:rotate-180" /> Move earlier</DropdownMenuItem>
+                        <DropdownMenuItem disabled={!canMove(i, 1)} onSelect={() => move(c, 1)}><ArrowRightIcon className="rtl:rotate-180" /> Move later</DropdownMenuItem>
                         <DropdownMenuItem onSelect={() => setPins((p) => ({ ...p, [c.key]: !isPinned(c) }))}>{isPinned(c) ? <><PinOffIcon /> Unpin</> : <><PinIcon /> Pin to the left</>}</DropdownMenuItem>
                         <DropdownMenuItem disabled={c.hideable === false || shown.length === 1} onSelect={() => flip(setHidden, c.key)}><EyeOffIcon /> Hide</DropdownMenuItem>
                       </DropdownMenuContent>
@@ -245,9 +246,9 @@ export function DataGrid<T extends { id: string | number }>({ rows, columns, lab
                         const step = e.shiftKey ? 48 : 8;
                         if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
                         e.preventDefault();
-                        resize(c, widthOf(c) + (e.key === "ArrowRight" ? step : -step));
+                        resize(c, widthOf(c) + ((e.key === "ArrowRight") === (getComputedStyle(e.currentTarget).direction !== "rtl") ? step : -step));
                       }}
-                      className="absolute inset-y-0 right-0 flex w-2 cursor-col-resize touch-none justify-end py-3 outline-none after:w-px after:bg-rule-2 after:content-[''] hover:py-0 hover:after:w-0.5 hover:after:bg-accent focus-visible:py-0 focus-visible:after:w-0.5 focus-visible:after:bg-accent"
+                      className="absolute inset-y-0 end-0 flex w-2 cursor-col-resize touch-none justify-end py-3 outline-none after:w-px after:bg-rule-2 after:content-[''] hover:py-0 hover:after:w-0.5 hover:after:bg-accent focus-visible:py-0 focus-visible:after:w-0.5 focus-visible:after:bg-accent"
                     />
                   </div>
                 );
@@ -264,9 +265,9 @@ export function DataGrid<T extends { id: string | number }>({ rows, columns, lab
                 const open = !closed.has(l.name);
                 return (
                   <div key={l.id} role="row" aria-rowindex={i + 2} className={cn("absolute inset-x-0 border-b border-rule", solid)} style={{ ...style, ...tint }}>
-                    <div role="cell" aria-colspan={shown.length + (renderDetail ? 1 : 0)} className="sticky left-0 flex h-full w-fit items-center px-2">
+                    <div role="cell" aria-colspan={shown.length + (renderDetail ? 1 : 0)} className="sticky start-0 flex h-full w-fit items-center px-2">
                       <button type="button" aria-expanded={open} onClick={() => flip(setClosed, l.name)} className="flex h-8 items-center gap-2 rounded-sm px-2 font-semibold hover:bg-paper-3 focus-visible:outline-2 focus-visible:outline-focus">
-                        <ChevronRightIcon aria-hidden className={cn("size-4 text-muted transition-transform duration-[var(--dur-micro)]", open && "rotate-90")} />
+                        <ChevronRightIcon aria-hidden className={cn("rtl:-scale-x-100 size-4 text-muted transition-transform duration-[var(--dur-micro)]", open && "rotate-90 rtl:-rotate-90")} />
                         {l.name || "None"}
                         <span className="font-normal tabular-nums text-muted">{l.count.toLocaleString()}</span>
                       </button>
@@ -277,7 +278,7 @@ export function DataGrid<T extends { id: string | number }>({ rows, columns, lab
               if (l.kind === "detail") {
                 return (
                   <div key={l.id} role="row" aria-rowindex={i + 2} className="absolute inset-x-0 overflow-auto border-b border-rule bg-paper-2" style={style}>
-                    <div role="cell" aria-colspan={shown.length + 1} className="sticky left-0 w-fit max-w-full p-4">{renderDetail!(l.row)}</div>
+                    <div role="cell" aria-colspan={shown.length + 1} className="sticky start-0 w-fit max-w-full p-4">{renderDetail!(l.row)}</div>
                   </div>
                 );
               }
@@ -291,9 +292,9 @@ export function DataGrid<T extends { id: string | number }>({ rows, columns, lab
                   style={{ ...style, gridTemplateColumns: template }}
                 >
                   {renderDetail && (
-                    <div role="cell" className={cn("sticky left-0 z-10 grid place-items-center", solid)}>
+                    <div role="cell" className={cn("sticky start-0 z-10 grid place-items-center", solid)}>
                       <button type="button" aria-expanded={open} aria-label="Details" onClick={() => flip(setOpened, l.id)} className="grid size-8 place-items-center rounded-sm text-muted hover:bg-paper-3 hover:text-ink focus-visible:outline-2 focus-visible:outline-focus">
-                        <ChevronRightIcon className={cn("size-4 transition-transform duration-[var(--dur-micro)]", open && "rotate-90")} />
+                        <ChevronRightIcon className={cn("rtl:-scale-x-100 size-4 transition-transform duration-[var(--dur-micro)]", open && "rotate-90 rtl:-rotate-90")} />
                       </button>
                     </div>
                   )}

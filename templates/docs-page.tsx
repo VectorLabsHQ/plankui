@@ -78,7 +78,7 @@ export default function DocsPageTemplate({ hideNav = false }: { hideNav?: boolea
                     onClick={() => go(p.id)}
                     aria-current={p.id === current ? "page" : undefined}
                     className={cn(
-                      "w-full rounded-input px-2 py-2 text-left text-sm text-muted hover:bg-paper-2 hover:text-ink focus-visible:outline-2 focus-visible:outline-focus",
+                      "w-full rounded-input px-2 py-2 text-start text-sm text-muted hover:bg-paper-2 hover:text-ink focus-visible:outline-2 focus-visible:outline-focus",
                       "aria-[current=page]:bg-accent-wash aria-[current=page]:font-medium aria-[current=page]:text-accent-wash-ink",
                     )}
                   >
@@ -122,17 +122,17 @@ export default function DocsPageTemplate({ hideNav = false }: { hideNav?: boolea
             ))}
             <nav aria-label="Previous and next" className="grid gap-3 border-t border-rule pt-6 @lg:grid-cols-2">
               {prev ? (
-                <Button variant="outline" onClick={() => setCurrent(prev.id)} className="h-auto justify-start py-3"><ArrowLeftIcon /> <span className="grid text-left"><span className="text-xs text-muted">Previous</span>{prev.title}</span></Button>
+                <Button variant="outline" onClick={() => setCurrent(prev.id)} className="h-auto justify-start py-3"><ArrowLeftIcon className="rtl:rotate-180" /> <span className="grid text-start"><span className="text-xs text-muted">Previous</span>{prev.title}</span></Button>
               ) : <span />}
               {next && (
-                <Button variant="outline" onClick={() => setCurrent(next.id)} className="h-auto justify-end py-3 @lg:col-start-2"><span className="grid text-right"><span className="text-xs text-muted">Next</span>{next.title}</span> <ArrowRightIcon /></Button>
+                <Button variant="outline" onClick={() => setCurrent(next.id)} className="h-auto justify-end py-3 @lg:col-start-2"><span className="grid text-end"><span className="text-xs text-muted">Next</span>{next.title}</span> <ArrowRightIcon className="rtl:rotate-180" /></Button>
               )}
             </nav>
           </article>
 
           <nav aria-label="On this page" className="hidden content-start gap-2 self-start text-sm @6xl:sticky @6xl:top-4 @6xl:grid">
             <p className="font-medium">On this page</p>
-            <ul className="grid gap-2 border-l border-rule pl-3">
+            <ul className="grid gap-2 border-s border-rule ps-3">
               {page.parts.map((p, i) => <li key={p.heading}><a href={`#${anchor(page.id, i)}`} className="text-muted no-underline hover:text-ink">{p.heading}</a></li>)}
             </ul>
           </nav>

@@ -31,15 +31,15 @@ export function ContextMenuItem({
   return (
     <Menu.Item className={cn(item, destructive && "text-danger-wash-ink data-[highlighted]:bg-danger-wash [&_svg]:text-danger-wash-ink", className)} {...props}>
       {children}
-      {shortcut && <span className="ml-auto font-mono text-xs text-muted">{shortcut}</span>}
+      {shortcut && <span className="ms-auto font-mono text-xs text-muted">{shortcut}</span>}
     </Menu.Item>
   );
 }
 
 export function ContextMenuCheckboxItem({ className, children, ...props }: React.ComponentProps<typeof Menu.CheckboxItem>) {
   return (
-    <Menu.CheckboxItem className={cn(item, "pl-10", className)} {...props}>
-      <span className="absolute left-2.5 flex size-4 items-center justify-center">
+    <Menu.CheckboxItem className={cn(item, "ps-10", className)} {...props}>
+      <span className="absolute start-2.5 flex size-4 items-center justify-center">
         <Menu.ItemIndicator><CheckIcon className="!text-accent" /></Menu.ItemIndicator>
       </span>
       {children}
@@ -59,7 +59,7 @@ export function ContextMenuSubTrigger({ className, children, ...props }: React.C
   return (
     <Menu.SubTrigger className={cn(item, "data-[state=open]:bg-paper-3", className)} {...props}>
       {children}
-      <ChevronRightIcon className="ml-auto" />
+      <ChevronRightIcon className="ms-auto rtl:rotate-180" />
     </Menu.SubTrigger>
   );
 }

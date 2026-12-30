@@ -29,16 +29,16 @@ export function CodeBlock({ code, filename, lineNumbers, highlightLines = [], sy
   const marked = new Set(highlightLines);
   return (
     <div {...props} className={cn("code-block vx-glass relative min-w-0 overflow-hidden rounded-card border border-card-border bg-card text-ink shadow-card", className)}>
-      <div className="flex h-10 items-center justify-between gap-2 bg-paper-2 pl-4 pr-2">
+      <div className="flex h-10 items-center justify-between gap-2 bg-paper-2 ps-4 pe-2">
         <span className="truncate font-mono text-xs text-muted">{filename ?? "Code"}</span>{/* taste-skill-ignore: a file name is literal code */}
         <CopyButton value={code} variant="ghost" aria-label={`Copy ${filename ?? "code"}`} />
       </div>
-      <pre className="overflow-x-auto py-3 font-mono text-sm leading-6">
+      <pre dir="ltr" className="overflow-x-auto py-3 font-mono text-sm leading-6">
         <code className="grid min-w-max">
           {lines.map((html, i) => (
-            <span key={i} className={cn("flex pr-4", marked.has(i + 1) ? "bg-accent-wash/70" : "")}>
-              {lineNumbers && <span aria-hidden className={cn("w-10 shrink-0 select-none pr-3 text-right", marked.has(i + 1) ? "text-accent-wash-ink" : "text-muted")}>{i + 1}</span>}
-              <span className={lineNumbers ? "" : "pl-4"} dangerouslySetInnerHTML={{ __html: html || " " }} />
+            <span key={i} className={cn("flex pe-4", marked.has(i + 1) ? "bg-accent-wash/70" : "")}>
+              {lineNumbers && <span aria-hidden className={cn("w-10 shrink-0 select-none pe-3 text-end", marked.has(i + 1) ? "text-accent-wash-ink" : "text-muted")}>{i + 1}</span>}
+              <span className={lineNumbers ? "" : "ps-4"} dangerouslySetInnerHTML={{ __html: html || " " }} />
             </span>
           ))}
         </code>

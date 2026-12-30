@@ -59,7 +59,7 @@ export function InlineEdit({ value, onSave, label, validate, placeholder = "Add 
         ref={read}
         type="button"
         onClick={() => setDraft(value)}
-        className={cn("group inline-flex min-h-9 max-w-full items-center gap-2 rounded-input px-3 text-left text-sm text-ink hover:bg-paper-3 focus-visible:outline-2 focus-visible:outline-focus", className)}
+        className={cn("group inline-flex min-h-9 max-w-full items-center gap-2 rounded-input px-3 text-start text-sm text-ink hover:bg-paper-3 focus-visible:outline-2 focus-visible:outline-focus", className)}
       >
         <span className={cn("min-w-0 truncate", !value && "text-muted")}>{value || placeholder}</span>
         <PencilIcon aria-hidden className="size-4 shrink-0 text-muted opacity-60 group-hover:opacity-100" />

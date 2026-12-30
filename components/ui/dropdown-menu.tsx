@@ -34,15 +34,15 @@ export function DropdownMenuItem({
       {...props}
     >
       {children}
-      {shortcut && <span className="ml-auto font-mono text-xs text-muted">{shortcut}</span>}
+      {shortcut && <span className="ms-auto font-mono text-xs text-muted">{shortcut}</span>}
     </Menu.Item>
   );
 }
 
 export function DropdownMenuCheckboxItem({ className, children, ...props }: React.ComponentProps<typeof Menu.CheckboxItem>) {
   return (
-    <Menu.CheckboxItem className={cn(item, "pl-10", className)} {...props}>
-      <span className="absolute left-2.5 flex size-4 items-center justify-center">
+    <Menu.CheckboxItem className={cn(item, "ps-10", className)} {...props}>
+      <span className="absolute start-2.5 flex size-4 items-center justify-center">
         <Menu.ItemIndicator>
           <CheckIcon className="!text-accent" />
         </Menu.ItemIndicator>
@@ -54,8 +54,8 @@ export function DropdownMenuCheckboxItem({ className, children, ...props }: Reac
 
 export function DropdownMenuRadioItem({ className, children, ...props }: React.ComponentProps<typeof Menu.RadioItem>) {
   return (
-    <Menu.RadioItem className={cn(item, "pl-10", className)} {...props}>
-      <span className="absolute left-2.5 flex size-4 items-center justify-center">
+    <Menu.RadioItem className={cn(item, "ps-10", className)} {...props}>
+      <span className="absolute start-2.5 flex size-4 items-center justify-center">
         <Menu.ItemIndicator>
           <span className="block size-1.5 rounded-full bg-accent" />
         </Menu.ItemIndicator>
@@ -77,7 +77,7 @@ export function DropdownMenuSubTrigger({ className, children, ...props }: React.
   return (
     <Menu.SubTrigger className={cn(item, "data-[state=open]:bg-paper-3", className)} {...props}>
       {children}
-      <ChevronRightIcon className="ml-auto" />
+      <ChevronRightIcon className="ms-auto rtl:rotate-180" />
     </Menu.SubTrigger>
   );
 }

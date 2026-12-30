@@ -29,10 +29,10 @@ const start: Block[] = [
 ];
 
 function View({ block: b }: { block: Block }) {
-  const side = b.align === "center" ? "text-center" : "text-left";
+  const side = b.align === "center" ? "text-center" : "text-start";
   if (b.kind === "Heading") return <h2 className={cn("text-balance font-display text-3xl font-semibold tracking-tight", side)}>{b.text}</h2>;
   if (b.kind === "Text") return <p className={cn("whitespace-pre-wrap text-ink-2", side)}>{b.text}</p>;
-  if (b.kind === "Quote") return <blockquote className={cn("text-lg font-medium", side, b.align === "left" && "border-l-2 border-accent pl-4")}>{b.text}</blockquote>;
+  if (b.kind === "Quote") return <blockquote className={cn("text-lg font-medium", side, b.align === "left" && "border-s-2 border-accent ps-4")}>{b.text}</blockquote>;
   if (b.kind === "Divider") return <hr className="my-2 border-rule-2" />;
   if (b.kind === "Button") return <p className={side}><span className="inline-flex h-10 items-center rounded-input bg-accent px-4 text-sm font-medium text-accent-ink">{b.text}</span></p>;
   // Drawn, so the template needs no files. Show the uploaded picture here.
@@ -103,7 +103,7 @@ export default function PageEditorTemplate({ hideNav = false }: { hideNav?: bool
               ))}
             </div>
           </section>
-          <aside aria-label="Editing" className="border-rule p-4 @max-3xl:row-start-1 @max-3xl:border-b @3xl:border-l">
+          <aside aria-label="Editing" className="border-rule p-4 @max-3xl:row-start-1 @max-3xl:border-b @3xl:border-s">
             <Tabs value={tab} onValueChange={setTab}>
               <TabsList className="w-full"><TabsTrigger value="blocks" className="flex-1">Blocks</TabsTrigger><TabsTrigger value="edit" className="flex-1">Properties</TabsTrigger></TabsList>
               <TabsContent value="blocks">

@@ -73,7 +73,7 @@ export default function IncidentConsoleTemplate({ hideNav = false }: { hideNav?:
                   <ul className="overflow-hidden rounded-card border border-card-border bg-card shadow-card">
                     {group.map((i) => (
                       <li key={i.id} className="border-b border-rule last:border-0">
-                        <button type="button" aria-current={i.id === at || undefined} onClick={() => open(i.id)} className={cn("flex w-full items-center gap-3 p-3 text-left hover:bg-paper-3 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus", i.id === at && "@4xl:bg-accent-wash")}>
+                        <button type="button" aria-current={i.id === at || undefined} onClick={() => open(i.id)} className={cn("flex w-full items-center gap-3 p-3 text-start hover:bg-paper-3 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus", i.id === at && "@4xl:bg-accent-wash")}>
                           <span className="grid min-w-0 flex-1 gap-1"><span className="truncate font-medium">{i.title}</span><span className="flex gap-3 text-sm text-muted"><span>{i.id}</span><span>{i.service}</span><span>{i.started}</span></span></span>
                           <Badge variant={tone[i.level]}>{i.level}</Badge>
                         </button>
@@ -85,7 +85,7 @@ export default function IncidentConsoleTemplate({ hideNav = false }: { hideNav?:
             })}
           </section>
           <section aria-labelledby={`${id}-title`} className={cn("grid min-w-0 content-start gap-6 self-start @4xl:sticky @4xl:top-6 @4xl:rounded-panel @4xl:border @4xl:border-card-border @4xl:bg-card @4xl:p-6 @4xl:shadow-card", !reading && "@max-4xl:hidden")}>
-            <Button variant="ghost" size="sm" className="-ml-3 justify-self-start @4xl:hidden" onClick={() => setReading(false)}><ArrowLeftIcon /> Incidents</Button>
+            <Button variant="ghost" size="sm" className="-ms-3 justify-self-start @4xl:hidden" onClick={() => setReading(false)}><ArrowLeftIcon className="rtl:rotate-180" /> Incidents</Button>
             <div className="grid gap-3">
               <div className="flex flex-wrap gap-2"><Badge variant={tone[one.level]}>{one.level}</Badge><Badge variant={one.state === "Resolved" ? "success" : "neutral"}>{one.state}</Badge></div>
               <h2 id={`${id}-title`} ref={pane} tabIndex={-1} className="text-xl font-semibold tracking-tight outline-none">{one.title}</h2>

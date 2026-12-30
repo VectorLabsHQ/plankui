@@ -97,13 +97,13 @@ export function Calendar(props: CalendarProps) {
     <div className={cn("w-[280px] select-none", className)}>
       <div className="mb-3 flex items-center justify-between">
         <button type="button" onClick={() => shift(-1)} aria-label="Previous month" className="grid size-8 place-items-center rounded-input text-ink-2 hover:bg-paper-3 focus-visible:outline-2 focus-visible:outline-focus">
-          <ChevronLeftIcon className="size-4" />
+          <ChevronLeftIcon className="size-4 rtl:rotate-180" />
         </button>
         <p id={title} className="text-sm font-semibold" aria-live="polite">
           {month.toLocaleDateString(undefined, { month: "long", year: "numeric" })}
         </p>
         <button type="button" onClick={() => shift(1)} aria-label="Next month" className="grid size-8 place-items-center rounded-input text-ink-2 hover:bg-paper-3 focus-visible:outline-2 focus-visible:outline-focus">
-          <ChevronRightIcon className="size-4" />
+          <ChevronRightIcon className="size-4 rtl:rotate-180" />
         </button>
       </div>
       <div ref={grid} role="grid" aria-labelledby={title} className="grid gap-y-1" onMouseLeave={() => setHover(null)}>
@@ -126,8 +126,8 @@ export function Calendar(props: CalendarProps) {
               className={cn(
                 "relative",
                 band && "bg-accent-wash",
-                band && isStart(d) && "rounded-l-input",
-                band && isEnd(d) && "rounded-r-input",
+                band && isStart(d) && "rounded-s-input",
+                band && isEnd(d) && "rounded-e-input",
               )}
             >
               <button
@@ -139,7 +139,8 @@ export function Calendar(props: CalendarProps) {
                 onClick={() => { pick(d); setFocus(d); }}
                 onMouseEnter={() => isRange && setHover(d)}
                 onKeyDown={(e) => {
-                  const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
+                  const flip = getComputedStyle(e.currentTarget).direction === "rtl" ? -1 : 1;
+                  const step = { ArrowLeft: -flip, ArrowRight: flip, ArrowUp: -7, ArrowDown: 7 }[e.key];
                   if (step) { e.preventDefault(); move(new Date(d.getFullYear(), d.getMonth(), d.getDate() + step)); }
                   if (e.key === "PageUp") { e.preventDefault(); move(new Date(d.getFullYear(), d.getMonth() - 1, d.getDate())); }
                   if (e.key === "PageDown") { e.preventDefault(); move(new Date(d.getFullYear(), d.getMonth() + 1, d.getDate())); }

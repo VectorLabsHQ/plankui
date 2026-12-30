@@ -55,7 +55,7 @@ export function HoldButton({ onConfirm, duration = 1200, doneLabel = "Done", ton
       {/* The fill grows with the hold and falls back quickly when let go. */}
       <span
         aria-hidden
-        className={cn("absolute inset-0 origin-left opacity-24 transition-transform ease-linear", tone === "danger" ? "bg-danger" : "bg-accent")}
+        className={cn("absolute inset-0 origin-left rtl:origin-right opacity-24 transition-transform ease-linear", tone === "danger" ? "bg-danger" : "bg-accent")}
         style={{ transform: `scaleX(${state === "idle" ? 0 : 1})`, transitionDuration: state === "holding" ? `${duration}ms` : "160ms" }}
       />
       <span className="relative flex items-center gap-2 [&_svg]:size-4">

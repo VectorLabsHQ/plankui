@@ -117,7 +117,7 @@ export default function ProductDetailTemplate({ hideNav = false }: { hideNav?: b
             <Accordion type="multiple" defaultValue={["size"]}>
               <AccordionItem value="size">
                 <AccordionTrigger>Size and material</AccordionTrigger>
-                <AccordionContent className="pr-0">
+                <AccordionContent className="pe-0">
                   <DescriptionList items={[
                     { id: "h", term: "Height", description: "46 cm" },
                     { id: "r", term: "Reach", description: "38 cm" },

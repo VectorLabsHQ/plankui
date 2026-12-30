@@ -36,7 +36,7 @@ const initials = (name: string) => name.split(/\s+/).map((p) => p[0]).join("").s
 /** The signed-in user's menu: who they are, a dark mode switch, links, another account and sign out. */
 export function AccountMenu({ name, email, src, plan, items = [], dark, onDarkChange, onAddAccount, onSignOut, footer, className }: AccountMenuProps) {
   const who = (
-    <span className="flex min-w-0 flex-1 items-center gap-3 text-left">
+    <span className="flex min-w-0 flex-1 items-center gap-3 text-start">
       <Avatar size="sm" src={src} alt={name} fallback={initials(name)} />
       <span className="grid min-w-0">
         <span className="flex items-center gap-2 truncate text-sm font-medium text-ink">
@@ -50,7 +50,7 @@ export function AccountMenu({ name, email, src, plan, items = [], dark, onDarkCh
     <DropdownMenu>
       <DropdownMenuTrigger
         className={cn(
-          "vx-glass flex w-full max-w-64 items-center gap-2 rounded-card border border-field-border bg-field p-2 pr-3 shadow-field",
+          "vx-glass flex w-full max-w-64 items-center gap-2 rounded-card border border-field-border bg-field p-2 pe-3 shadow-field",
           "transition-[background-color,border-color] duration-[var(--dur-micro)] hover:bg-[color:var(--field-hover)] focus-visible:outline-2 focus-visible:outline-focus",
           className,
         )}
@@ -64,7 +64,7 @@ export function AccountMenu({ name, email, src, plan, items = [], dark, onDarkCh
         {onDarkChange && (
           <DropdownMenuItem onSelect={(e) => { e.preventDefault(); onDarkChange(!dark); }}>
             <MoonIcon /> Dark mode
-            <Switch size="sm" checked={dark} tabIndex={-1} aria-hidden className="pointer-events-none ml-auto" />
+            <Switch size="sm" checked={dark} tabIndex={-1} aria-hidden className="pointer-events-none ms-auto" />
           </DropdownMenuItem>
         )}
         {items.map((i) => (

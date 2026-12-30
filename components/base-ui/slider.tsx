@@ -16,7 +16,7 @@ export interface SliderProps
 
 const list = (v: number | readonly number[]) => (Array.isArray(v) ? [...v] : [v as number]);
 
-export function Slider({ className, defaultValue, value, onValueChange, onValueCommit, ...props }: SliderProps) {
+export function Slider({ className, defaultValue, value, onValueChange, onValueCommit, "aria-label": label, ...props }: SliderProps) {
   const count = (value ?? defaultValue ?? [0]).length;
   return (
     <SliderPrimitive.Root
@@ -34,7 +34,7 @@ export function Slider({ className, defaultValue, value, onValueChange, onValueC
             <SliderPrimitive.Thumb
               key={i}
               index={i}
-              getAriaLabel={() => props["aria-label"] ?? "Value"}
+              getAriaLabel={() => label ?? "Value"}
               className={cn(
                 "block size-5 cursor-grab rounded-full border border-[color:var(--key-border)] bg-key-face [background-image:var(--thumb-image)] shadow-[0_2px_4px_oklch(0%_0_0/0.1),inset_0_1px_0_oklch(100%_0_0/0.8)]",
                 "transition-[scale] duration-[var(--dur-spring)] ease-[var(--spring-bounce)] hover:scale-110 active:scale-125 data-[dragging]:scale-125 active:cursor-grabbing data-[dragging]:cursor-grabbing",

@@ -32,7 +32,7 @@ export function ToolCall({ name, status = "done", summary, input, output, durati
   const line = (
     <>
       <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-sm bg-paper-2 text-muted [&_svg]:size-4"><WrenchIcon /></span>
-      <span className="grid min-w-0 flex-1 text-left">
+      <span className="grid min-w-0 flex-1 text-start">
         <code className="truncate font-mono text-sm font-medium text-ink">{name}</code>
         {summary && <span className="truncate text-sm text-muted">{summary}</span>}
       </span>
@@ -43,7 +43,7 @@ export function ToolCall({ name, status = "done", summary, input, output, durati
       </span>
     </>
   );
-  const row = "flex w-full items-center gap-3 rounded-card p-2 pr-3";
+  const row = "flex w-full items-center gap-3 rounded-card p-2 pe-3";
   return (
     <div className={cn("vx-glass w-full max-w-md overflow-hidden rounded-card border border-card-border bg-card text-ink shadow-card", className)}>
       {parts.length ? (
@@ -59,7 +59,7 @@ export function ToolCall({ name, status = "done", summary, input, output, durati
           <div key={label} className="grid gap-1">
             <dt className="text-xs font-medium text-muted">{label}</dt>
             <dd className={cn("min-w-0 rounded-input px-3 py-2", label === "Error" ? "bg-danger-wash text-danger-wash-ink" : "bg-paper-2 text-ink-2")}>
-              <pre className="max-h-60 overflow-auto whitespace-pre-wrap font-mono text-xs leading-5 [overflow-wrap:anywhere]">{text(value)}</pre>
+              <pre dir="ltr" className="max-h-60 overflow-auto whitespace-pre-wrap font-mono text-xs leading-5 [overflow-wrap:anywhere]">{text(value)}</pre>
             </dd>
           </div>
         ))}

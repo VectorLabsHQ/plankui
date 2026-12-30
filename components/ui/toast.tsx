@@ -59,14 +59,14 @@ export function Toaster({ className }: { className?: string }) {
   return (
     <ol
       aria-live="polite"
-      className={cn("pointer-events-none fixed bottom-4 right-4 z-[500] flex w-[min(360px,calc(100vw-2rem))] flex-col gap-2", className)}
+      className={cn("pointer-events-none fixed bottom-4 end-4 z-[500] flex w-[min(360px,calc(100vw-2rem))] flex-col gap-2", className)}
     >
       {list.map((t) => <ToastCard key={t.id} toast={t} />)}
     </ol>
   );
 }
 
-/** One message. Swipe it right to throw it away; pulled left, it resists and springs back. */
+/** One message. Swipe it towards the near edge to throw it away; pulled the other way, it resists and springs back. */
 function ToastCard({ toast: t }: { toast: ToastItem }) {
   const ref = React.useRef<HTMLLIElement>(null);
   const drag = React.useRef<{ from: number; last: { x: number; t: number }[] } | null>(null);
@@ -74,7 +74,9 @@ function ToastCard({ toast: t }: { toast: ToastItem }) {
   React.useEffect(() => {
     if (t.leaving) collapse(ref.current, () => {});
   }, [t.leaving]);
-  const move = (x: number, transition: string) => Object.assign(ref.current!.style, { translate: `${x}px`, transition });
+  // Distances count towards the edge the toasts sit at: right, or left in a right-to-left page.
+  const flip = () => (getComputedStyle(ref.current!).direction === "rtl" ? -1 : 1);
+  const move = (x: number, transition: string) => Object.assign(ref.current!.style, { translate: `${x * flip()}px`, transition });
 
   const onDown = (e: React.PointerEvent<HTMLLIElement>) => {
     if ((e.target as HTMLElement).closest("button")) return;
@@ -86,7 +88,7 @@ function ToastCard({ toast: t }: { toast: ToastItem }) {
     const d = drag.current;
     if (!d) return;
     d.last = [...d.last.filter((p) => e.timeStamp - p.t < 100), { x: e.clientX, t: e.timeStamp }];
-    const x = e.clientX - d.from;
+    const x = (e.clientX - d.from) * flip();
     move(x < 0 ? (x * 40) / (40 - x) : x, "none");
   };
   const onUp = (e: React.PointerEvent<HTMLLIElement>) => {
@@ -96,7 +98,7 @@ function ToastCard({ toast: t }: { toast: ToastItem }) {
     const w = e.currentTarget.offsetWidth;
     const first = d.last.find((p) => e.timeStamp - p.t < 100);
     const speed = first && e.timeStamp > first.t ? (e.clientX - first.x) / (e.timeStamp - first.t) : 0; // px per ms
-    if (e.type !== "pointercancel" && e.clientX - d.from + speed * 200 > w / 2) {
+    if (e.type !== "pointercancel" && (e.clientX - d.from + speed * 200) * flip() > w / 2) {
       move(w + 40, "translate 250ms var(--ease-out)");
       dismissToast(t.id);
     } else move(0, "translate var(--dur-spring) var(--spring-bounce)");

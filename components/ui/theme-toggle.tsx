@@ -84,13 +84,13 @@ export function ThemeToggle({ value, defaultValue = "light", onValueChange, vari
         className,
       )}
     >
-      <SunIcon aria-hidden className="absolute left-2 size-3.5 text-muted" />
-      <MoonIcon aria-hidden className="absolute right-2 size-3.5 text-muted" />
+      <SunIcon aria-hidden className="absolute start-2 size-3.5 text-muted" />
+      <MoonIcon aria-hidden className="absolute end-2 size-3.5 text-muted" />
       <span
         className={cn(
           "relative z-10 grid size-[26px] place-items-center rounded-full bg-key-face text-ink shadow-key",
           "transition-[translate] duration-[var(--dur-spring)] ease-[var(--spring)] motion-reduce:transition-none",
-          dark && "translate-x-[28px]",
+          dark && "translate-x-[calc(28px*var(--vx-dir,1))]",
         )}
       >
         {dark ? <MoonIcon aria-hidden className="size-3.5" /> : <SunIcon aria-hidden className="size-3.5" />}

@@ -50,7 +50,7 @@ export function TaskList({ tasks: controlled, onTasksChange, title = "Tasks", ad
           <span className="text-xs tabular-nums text-muted">{done} of {tasks.length} done</span>
         </div>
         <div className="h-1.5 overflow-hidden rounded-full bg-paper-3" role="progressbar" aria-label="Tasks done" aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100}>
-          <div className="h-full origin-left rounded-full bg-accent transition-transform duration-[var(--dur-spring)] ease-[var(--spring)]" style={{ transform: `scaleX(${pct / 100})` }} />
+          <div className="h-full origin-left rtl:origin-right rounded-full bg-accent transition-transform duration-[var(--dur-spring)] ease-[var(--spring)]" style={{ transform: `scaleX(${pct / 100})` }} />
         </div>
       </header>
       <ul className="grid gap-1">

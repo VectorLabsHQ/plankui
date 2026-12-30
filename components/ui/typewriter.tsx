@@ -73,7 +73,7 @@ export function Typewriter({ words, speed = 70, pause = 1600, loop = true, caret
       {caret && (
         <span
           aria-hidden
-          className={cn("ml-px inline-block h-[1.1em] w-[2px] translate-y-[0.15em] self-start bg-current", !still && "animate-[vx-blink_1s_steps(1)_infinite]", caretClassName)}
+          className={cn("ms-px inline-block h-[1.1em] w-[2px] translate-y-[0.15em] self-start bg-current", !still && "animate-[vx-blink_1s_steps(1)_infinite]", caretClassName)}
         />
       )}
     </span>

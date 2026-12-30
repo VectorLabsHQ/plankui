@@ -52,7 +52,7 @@ export default function WorkItemTemplate({ hideNav = false }: { hideNav?: boolea
       <div className="mx-auto grid max-w-6xl gap-6 px-4 py-6 @3xl:px-8">
         {!hideNav && <header className="flex items-center gap-2 text-sm text-muted"><a href="#board" className="rounded-sm hover:text-ink hover:underline focus-visible:outline-2 focus-visible:outline-focus">Web shop</a><span aria-hidden>/</span><span>WEB-312</span></header>}
         <main className="grid gap-6 @4xl:grid-cols-[minmax(0,1fr)_288px] @4xl:gap-x-12">
-          <h1 className="@4xl:col-span-2"><InlineEdit className="-ml-3 [&>span]:whitespace-normal text-2xl font-semibold tracking-tight" label="Title" value={title} onSave={setTitle} validate={(v) => (v.trim() ? undefined : "Give it a title.")} /></h1>
+          <h1 className="@4xl:col-span-2"><InlineEdit className="-ms-3 [&>span]:whitespace-normal text-2xl font-semibold tracking-tight" label="Title" value={title} onSave={setTitle} validate={(v) => (v.trim() ? undefined : "Give it a title.")} /></h1>
           <div className="grid min-w-0 content-start gap-8">
             <Markdown className="max-w-prose text-base">{about}</Markdown>
             <TaskList title="Steps" tasks={tasks} onTasksChange={setTasks} className="max-w-none" />

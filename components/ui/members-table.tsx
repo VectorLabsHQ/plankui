@@ -84,7 +84,7 @@ export function MembersTable({ members, roles = ["Owner", "Admin", "Member"], on
                     )}
                   </TableCell>
                   <TableCell className="whitespace-nowrap text-sm text-muted">{m.lastActive ?? "Never"}</TableCell>
-                  <TableCell className="text-right">
+                  <TableCell className="text-end">
                     {onRemove && !m.you && (
                       <AlertDialog>
                         <AlertDialogTrigger asChild>

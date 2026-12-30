@@ -41,8 +41,8 @@ function Showcase() {
     { icon: CheckCircleIcon, who: "Sara", what: "closed 12 issues this week", tag: <Badge variant="neutral">Done</Badge> },
   ];
   return (
-    <div className="relative isolate hidden flex-col justify-between gap-10 overflow-hidden border-r border-rule bg-[color-mix(in_oklab,var(--accent)_7%,var(--paper))] p-10 @3xl:flex">
-      <div aria-hidden className="absolute -right-24 -top-24 -z-10 size-80 rounded-full bg-accent/10 blur-3xl" />
+    <div className="relative isolate hidden flex-col justify-between gap-10 overflow-hidden border-e border-rule bg-[color-mix(in_oklab,var(--accent)_7%,var(--paper))] p-10 @3xl:flex">
+      <div aria-hidden className="absolute -end-24 -top-24 -z-10 size-80 rounded-full bg-accent/10 blur-3xl" />
       <p className="flex items-center gap-3 font-semibold">
         <span className="grid size-8 place-items-center rounded-input bg-accent text-accent-ink"><LayersIcon className="size-4" /></span>
         Halyard
@@ -136,7 +136,7 @@ export default function SignInTemplate() {
               ) : (
                 <>
                   <button type="button" onClick={() => setStep("password")} className="flex w-fit items-center gap-2 rounded-input text-sm text-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-focus">
-                    <ArrowLeftIcon className="size-4" /> Back
+                    <ArrowLeftIcon className="size-4 rtl:rotate-180" /> Back
                   </button>
                   <div className="grid gap-2">
                     <h1 className="text-3xl leading-tight">Check your phone</h1>

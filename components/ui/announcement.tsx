@@ -16,7 +16,7 @@ export interface AnnouncementProps {
 export function Announcement({ title, children, icon = <MegaphoneIcon />, action, onDismiss, className }: AnnouncementProps) {
   return (
     <div role="status" className={cn("vx-glass relative grid w-full max-w-sm gap-3 rounded-panel border border-card-border bg-card p-4 shadow-card", className)}>
-      <div className="flex items-start gap-3 pr-6">
+      <div className="flex items-start gap-3 pe-6">
         <span className="grid size-9 shrink-0 place-items-center rounded-input border border-[color:var(--btn-border)] bg-[color:var(--btn-bg)] [background-image:var(--btn-image)] text-accent-ink shadow-key-accent [&_svg]:size-4">
           {icon}
         </span>
@@ -31,7 +31,7 @@ export function Announcement({ title, children, icon = <MegaphoneIcon />, action
           type="button"
           onClick={onDismiss}
           aria-label="Dismiss"
-          className="absolute right-3 top-3 grid size-7 place-items-center rounded-input text-muted hover:bg-paper-3 hover:text-ink focus-visible:outline-2 focus-visible:outline-focus"
+          className="absolute end-3 top-3 grid size-7 place-items-center rounded-input text-muted hover:bg-paper-3 hover:text-ink focus-visible:outline-2 focus-visible:outline-focus"
         >
           <XIcon className="size-4" />
         </button>

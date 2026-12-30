@@ -20,7 +20,7 @@ export interface MarqueeProps extends React.HTMLAttributes<HTMLDivElement> {
  */
 export function Marquee({ duration = 30, reverse, pauseOnHover = true, fade = true, gap = 32, className, style, children, ...props }: MarqueeProps) {
   const row = (copy: boolean) => (
-    <div aria-hidden={copy || undefined} className="flex shrink-0 items-center" style={{ gap, paddingRight: gap }}>
+    <div aria-hidden={copy || undefined} className="flex shrink-0 items-center" style={{ gap, paddingInlineEnd: gap }}>
       {children}
     </div>
   );

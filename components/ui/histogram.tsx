@@ -80,7 +80,7 @@ export function Histogram({ values, bins = 10, height = 200, format = (n) => n.t
                 style={{ height: `${(g.count / top) * 100}%`, animationDelay: `${i * 20}ms`, backgroundImage: `linear-gradient(to top, ${blendFrom(color)}, ${color})` /* taste-skill-ignore: the chart style blend (solid in Flat and Brutal) */ }}
               />
               {hover === i && (
-                <span className={cn("vx-fade-up pointer-events-none absolute z-20 whitespace-nowrap rounded-input bg-graphite px-2 py-1 text-xs font-medium tabular-nums text-graphite-ink shadow-pop", i > groups.length / 2 ? "right-0" : "left-0")} style={{ bottom: `min(calc(100% - 24px), calc(${(g.count / top) * 100}% + 6px))` }}>
+                <span className={cn("vx-fade-up pointer-events-none absolute z-20 whitespace-nowrap rounded-input bg-graphite px-2 py-1 text-xs font-medium tabular-nums text-graphite-ink shadow-pop", i > groups.length / 2 ? "end-0" : "start-0")} style={{ bottom: `min(calc(100% - 24px), calc(${(g.count / top) * 100}% + 6px))` }}>
                   {format(g.from)} to {format(g.to)}: {g.count.toLocaleString()} {unit}
                 </span>
               )}
@@ -90,7 +90,7 @@ export function Histogram({ values, bins = 10, height = 200, format = (n) => n.t
         <ChartMarks marks={marks} top={top} format={(n) => n.toLocaleString()} />
         {median && (
           <span dir="ltr" role="note" aria-label={`Middle value: ${format(middle)}`} className="pointer-events-none absolute inset-y-0 border-s border-dashed border-ink" style={{ left: `${((middle - min) / (max - min)) * 100}%` }}>
-            <span className={cn("absolute top-0 whitespace-nowrap rounded-sm bg-card px-1 text-xs font-medium text-ink", (middle - min) / (max - min) > 0.6 ? "right-1" : "left-1")}>Middle {format(middle)}</span>
+            <span className={cn("absolute top-0 whitespace-nowrap rounded-sm bg-card px-1 text-xs font-medium text-ink", (middle - min) / (max - min) > 0.6 ? "end-1" : "start-1")}>Middle {format(middle)}</span>
           </span>
         )}
       </div>

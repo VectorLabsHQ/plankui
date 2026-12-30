@@ -70,7 +70,7 @@ export function CartSummary({ items, onQuantityChange, onRemove, onApplyPromo, d
               ) : (
                 <span className="text-sm text-muted tabular-nums">× {i.quantity}</span>
               )}
-              <span className="w-20 text-right text-sm font-medium tabular-nums">{format(i.price * i.quantity)}</span>
+              <span className="w-20 text-end text-sm font-medium tabular-nums">{format(i.price * i.quantity)}</span>
               {onRemove && <IconButton size="icon-sm" label={`Remove ${i.name}`} icon={<TrashIcon />} onClick={() => onRemove(i.id)} />}
             </li>
           ))}

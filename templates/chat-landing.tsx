@@ -55,7 +55,7 @@ export default function ChatLandingTemplate({ hideNav = false }: { hideNav?: boo
         {empty ? (
           <div className="grid gap-6 text-center">
             <h2 className="text-[clamp(1.5rem,4cqi,2.25rem)] leading-tight">What can I help with?</h2>
-            <ul className="grid gap-2 text-left @lg:grid-cols-2">
+            <ul className="grid gap-2 text-start @lg:grid-cols-2">
               {suggestions.map(({ icon: Icon, text }) => (
                 <li key={text}>
                   <button

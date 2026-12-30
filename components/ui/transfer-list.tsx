@@ -85,8 +85,8 @@ export function TransferList({ items, value, defaultValue = [], onValueChange, t
       <div className="grid gap-3 @xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] @xl:items-center">
         <Pane title={titles[0]} items={left} ticked={ticked} onTick={tick} empty="Everything is chosen." />
         <div className="flex justify-center gap-2 @xl:flex-col">
-          <IconButton variant="secondary" label={`Move to ${titles[1]}`} disabled={!count(left)} onClick={() => move(left, true)} icon={<ArrowRightIcon className="rotate-90 @xl:rotate-0" />} />
-          <IconButton variant="secondary" label={`Move to ${titles[0]}`} disabled={!count(right)} onClick={() => move(right, false)} icon={<ArrowLeftIcon className="rotate-90 @xl:rotate-0" />} />
+          <IconButton variant="secondary" label={`Move to ${titles[1]}`} disabled={!count(left)} onClick={() => move(left, true)} icon={<ArrowRightIcon className="rotate-90 @xl:rotate-0 rtl:@xl:rotate-180" />} />
+          <IconButton variant="secondary" label={`Move to ${titles[0]}`} disabled={!count(right)} onClick={() => move(right, false)} icon={<ArrowLeftIcon className="rotate-90 @xl:rotate-0 rtl:@xl:rotate-180" />} />
         </div>
         <Pane title={titles[1]} items={right} ticked={ticked} onTick={tick} empty="Tick items and move them here." />
       </div>

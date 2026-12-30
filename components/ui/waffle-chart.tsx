@@ -43,7 +43,7 @@ export function WaffleChart({ data, total, format = (n) => n.toLocaleString(), c
             <span aria-hidden className="size-3 shrink-0 rounded-[calc(3px*var(--radius-factor))]" style={{ background: colour(i) }} />
             <span className="min-w-0 flex-1 truncate text-ink-2">{d.label}</span>
             <span className="tabular-nums text-muted">{format(d.value)}</span>
-            <span className="w-10 text-right font-medium tabular-nums">{cells[i]}%</span>
+            <span className="w-10 text-end font-medium tabular-nums">{cells[i]}%</span>
           </li>
         ))}
       </ul>

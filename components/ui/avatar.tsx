@@ -35,7 +35,7 @@ export function Avatar({ src, alt, fallback, size = "md", status, className, ...
         <span
           role="img"
           aria-label={status}
-          className={cn("absolute bottom-0 right-0 size-2.5 rounded-full ring-2 ring-paper", statusTone[status])}
+          className={cn("absolute bottom-0 end-0 size-2.5 rounded-full ring-2 ring-paper", statusTone[status])}
         />
       )}
     </span>

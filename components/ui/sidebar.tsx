@@ -81,7 +81,7 @@ export function SidebarItem({ icon, active, badge, asChild, className, children,
       {asChild ? children : (
         <>
           {icon}
-          <span className={collapsed ? "sr-only" : "flex-1 truncate text-left"}>{children}</span>
+          <span className={collapsed ? "sr-only" : "flex-1 truncate text-start"}>{children}</span>
           {!collapsed && badge !== undefined && (
             <span className={cn("min-w-6 rounded-[calc(6px*var(--radius-factor))] px-2 py-1 text-center text-xs font-medium leading-none tabular-nums", active ? "ring-1 ring-inset ring-current/40" : "bg-paper-3 text-muted")}>{badge}</span>
           )}
@@ -107,7 +107,7 @@ export function SidebarToggle({ className }: { className?: string }) {
       aria-expanded={!collapsed}
       className={cn("grid size-8 place-items-center rounded-input text-muted hover:bg-paper-3 hover:text-ink focus-visible:outline-2 focus-visible:outline-focus", className)}
     >
-      {collapsed ? <ChevronsRightIcon className="size-4" /> : <ChevronsLeftIcon className="size-4" />}
+      {collapsed ? <ChevronsRightIcon className="size-4 rtl:rotate-180" /> : <ChevronsLeftIcon className="size-4 rtl:rotate-180" />}
     </button>
   );
 }

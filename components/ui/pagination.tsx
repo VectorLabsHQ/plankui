@@ -34,7 +34,7 @@ export function Pagination({ page, pageCount, onPageChange, siblings = 1, labels
   return (
     <nav aria-label="Pagination" className={cn("flex max-w-full items-center gap-1", className)}>
       <button type="button" className={cn(cell, "text-ink-2 hover:bg-paper-3")} disabled={page <= 1} onClick={() => onPageChange(page - 1)} aria-label="Previous page">
-        <ChevronLeftIcon className="size-4" /> {labels && <span className="hidden sm:inline">Previous</span>}
+        <ChevronLeftIcon className="size-4 rtl:rotate-180" /> {labels && <span className="hidden sm:inline">Previous</span>}
       </button>
       {range(page, pageCount, siblings).map((p, i) =>
         p === "gap" ? (
@@ -57,7 +57,7 @@ export function Pagination({ page, pageCount, onPageChange, siblings = 1, labels
         ),
       )}
       <button type="button" className={cn(cell, "text-ink-2 hover:bg-paper-3")} disabled={page >= pageCount} onClick={() => onPageChange(page + 1)} aria-label="Next page">
-        {labels && <span className="hidden sm:inline">Next</span>} <ChevronRightIcon className="size-4" />
+        {labels && <span className="hidden sm:inline">Next</span>} <ChevronRightIcon className="size-4 rtl:rotate-180" />
       </button>
     </nav>
   );

@@ -26,15 +26,15 @@ export interface SplitButtonProps extends Omit<ButtonProps, "asChild" | "size" |
 export function SplitButton({ items, variant = "primary", size = "md", menuLabel = "More options", className, disabled, loading, type = "button", ...props }: SplitButtonProps) {
   return (
     <div role="group" className={cn("inline-flex", className)}>
-      <Button {...props} type={type} variant={variant} size={size} disabled={disabled} loading={loading} className="rounded-r-none" />
+      <Button {...props} type={type} variant={variant} size={size} disabled={disabled} loading={loading} className="rounded-e-none" />
       <DropdownMenu>
         <DropdownMenuTrigger
           aria-label={menuLabel}
           disabled={disabled || loading}
           className={cn(
             buttonVariants({ variant, size }),
-            "group -ml-px rounded-l-none px-2 focus-visible:z-10",
-            variant !== "secondary" && "border-l-[color-mix(in_oklab,currentColor_32%,transparent)]",
+            "group -ms-px rounded-s-none px-2 focus-visible:z-10",
+            variant !== "secondary" && "border-s-[color-mix(in_oklab,currentColor_32%,transparent)]",
           )}
         >
           <ChevronDownIcon className="transition-transform duration-[var(--dur-short)] group-data-[state=open]:rotate-180 group-data-[popup-open]:rotate-180" />

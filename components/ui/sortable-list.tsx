@@ -47,7 +47,7 @@ export function SortableList<T extends { id: string }>({ items, onReorder, child
           <li
             key={item.id}
             className={cn(
-              "flex items-center gap-2 rounded-card border border-card-border bg-card py-2 pl-2 pr-4 text-sm text-ink",
+              "flex items-center gap-2 rounded-card border border-card-border bg-card py-2 ps-2 pe-4 text-sm text-ink",
               drag && (drag.id === item.id ? "relative z-10 shadow-pop" : "transition-transform duration-[var(--dur-short)] ease-[var(--spring)]"),
             )}
             style={drag ? { transform: `translateY(${shift(i)}px)` } : undefined}

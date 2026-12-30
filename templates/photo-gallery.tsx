@@ -54,7 +54,7 @@ export default function PhotoGalleryTemplate({ hideNav = false }: { hideNav?: bo
           </header>
         )}
         {now ? (
-          <section aria-label={now.name} className="grid gap-4" onKeyDown={(e) => { if (e.key === "Escape") close(); if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1); }}>
+          <section aria-label={now.name} className="grid gap-4" onKeyDown={(e) => { if (e.key === "Escape") close(); const flip = getComputedStyle(e.currentTarget).direction === "rtl" ? -1 : 1; if (e.key === "ArrowLeft") step(-flip); if (e.key === "ArrowRight") step(flip); }}>
             <div className="flex items-center justify-between gap-4">
               <Button autoFocus variant="secondary" size="sm" onClick={close}><XIcon /> Close</Button>
               <span className="text-sm tabular-nums text-muted">{at + 1} of {shown.length}</span>
@@ -63,8 +63,8 @@ export default function PhotoGalleryTemplate({ hideNav = false }: { hideNav?: bo
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div><h2 className="text-xl font-semibold">{now.name}</h2><p className="text-sm text-muted">{now.place}</p></div>
               <div className="flex gap-2">
-                <IconButton variant="secondary" label="Previous photo" icon={<ArrowLeftIcon />} onClick={() => step(-1)} />
-                <IconButton variant="secondary" label="Next photo" icon={<ArrowRightIcon />} onClick={() => step(1)} />
+                <IconButton variant="secondary" label="Previous photo" icon={<ArrowLeftIcon className="rtl:rotate-180" />} onClick={() => step(-1)} />
+                <IconButton variant="secondary" label="Next photo" icon={<ArrowRightIcon className="rtl:rotate-180" />} onClick={() => step(1)} />
                 <Button variant={liked.includes(now.id) ? "soft" : "secondary"} aria-pressed={liked.includes(now.id)} onClick={() => like(now.id)}><HeartIcon className={liked.includes(now.id) ? "fill-current" : undefined} /> {liked.includes(now.id) ? "Liked" : "Like"}</Button>
                 <Button asChild><a href={now.src} download={`${now.name}.svg`}><DownloadIcon /> Download</a></Button>
               </div>
@@ -74,14 +74,14 @@ export default function PhotoGalleryTemplate({ hideNav = false }: { hideNav?: bo
           <>
             <div className="flex flex-wrap items-center gap-3">
               <Segmented aria-label="Album" size="sm" value={album} onValueChange={setAlbum} options={albums.map((a) => ({ value: a, label: a }))} />
-              <SearchField aria-label="Search photos" placeholder="Name or place" value={query} onValueChange={setQuery} className="min-w-48 flex-1 @3xl:ml-auto @3xl:max-w-64" />
+              <SearchField aria-label="Search photos" placeholder="Name or place" value={query} onValueChange={setQuery} className="min-w-48 flex-1 @3xl:ms-auto @3xl:max-w-64" />
             </div>
             {shown.length ? (
               <ul className="columns-1 gap-4 @xl:columns-2 @4xl:columns-3">
                 {shown.map((p) => (
                   <li key={p.id} className="mb-4 break-inside-avoid">
                     <MediaOverlay show="hover" actions={heart(p)} media={<img src={p.src} alt="" style={{ aspectRatio: size[p.shape][0] / size[p.shape][1] }} />}>
-                      <button id={`photo-${p.id}`} type="button" onClick={() => setOpen(p.id)} className="text-left outline-none after:absolute after:inset-x-0 after:bottom-0 after:h-dvh focus-visible:underline">
+                      <button id={`photo-${p.id}`} type="button" onClick={() => setOpen(p.id)} className="text-start outline-none after:absolute after:inset-x-0 after:bottom-0 after:h-dvh focus-visible:underline">
                         <span className="block font-semibold">{p.name}</span><span className="text-sm text-white/85">{p.place}</span>
                       </button>
                     </MediaOverlay>

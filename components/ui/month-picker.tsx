@@ -38,6 +38,7 @@ export function MonthPicker({ value, defaultValue = "", onValueChange, min, max,
   // Months are counted from year 0, so the arrows can walk from one year into the next.
   const start = current ? Number(current.slice(0, 4)) * 12 + Number(current.slice(5)) - 1 : today.getFullYear() * 12 + today.getMonth();
   const [at, setAt] = React.useState(start);
+  const valueId = React.useId();
   const grid = React.useRef<HTMLDivElement>(null);
   const move = React.useRef(false);
   const year = Math.floor(at / 12);
@@ -51,12 +52,12 @@ export function MonthPicker({ value, defaultValue = "", onValueChange, min, max,
 
   return (
     <Popover open={open} onOpenChange={(o) => { setOpen(o); if (o) setAt(start); }}>
-      <PopoverTrigger disabled={disabled} className={cn(fieldBase, "flex h-9 items-center gap-2 px-3 text-start", className)} {...rest}>
+      <PopoverTrigger disabled={disabled} className={cn(fieldBase, "flex h-9 items-center gap-2 px-3 text-start", className)} {...rest} aria-describedby={[rest.id || rest["aria-label"] ? valueId : null, rest["aria-describedby"]].filter(Boolean).join(" ") || undefined}>
         <CalendarIcon aria-hidden className="size-4 shrink-0 text-muted" />
-        <span className={cn("truncate", !current && "text-muted")}>{current ? `${label(Number(current.slice(5)) - 1, "long")} ${current.slice(0, 4)}` : placeholder}</span>
+        <span id={valueId} className={cn("truncate", !current && "text-muted")}>{current ? `${label(Number(current.slice(5)) - 1, "long")} ${current.slice(0, 4)}` : placeholder}</span>
       </PopoverTrigger>
       {name && <input type="hidden" name={name} value={current} />}
-      <PopoverContent align="start" className="grid w-64 gap-3">
+      <PopoverContent aria-label={rest["aria-label"] ?? placeholder} align="start" className="grid w-64 gap-3">
         <div className="flex items-center justify-between">
           <IconButton label="Previous year" icon={<ChevronLeftIcon className="rtl:rotate-180" />} size="icon-sm" onClick={() => setAt(at - 12)} />
           <p aria-live="polite" className="text-sm font-semibold tabular-nums">{year}</p>

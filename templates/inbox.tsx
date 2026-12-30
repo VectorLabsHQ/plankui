@@ -62,7 +62,7 @@ export default function InboxTemplate({ hideNav = false }: { hideNav?: boolean }
                       type="button"
                       onClick={() => pick(m.id)}
                       aria-current={openId === m.id ? "true" : undefined}
-                      className="flex w-full items-start gap-3 px-4 py-3 text-left hover:bg-paper-2 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus aria-[current]:bg-accent-wash/50"
+                      className="flex w-full items-start gap-3 px-4 py-3 text-start hover:bg-paper-2 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus aria-[current]:bg-accent-wash/50"
                     >
                       <Avatar size="sm" fallback={initials(m.from)} />
                       <span className="grid min-w-0 flex-1 gap-1">
@@ -90,8 +90,8 @@ export default function InboxTemplate({ hideNav = false }: { hideNav?: boolean }
             ) : (
               <article className="vx-glass grid gap-6 rounded-panel border border-card-border bg-card p-6 shadow-card">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <Button variant="ghost" size="sm" onClick={() => setOpenId(null)} className="@4xl:hidden"><ArrowLeftIcon /> Inbox</Button>
-                  <div className="ml-auto flex items-center gap-1">
+                  <Button variant="ghost" size="sm" onClick={() => setOpenId(null)} className="@4xl:hidden"><ArrowLeftIcon className="rtl:rotate-180" /> Inbox</Button>
+                  <div className="ms-auto flex items-center gap-1">
                     <IconButton size="icon-sm" label={open.starred ? "Remove star" : "Star"} aria-pressed={open.starred} icon={<StarIcon className={cn(open.starred && "text-warning")} />} onClick={() => patch(open.id, { starred: !open.starred })} />
                     <IconButton size="icon-sm" label="Archive" icon={<ArchiveIcon />} onClick={() => archive(open.id)} />
                   </div>

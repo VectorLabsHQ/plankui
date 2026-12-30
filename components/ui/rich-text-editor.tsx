@@ -30,11 +30,11 @@ const tool = "grid size-8 place-items-center rounded-sm text-ink-2 hover:bg-pape
 const prose = [
   "[&_.tiptap]:grid [&_.tiptap]:min-h-40 [&_.tiptap]:content-start [&_.tiptap]:gap-3 [&_.tiptap]:p-4 [&_.tiptap]:outline-none [&_.tiptap]:text-sm [&_.tiptap]:leading-relaxed",
   "[&_h2]:text-xl [&_h2]:font-semibold [&_h2]:leading-snug [&_h3]:text-base [&_h3]:font-semibold",
-  "[&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_li]:marker:text-muted",
-  "[&_blockquote]:border-l-2 [&_blockquote]:border-rule-2 [&_blockquote]:pl-4 [&_blockquote]:text-muted",
+  "[&_ul]:list-disc [&_ul]:ps-6 [&_ol]:list-decimal [&_ol]:ps-6 [&_li]:marker:text-muted",
+  "[&_blockquote]:border-s-2 [&_blockquote]:border-rule-2 [&_blockquote]:ps-4 [&_blockquote]:text-muted",
   "[&_a]:text-accent-wash-ink [&_a]:underline [&_a]:underline-offset-4",
   "[&_:not(pre)>code]:rounded-sm [&_:not(pre)>code]:bg-paper-3 [&_:not(pre)>code]:px-1 [&_code]:font-mono [&_pre]:overflow-x-auto [&_pre]:rounded-input [&_pre]:bg-paper-3 [&_pre]:p-3",
-  "[&_.tableWrapper]:overflow-x-auto [&_table]:w-full [&_table]:table-fixed [&_table]:border-collapse [&_td]:relative [&_td]:border [&_td]:border-rule-2 [&_td]:p-2 [&_td]:align-top [&_th]:relative [&_th]:border [&_th]:border-rule-2 [&_th]:bg-paper-3 [&_th]:p-2 [&_th]:text-left [&_th]:font-semibold",
+  "[&_.tableWrapper]:overflow-x-auto [&_table]:w-full [&_table]:table-fixed [&_table]:border-collapse [&_td]:relative [&_td]:border [&_td]:border-rule-2 [&_td]:p-2 [&_td]:align-top [&_th]:relative [&_th]:border [&_th]:border-rule-2 [&_th]:bg-paper-3 [&_th]:p-2 [&_th]:text-start [&_th]:font-semibold",
   "[&_.selectedCell]:bg-accent-wash",
 ].join(" ");
 
@@ -121,7 +121,7 @@ function Loaded({ editor, placeholder, disabled, className }: { editor: Editor }
       {!disabled && (
         <div className="grid border-b border-rule">
           <Toolbar label="Formatting" className="flex rounded-none border-0 bg-transparent">
-            <NativeSelect size="sm" aria-label="Text style" value={s.block} onChange={(e) => { const v = e.target.value; if (v === "p") run().setParagraph().run(); else run().setHeading({ level: Number(v) as 2 | 3 }).run(); }} wrapperClassName="mr-1 w-32" className="border-transparent bg-transparent shadow-none">
+            <NativeSelect size="sm" aria-label="Text style" value={s.block} onChange={(e) => { const v = e.target.value; if (v === "p") run().setParagraph().run(); else run().setHeading({ level: Number(v) as 2 | 3 }).run(); }} wrapperClassName="me-1 w-32" className="border-transparent bg-transparent shadow-none">
               <option value="p">Paragraph</option>
               <option value="2">Heading</option>
               <option value="3">Subheading</option>
@@ -147,13 +147,13 @@ function Loaded({ editor, placeholder, disabled, className }: { editor: Editor }
               <button type="button" className={small} onClick={() => run().addColumnAfter().run()}>Add column</button>
               <button type="button" className={small} onClick={() => run().deleteRow().run()}>Delete row</button>
               <button type="button" className={small} onClick={() => run().deleteColumn().run()}>Delete column</button>
-              <button type="button" className={cn(small, "ml-auto inline-flex items-center gap-1 text-danger-wash-ink hover:bg-danger-wash hover:text-danger-wash-ink")} onClick={() => run().deleteTable().run()}><TrashIcon className="size-4" /> Delete table</button>
+              <button type="button" className={cn(small, "ms-auto inline-flex items-center gap-1 text-danger-wash-ink hover:bg-danger-wash hover:text-danger-wash-ink")} onClick={() => run().deleteTable().run()}><TrashIcon className="size-4" /> Delete table</button>
             </div>
           )}
         </div>
       )}
       <div className="relative">
-        {s.empty && placeholder && <p aria-hidden className="pointer-events-none absolute left-4 top-4 text-sm leading-relaxed text-muted">{placeholder}</p>}
+        {s.empty && placeholder && <p aria-hidden className="pointer-events-none absolute start-4 top-4 text-sm leading-relaxed text-muted">{placeholder}</p>}
         <EditorContent editor={editor} className={prose} />
       </div>
     </div>

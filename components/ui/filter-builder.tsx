@@ -96,7 +96,7 @@ export function FilterBuilder({ fields, value, onValueChange, className }: Filte
               <li key={r.id} className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] items-center gap-2 @lg:grid-cols-[72px_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.25fr)_auto]">
                 <span className="col-span-3 text-sm text-muted @lg:col-span-1">
                   {i === 0 ? "Where" : i === 1 ? (
-                    <NativeSelect size="sm" aria-label="Match every filter or any" value={match} onChange={(e) => onValueChange({ ...value, match: e.target.value as FilterGroup["match"] })} wrapperClassName="w-[72px]" className="pl-2 pr-8">
+                    <NativeSelect size="sm" aria-label="Match every filter or any" value={match} onChange={(e) => onValueChange({ ...value, match: e.target.value as FilterGroup["match"] })} wrapperClassName="w-[72px]" className="ps-2 pe-8">
                       <option value="all">and</option>
                       <option value="any">or</option>
                     </NativeSelect>

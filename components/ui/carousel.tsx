@@ -26,7 +26,10 @@ export function Carousel({ children, slideWidth = "100%", autoPlay, className, .
     if (!el) return;
     const n = (i + slides.length) % slides.length;
     const child = el.children[n] as HTMLElement | undefined;
-    if (child) el.scrollTo({ left: child.offsetLeft - el.offsetLeft, behavior: "smooth" });
+    if (!child) return;
+    // Right to left, a slide lines up by its right edge and the scroll runs below zero.
+    const edge = getComputedStyle(el).direction === "rtl" ? child.offsetWidth - el.offsetWidth : 0;
+    el.scrollTo({ left: child.offsetLeft - el.offsetLeft + edge, behavior: "smooth" });
   }, [slides.length]);
 
   React.useEffect(() => {
@@ -57,8 +60,9 @@ export function Carousel({ children, slideWidth = "100%", autoPlay, className, .
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
       onKeyDown={(e) => {
-        if (e.key === "ArrowRight") { e.preventDefault(); go(index + 1); }
-        if (e.key === "ArrowLeft") { e.preventDefault(); go(index - 1); }
+        const flip = getComputedStyle(e.currentTarget).direction === "rtl" ? -1 : 1;
+        if (e.key === "ArrowRight") { e.preventDefault(); go(index + flip); }
+        if (e.key === "ArrowLeft") { e.preventDefault(); go(index - flip); }
       }}
     >
       <div className="relative">
@@ -81,11 +85,11 @@ export function Carousel({ children, slideWidth = "100%", autoPlay, className, .
             </div>
           ))}
         </div>
-        <button type="button" aria-label="Previous slide" onClick={() => go(index - 1)} className={cn(arrow, "left-3")}>
-          <ChevronLeftIcon className="size-4" />
+        <button type="button" aria-label="Previous slide" onClick={() => go(index - 1)} className={cn(arrow, "start-3")}>
+          <ChevronLeftIcon className="size-4 rtl:rotate-180" />
         </button>
-        <button type="button" aria-label="Next slide" onClick={() => go(index + 1)} className={cn(arrow, "right-3")}>
-          <ChevronRightIcon className="size-4" />
+        <button type="button" aria-label="Next slide" onClick={() => go(index + 1)} className={cn(arrow, "end-3")}>
+          <ChevronRightIcon className="size-4 rtl:rotate-180" />
         </button>
       </div>
       <div className="flex justify-center">

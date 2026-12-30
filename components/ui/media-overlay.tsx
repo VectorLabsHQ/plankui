@@ -22,7 +22,7 @@ export function MediaOverlay({ media, actions, show = "always", scrim = "bottom"
       {scrim !== "none" && <div aria-hidden className={cn("pointer-events-none absolute inset-0", fade, hide, scrim === "full" ? "bg-black/55" : "bg-[linear-gradient(to_top,rgb(0_0_0/0.78),rgb(0_0_0/0.5)_28%,transparent_62%)]")} /* taste-skill-ignore: keeps text readable on a photo */ />}
       {children && <div className={cn("absolute inset-x-0 bottom-0 p-4", fade, hide)}>{children}</div>}
       {actions && (
-        <div className={cn("absolute right-3 top-3 flex gap-2 [&_button]:border-0 [&_button]:bg-black/60 [&_button]:text-white [&_button]:shadow-none [&_button:hover]:bg-black/75", fade, hide)}>{actions}</div>
+        <div className={cn("absolute end-3 top-3 flex gap-2 [&_button]:border-0 [&_button]:bg-black/60 [&_button]:text-white [&_button]:shadow-none [&_button:hover]:bg-black/75", fade, hide)}>{actions}</div>
       )}
     </div>
   );

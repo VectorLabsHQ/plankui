@@ -70,7 +70,7 @@ export default function AccountPagesTemplate({ hideNav = false }: { hideNav?: bo
         )}
         {step === "done" && <div className="grid gap-6"><Mark><CheckIcon /></Mark><div className="grid gap-2"><h1 ref={heading} tabIndex={-1} className={title}>Password changed</h1><p className="text-sm text-muted">You can sign in with the new one now.</p></div><Button onClick={() => go("forgot")}>Go to sign in</Button></div>}
         {step === "expired" && <div className="grid gap-6"><Mark><ClockIcon /></Mark><div className="grid gap-2"><h1 ref={heading} tabIndex={-1} className={title}>This link has expired</h1><p className="text-sm text-muted">Links work once, for 30 minutes. Ask for a new one and use the latest email.</p></div><Button onClick={() => go("forgot")}>Get a new link</Button></div>}
-        {(step === "sent" || step === "expired") && <Button variant="ghost" size="sm" className="justify-self-start" onClick={() => go("forgot")}><ArrowLeftIcon /> Use another email</Button>}
+        {(step === "sent" || step === "expired") && <Button variant="ghost" size="sm" className="justify-self-start" onClick={() => go("forgot")}><ArrowLeftIcon className="rtl:rotate-180" /> Use another email</Button>}
       </main>
       {/* Only for this preview: jumps between the pages. Give each its own address in your app. */}
       <footer className="flex justify-center overflow-x-auto py-6"><Segmented aria-label="Page shown" size="sm" value={step === "done" ? "reset" : step} onValueChange={(v) => go(v as Step)} options={steps} /></footer>

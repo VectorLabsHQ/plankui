@@ -55,7 +55,7 @@ export default function CalendarTemplate({ hideNav = false }: { hideNav?: boolea
   return (
     <div className="@container grid grid-cols-[minmax(0,1fr)] min-h-full bg-paper text-ink">
       <div className={cn("grid min-h-full", !hideNav && "@4xl:grid-cols-[264px_minmax(0,1fr)]")}>
-        <aside className={cn("hidden min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-6 border-r border-rule bg-paper-2 p-4 @4xl:grid", hideNav && "!hidden")}>
+        <aside className={cn("hidden min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-6 border-e border-rule bg-paper-2 p-4 @4xl:grid", hideNav && "!hidden")}>
           <Button className="w-full"><PlusIcon /> New event</Button>
           <Calendar defaultValue={days[Math.max(0, today)]} defaultMonth={monday} className="w-full" />
           <div className="grid gap-2">
@@ -77,9 +77,9 @@ export default function CalendarTemplate({ hideNav = false }: { hideNav?: boolea
           <header className="flex flex-wrap items-center justify-between gap-3 border-b border-rule px-4 py-3">
             <div className="flex items-center gap-2">
               <Button size="sm" variant="secondary" onClick={() => setWeekOffset(0)}>Today</Button>
-              <Button size="icon-sm" variant="ghost" aria-label="Previous week" onClick={() => setWeekOffset((w) => w - 1)}><ChevronLeftIcon /></Button>
-              <Button size="icon-sm" variant="ghost" aria-label="Next week" onClick={() => setWeekOffset((w) => w + 1)}><ChevronRightIcon /></Button>
-              <h2 className="ml-1 text-lg">{monday.toLocaleDateString("en-US", { month: "long", year: "numeric" })}</h2>
+              <Button size="icon-sm" variant="ghost" aria-label="Previous week" onClick={() => setWeekOffset((w) => w - 1)}><ChevronLeftIcon className="rtl:rotate-180" /></Button>
+              <Button size="icon-sm" variant="ghost" aria-label="Next week" onClick={() => setWeekOffset((w) => w + 1)}><ChevronRightIcon className="rtl:rotate-180" /></Button>
+              <h2 className="ms-1 text-lg">{monday.toLocaleDateString("en-US", { month: "long", year: "numeric" })}</h2>
             </div>
             <Segmented size="sm" aria-label="View" value={view} onValueChange={setView} options={[{ value: "day", label: "Day" }, { value: "week", label: "Week" }]} />
           </header>
@@ -99,11 +99,11 @@ export default function CalendarTemplate({ hideNav = false }: { hideNav?: boolea
                 <div className="relative grid flex-1" style={{ ...grid, minHeight: (END - START) * ROW }}>
                   <div className="relative">
                     {Array.from({ length: END - START }, (_, i) => (
-                      <span key={i} className="absolute right-2 -translate-y-1/2 text-xs tabular-nums text-muted" style={{ top: i * ROW }}>{i ? `${START + i}:00` : ""}</span>
+                      <span key={i} className="absolute end-2 -translate-y-1/2 text-xs tabular-nums text-muted" style={{ top: i * ROW }}>{i ? `${START + i}:00` : ""}</span>
                     ))}
                   </div>
                   {cols.map((d) => (
-                    <div key={d} className={cn("relative border-l border-rule", d === today && "bg-accent/[0.03]")}>
+                    <div key={d} className={cn("relative border-s border-rule", d === today && "bg-accent/[0.03]")}>
                       {Array.from({ length: END - START }, (_, i) => <span key={i} aria-hidden className="absolute inset-x-0 border-t border-rule/70" style={{ top: i * ROW }} />)}
                       {shown.filter((e) => e.day === d).map((e) => (
                         <button
@@ -111,13 +111,13 @@ export default function CalendarTemplate({ hideNav = false }: { hideNav?: boolea
                           type="button"
                           onClick={() => setPicked(e)}
                           className={cn(
-                            "absolute inset-x-1 grid content-start overflow-hidden rounded-input py-1 pl-4 pr-1 text-left text-xs transition-[box-shadow] duration-[var(--dur-micro)]",
+                            "absolute inset-x-1 grid content-start overflow-hidden rounded-input py-1 ps-4 pe-1 text-start text-xs transition-[box-shadow] duration-[var(--dur-micro)]",
                             "focus-visible:outline-2 focus-visible:outline-focus",
                             picked?.id === e.id && "shadow-[0_0_0_2px_var(--ring)]",
                           )}
                           style={{ top: (e.start - START) * ROW + 2, height: (e.end - e.start) * ROW - 4, background: `color-mix(in oklab, ${color(e.cal)} 14%, var(--paper))` }}
                         >
-                          <span aria-hidden className="absolute inset-y-1 left-1 w-1 rounded-pill" style={{ background: color(e.cal) }} />
+                          <span aria-hidden className="absolute inset-y-1 start-1 w-1 rounded-pill" style={{ background: color(e.cal) }} />
                           <span className={cn("font-medium text-ink", e.end - e.start > 1 ? "line-clamp-2" : "truncate")}>{e.title}</span>
                           {e.end - e.start > 0.5 && <span className="truncate text-ink-2">{fmt(e.start)} to {fmt(e.end)}</span>}
                         </button>
@@ -128,7 +128,7 @@ export default function CalendarTemplate({ hideNav = false }: { hideNav?: boolea
               </div>
             </div>
 
-            <aside aria-label="Event details" className="border-t border-rule p-4 @6xl:border-l @6xl:border-t-0">
+            <aside aria-label="Event details" className="border-t border-rule p-4 @6xl:border-s @6xl:border-t-0">
               {picked ? (
                 <div className="grid gap-4">
                   <div className="flex items-start justify-between gap-2">

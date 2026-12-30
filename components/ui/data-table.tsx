@@ -72,7 +72,7 @@ export function DataTable<T extends { id: string | number }>({ rows, columns, se
   return (
     <div className={cn("grid w-full gap-3", className)}>
       <div className="flex flex-wrap items-center gap-2">
-        {title && <div className="mr-auto">{title}</div>}
+        {title && <div className="me-auto">{title}</div>}
         {filters.map((f) => {
           const opts = f.options ?? [...new Set(rows.map((r) => String(r[f.key])))];
           return (
@@ -89,7 +89,7 @@ export function DataTable<T extends { id: string | number }>({ rows, columns, se
         <div className="vx-fade-up flex flex-wrap items-center gap-3 rounded-input bg-accent-wash px-3 py-2 text-sm text-accent-wash-ink">
           <span className="font-medium">{selected.size} selected</span>
           <div className="flex gap-2">{bulkActions?.(rows.filter((r) => selected.has(r.id)), clear)}</div>
-          <button type="button" onClick={clear} className="ml-auto font-medium hover:underline focus-visible:outline-2 focus-visible:outline-focus">Clear</button>
+          <button type="button" onClick={clear} className="ms-auto font-medium hover:underline focus-visible:outline-2 focus-visible:outline-focus">Clear</button>
         </div>
       )}
 
@@ -106,7 +106,7 @@ export function DataTable<T extends { id: string | number }>({ rows, columns, se
               </TableHead>
             )}
             {columns.map((c) => (
-              <TableHead key={c.key} className={cn(c.align === "right" && "text-right", c.className)} aria-sort={c.sortable ? ariaSort(sort?.key === c.key ? sort.dir : false) : undefined}>
+              <TableHead key={c.key} className={cn(c.align === "right" && "text-end", c.className)} aria-sort={c.sortable ? ariaSort(sort?.key === c.key ? sort.dir : false) : undefined}>
                 {c.sortable ? (
                   <TableSortButton
                     direction={sort?.key === c.key ? sort.dir : false}
@@ -131,7 +131,7 @@ export function DataTable<T extends { id: string | number }>({ rows, columns, se
                   </TableCell>
                 )}
                 {columns.map((c) => (
-                  <TableCell key={c.key} className={cn(c.align === "right" && "text-right tabular-nums", c.className)}>
+                  <TableCell key={c.key} className={cn(c.align === "right" && "text-end tabular-nums", c.className)}>
                     {c.cell ? c.cell(r) : String(r[c.key] ?? "")}
                   </TableCell>
                 ))}

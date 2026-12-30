@@ -46,10 +46,12 @@ export function SwipeActions({ actions, leading = [], className, children, ...pr
     if (!d || !el) return;
     el.style.scrollSnapType = "";
     if (!d.moved) return;
-    const home = row.current!.offsetLeft;
+    // Right to left the scroll runs from 0 down, so every distance is mirrored before it is compared.
+    const flip = getComputedStyle(el).direction === "rtl" ? -1 : 1;
+    const home = row.current!.offsetLeft * flip;
     const max = el.scrollWidth - el.clientWidth;
-    const now = el.scrollLeft - home;
-    el.scrollTo({ left: now > (max - home) / 2 && now > 0 ? max : now < -home / 2 ? 0 : home, behavior: "smooth" });
+    const now = el.scrollLeft * flip - home;
+    el.scrollTo({ left: (now > (max - home) / 2 && now > 0 ? max : now < -home / 2 ? 0 : home) * flip, behavior: "smooth" });
   };
   return (
     <div

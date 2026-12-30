@@ -2,7 +2,7 @@ import * as React from "react";
 import { Slider as SliderPrimitive } from "radix-ui";
 import { cn } from "@/lib/cn";
 
-export function Slider({ className, defaultValue, value, ...props }: React.ComponentProps<typeof SliderPrimitive.Root>) {
+export function Slider({ className, defaultValue, value, "aria-label": label, ...props }: React.ComponentProps<typeof SliderPrimitive.Root>) {
   const count = (value ?? defaultValue ?? [0]).length;
   return (
     <SliderPrimitive.Root
@@ -17,7 +17,7 @@ export function Slider({ className, defaultValue, value, ...props }: React.Compo
       {Array.from({ length: count }).map((_, i) => (
         <SliderPrimitive.Thumb
           key={i}
-          aria-label={props["aria-label"] ?? "Value"}
+          aria-label={label ?? "Value"}
           className={cn(
             "block size-5 cursor-grab rounded-full border border-[color:var(--key-border)] bg-key-face [background-image:var(--thumb-image)] shadow-[0_2px_4px_oklch(0%_0_0/0.1),inset_0_1px_0_oklch(100%_0_0/0.8)]",
             "transition-[scale] duration-[var(--dur-spring)] ease-[var(--spring-bounce)] hover:scale-110 active:scale-125 active:cursor-grabbing",

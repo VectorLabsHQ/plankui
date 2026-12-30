@@ -16,6 +16,9 @@ export interface TagInputProps {
   suggestions?: string[];
   className?: string;
   "aria-label"?: string;
+  id?: string;
+  "aria-describedby"?: string;
+  "aria-invalid"?: React.AriaAttributes["aria-invalid"];
 }
 
 /** Type and press Enter or comma to add a tag; Backspace on an empty field removes the last one. */
@@ -58,20 +61,22 @@ export function TagInput({ value, defaultValue = [], onValueChange, placeholder 
             if (e.key === "Backspace" && !text && tags.length) commit(tags.slice(0, -1));
           }}
           placeholder={full ? `${max} tags maximum` : tags.length ? "" : placeholder}
-          aria-label={rest["aria-label"] ?? placeholder}
+          {...rest}
+          aria-label={rest["aria-label"] ?? (rest.id ? undefined : placeholder)}
           className="h-6 min-w-24 flex-1 bg-transparent px-2 text-sm text-ink outline-none placeholder:text-muted disabled:cursor-not-allowed"
         />
       </div>
       {open.length > 0 && (
-        <ul role="listbox" className={cn(menuPanel, "absolute inset-x-0 top-full mt-1 grid gap-1")}>
+        <ul role="listbox" aria-label="Suggestions" className={cn(menuPanel, "absolute inset-x-0 top-full mt-1 grid gap-1")}>
           {open.map((s) => (
-            <li key={s}>
+            <li key={s} role="presentation">
               <button
                 type="button"
                 role="option"
                 aria-selected={false}
-                onMouseDown={(e) => { e.preventDefault(); add(s); }}
-                className={cn(menuItem, "w-full text-left hover:bg-paper-3")}
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => { add(s); input.current?.focus(); }}
+                className={cn(menuItem, "w-full text-start hover:bg-paper-3")}
               >
                 {s}
               </button>

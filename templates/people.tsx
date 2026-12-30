@@ -50,7 +50,7 @@ export default function PeopleTemplate({ hideNav = false }: { hideNav?: boolean 
           <div className="flex flex-wrap items-center gap-2">
             <SearchField value={q} onValueChange={setQ} placeholder="Search by name, role or city" aria-label="Search people" className="min-w-[220px] flex-1 @3xl:max-w-sm" />
             <Segmented size="sm" aria-label="Team" value={team} onValueChange={setTeam} options={teams.map((t) => ({ value: t, label: t }))} />
-            <Segmented size="sm" aria-label="Layout" className="ml-auto" value={layout} onValueChange={setLayout} options={[{ value: "grid", label: <GridIcon className="size-4" aria-label="Grid" /> }, { value: "list", label: <ListIcon className="size-4" aria-label="List" /> }]} />
+            <Segmented size="sm" aria-label="Layout" className="ms-auto" value={layout} onValueChange={setLayout} options={[{ value: "grid", label: <GridIcon className="size-4" aria-label="Grid" /> }, { value: "list", label: <ListIcon className="size-4" aria-label="List" /> }]} />
           </div>
 
           {shown.length === 0 ? (
@@ -79,13 +79,13 @@ export default function PeopleTemplate({ hideNav = false }: { hideNav?: boolean 
             </ul>
           ) : (
             <div className="overflow-x-auto rounded-panel border border-card-border bg-card shadow-card">
-              <table className="w-full min-w-[560px] text-left text-sm">
-                <thead className="text-muted"><tr className="border-b border-rule"><th className="px-4 py-3 font-medium">Name</th><th className="px-4 py-3 font-medium">Team</th><th className="px-4 py-3 font-medium">City</th><th className="px-4 py-3 font-medium">Status</th></tr></thead>
+              <table className="w-full min-w-[560px] text-start text-sm">
+                <thead className="text-muted"><tr className="border-b border-rule"><th className="px-4 py-3 font-medium text-start">Name</th><th className="px-4 py-3 font-medium text-start">Team</th><th className="px-4 py-3 font-medium text-start">City</th><th className="px-4 py-3 font-medium text-start">Status</th></tr></thead>
                 <tbody className="divide-y divide-rule">
                   {shown.map((p) => (
                     <tr key={p.id} className={cn("cursor-pointer hover:bg-paper-2", picked?.id === p.id && "bg-paper-2")} onClick={() => setPicked(p)}>
                       <td className="px-4 py-3">
-                        <button type="button" onClick={() => setPicked(p)} className="flex items-center gap-3 text-left focus-visible:outline-2 focus-visible:outline-focus">
+                        <button type="button" onClick={() => setPicked(p)} className="flex items-center gap-3 text-start focus-visible:outline-2 focus-visible:outline-focus">
                           <Avatar size="sm" fallback={initials(p.name)} />
                           <span className="grid"><span className="font-medium">{p.name}</span><span className="text-xs text-muted">{p.role}</span></span>
                         </button>
@@ -102,7 +102,7 @@ export default function PeopleTemplate({ hideNav = false }: { hideNav?: boolean 
         </main>
 
         {picked && (
-          <aside aria-label={`${picked.name}'s profile`} className="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-6 border-t border-rule bg-paper-2 p-6 @4xl:border-l @4xl:border-t-0">
+          <aside aria-label={`${picked.name}'s profile`} className="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-6 border-t border-rule bg-paper-2 p-6 @4xl:border-s @4xl:border-t-0">
             <div className="flex items-start justify-between">
               <Avatar size="lg" fallback={initials(picked.name)} />
               <Button size="icon-sm" variant="ghost" aria-label="Close profile" onClick={() => setPicked(null)}><XIcon /></Button>

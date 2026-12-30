@@ -52,7 +52,7 @@ export function AccordionTrigger({
     <AccordionPrimitive.Header className="flex">
       <AccordionPrimitive.Trigger
         className={cn(
-          "group flex flex-1 overflow-clip items-center justify-between gap-4 py-4 text-left text-sm font-medium text-ink",
+          "group flex flex-1 overflow-clip items-center justify-between gap-4 py-4 text-start text-sm font-medium text-ink",
           "hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
           className,
         )}
@@ -72,7 +72,7 @@ export function AccordionContent({
 }: Omit<React.ComponentProps<typeof AccordionPrimitive.Panel>, "className"> & { className?: string }) {
   return (
     <AccordionPrimitive.Panel className="vx-collapse vx-acc-panel text-sm text-muted" {...props}>
-      <div className={cn("pb-4 pr-8", className)}>{children}</div>
+      <div className={cn("pb-4 pe-8", className)}>{children}</div>
     </AccordionPrimitive.Panel>
   );
 }

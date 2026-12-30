@@ -46,11 +46,11 @@ export function OnboardingChecklist({ title = "Get set up", steps, onDismiss, cl
               <span className={cn("grid size-6 shrink-0 place-items-center rounded-pill border", s.done ? "border-transparent bg-success text-white" : "border-rule-2")}>
                 {s.done && <CheckIcon className="vx-check size-3.5" />}
               </span>
-              <span className="grid min-w-0 flex-1 gap-1 text-left">
+              <span className="grid min-w-0 flex-1 gap-1 text-start">
                 <span className={cn("text-sm font-medium", s.done ? "text-muted line-through decoration-rule-2" : "text-ink")}>{s.title}</span>
                 {s.description && !s.done && <span className="text-sm text-muted">{s.description}</span>}
               </span>
-              {!s.done && (s.href || s.onSelect) && <ChevronRightIcon className="size-4 shrink-0 text-muted transition-transform duration-[var(--dur-micro)] group-hover:translate-x-0.5" />}
+              {!s.done && (s.href || s.onSelect) && <ChevronRightIcon className="size-4 shrink-0 text-muted transition-transform duration-[var(--dur-micro)] group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5" />}
             </>
           );
           const row = "group flex w-full items-start gap-3 rounded-input px-2 py-3";

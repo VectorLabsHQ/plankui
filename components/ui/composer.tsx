@@ -100,7 +100,7 @@ export function Composer({ placeholder = "Ask me anything", loading = false, glo
           placeholder={placeholder}
           aria-label={placeholder}
           aria-busy={loading || undefined}
-          className={cn("field-sizing-content max-h-40 min-h-9 min-w-0 flex-1 resize-none bg-transparent py-2 text-base text-ink outline-none placeholder:text-muted", !onAttach && "pl-3")}
+          className={cn("field-sizing-content max-h-40 min-h-9 min-w-0 flex-1 resize-none bg-transparent py-2 text-base text-ink outline-none placeholder:text-muted", !onAttach && "ps-3")}
         />
         {tools}
         {onDictate && (

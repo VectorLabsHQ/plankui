@@ -18,7 +18,7 @@ export function Progress({
     >
       <ProgressPrimitive.Indicator
         className={cn("vx-fill h-full w-full rounded-full transition-transform duration-[var(--dur-spring)] ease-[var(--spring)]", fill)}
-        style={{ transform: `translateX(-${100 - v}%)` }}
+        style={{ transform: `translateX(calc(${v - 100}% * var(--vx-dir, 1)))` }}
       />
     </ProgressPrimitive.Root>
   );

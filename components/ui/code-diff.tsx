@@ -75,10 +75,10 @@ export function CodeDiff({ filename, before, after, context = 2, onAccept, onRej
     else runs.push({ at: i, fold: !near[i], lines: [l] });
   });
 
-  const num = "w-9 shrink-0 select-none pr-2 text-right tabular-nums opacity-70";
+  const num = "w-9 shrink-0 select-none pe-2 text-end tabular-nums opacity-70";
   return (
     <section aria-label={`Changes to ${filename}`} className={cn("vx-glass w-full min-w-0 overflow-hidden rounded-card border border-card-border bg-card text-ink shadow-card", className)}>
-      <header className="flex min-h-11 flex-wrap items-center gap-x-3 gap-y-2 bg-paper-2 py-2 pl-4 pr-2">
+      <header className="flex min-h-11 flex-wrap items-center gap-x-3 gap-y-2 bg-paper-2 py-2 ps-4 pe-2">
         <span className="min-w-0 flex-1 truncate font-mono text-xs text-ink-2">{filename}</span>{/* taste-skill-ignore: a file name is literal code */}
         <span className="flex gap-2 text-xs font-medium tabular-nums">
           <span className="text-success">+{added}<span className="sr-only"> lines added</span></span>
@@ -91,16 +91,16 @@ export function CodeDiff({ filename, before, after, context = 2, onAccept, onRej
           </span>
         )}
       </header>
-      <div tabIndex={0} role="group" aria-label={`${filename}, changed lines`} className="overflow-x-auto py-2 font-mono text-xs leading-6 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus">{/* taste-skill-ignore: literal code */}
+      <div dir="ltr" tabIndex={0} role="group" aria-label={`${filename}, changed lines`} className="overflow-x-auto py-2 font-mono text-xs leading-6 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus">{/* taste-skill-ignore: literal code */}
         <div className="grid min-w-max">
           {runs.map((run) =>
             run.fold && !shown.has(run.at) ? (
-              <button key={run.at} type="button" onClick={() => setShown(new Set([...shown, run.at]))} className="sticky left-0 my-1 w-full bg-paper-2 px-4 py-2 text-left leading-5 font-sans text-xs text-muted hover:text-ink focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus">
+              <button key={run.at} type="button" onClick={() => setShown(new Set([...shown, run.at]))} className="sticky start-0 my-1 w-full bg-paper-2 px-4 py-2 text-start leading-5 font-sans text-xs text-muted hover:text-ink focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus">
                 Show {run.lines.length} unchanged {run.lines.length === 1 ? "line" : "lines"}
               </button>
             ) : (
               run.lines.map((l, i) => (
-                <div key={run.at + i} className={cn("flex pr-4", tone[l.kind])}>
+                <div key={run.at + i} className={cn("flex pe-4", tone[l.kind])}>
                   <span aria-hidden className={num}>{l.before}</span>
                   <span aria-hidden className={num}>{l.after}</span>
                   <span aria-hidden className="w-5 shrink-0 select-none text-center">{sign[l.kind]}</span>

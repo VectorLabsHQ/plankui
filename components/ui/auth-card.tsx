@@ -68,7 +68,7 @@ export function AuthCard({ mode: controlled, onModeChange, title, description, p
     return (
       <section aria-labelledby={`${id}-t`} className={shell}>
         <button type="button" onClick={() => setMode("sign-in")} className="flex items-center gap-1 justify-self-start rounded-sm text-sm text-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-focus">
-          <ArrowLeftIcon className="size-4" /> Back
+          <ArrowLeftIcon className="size-4 rtl:rotate-180" /> Back
         </button>
         <header className="grid gap-1">
           <h2 id={`${id}-t`} className="text-xl font-semibold tracking-tight">Check your email</h2>

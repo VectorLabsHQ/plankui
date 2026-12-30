@@ -73,13 +73,13 @@ export function TimeField({ value, defaultValue = { hours: 9, minutes: 0 }, onVa
       aria-label={rest["aria-label"] ?? "Time"}
       aria-disabled={disabled || undefined}
       className={cn(
-        "vx-glass inline-flex h-9 items-center gap-1 rounded-input border border-field-border bg-field pl-3 pr-3 text-sm text-ink shadow-field",
+        "vx-glass inline-flex h-9 items-center gap-1 rounded-input border border-field-border bg-field ps-3 pe-3 text-sm text-ink shadow-field",
         "focus-within:field-focus",
         disabled && "pointer-events-none opacity-60",
         className,
       )}
     >
-      <ClockIcon aria-hidden className="mr-2 size-4 text-muted" />
+      <ClockIcon aria-hidden className="me-2 size-4 text-muted" />
       {segs.map((seg, i) => {
         const label = seg === "hours" ? "Hours" : seg === "minutes" ? "Minutes" : "AM or PM";
         const text = seg === "hours" ? pad(shownHours) : seg === "minutes" ? pad(t.minutes) : pm ? "PM" : "AM";

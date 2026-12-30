@@ -63,7 +63,7 @@ export function TicketPicker({ tiers, max = 8, currency = "USD", onCheckout, cla
               </div>
               <div className="flex items-center justify-between gap-4">
               <p className={cn("font-medium tabular-nums", gone && "text-muted line-through")}>{t.price ? money(t.price) : "Free"}</p>
-              {gone ? <span className="w-28 text-right text-muted">Sold out</span> : (
+              {gone ? <span className="w-28 text-end text-muted">Sold out</span> : (
                 <div role="group" aria-label={`${t.name} tickets`} className="flex w-28 items-center justify-between">
                   <IconButton label={`One fewer ${t.name} ticket`} variant="secondary" icon={<MinusIcon />} disabled={n === 0} onClick={() => set(t, n - 1)} />
                   <output aria-live="polite" className="font-medium tabular-nums">{n}</output>

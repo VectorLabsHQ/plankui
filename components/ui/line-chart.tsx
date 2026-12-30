@@ -65,7 +65,7 @@ export function LineChart({ labels, series, height = 240, curved = true, legend 
           ))}
         </ul>
       )}
-      <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3">
+      <div dir="ltr" className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3">
         <div className="flex flex-col justify-between text-right text-xs tabular-nums text-muted" style={{ height: H }} aria-hidden>
           {ticks.map((t) => <span key={t} className="-translate-y-1/2 first:translate-y-0 last:translate-y-0">{format(Math.round(top * t * 100) / 100)}</span>)}
         </div>

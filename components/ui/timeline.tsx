@@ -24,7 +24,7 @@ export function Timeline({ items, className }: { items: TimelineItem[]; classNam
     <ol className={cn("grid", className)}>
       {items.map((it, i) => (
         <li key={i} className="relative grid grid-cols-[28px_minmax(0,1fr)] gap-3 pb-6 last:pb-0">
-          {i < items.length - 1 && <span aria-hidden className="absolute bottom-0 left-[13.5px] top-8 w-px bg-rule" />}
+          {i < items.length - 1 && <span aria-hidden className="absolute bottom-0 start-[13.5px] top-8 w-px bg-rule" />}
           <span className={cn("relative z-10 grid size-7 place-items-center rounded-full border [&_svg]:size-3.5", tones[it.tone ?? "neutral"])}>
             {it.icon ?? <span className="size-2 rounded-full bg-current" />}
           </span>

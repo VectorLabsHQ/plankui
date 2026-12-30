@@ -52,8 +52,9 @@ export function Toolbar({ label, orientation = "horizontal", className, children
         const list = items();
         const at = list.indexOf(document.activeElement as HTMLElement);
         if (at < 0) return;
-        const next = orientation === "horizontal" ? "ArrowRight" : "ArrowDown";
-        const prev = orientation === "horizontal" ? "ArrowLeft" : "ArrowUp";
+        const rtl = getComputedStyle(e.currentTarget).direction === "rtl";
+        const next = orientation === "vertical" ? "ArrowDown" : rtl ? "ArrowLeft" : "ArrowRight";
+        const prev = orientation === "vertical" ? "ArrowUp" : rtl ? "ArrowRight" : "ArrowLeft";
         const to =
           e.key === next ? list[(at + 1) % list.length]
           : e.key === prev ? list[(at - 1 + list.length) % list.length]

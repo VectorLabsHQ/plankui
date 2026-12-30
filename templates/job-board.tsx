@@ -90,13 +90,13 @@ export default function JobBoardTemplate({ hideNav = false }: { hideNav?: boolea
       <main className="mx-auto grid max-w-5xl gap-8 px-4 pb-24 pt-8 @3xl:px-8">
         {open ? (
           <>
-            <Button variant="ghost" size="sm" className="-ml-3 justify-self-start" onClick={() => go(null)}><ArrowLeftIcon /> All jobs</Button>
+            <Button variant="ghost" size="sm" className="-ms-3 justify-self-start" onClick={() => go(null)}><ArrowLeftIcon className="rtl:rotate-180" /> All jobs</Button>
             <div className="grid gap-12 @4xl:grid-cols-[minmax(0,1fr)_24rem]">
               <article className="grid content-start gap-8">
                 <div className="grid gap-4"><h1 ref={heading} tabIndex={-1} className="text-3xl font-semibold tracking-tight outline-none">{open.title}</h1><Facts job={open} /><p className="font-medium tabular-nums">{open.pay} a year</p></div>
                 <p className="max-w-prose text-lg leading-relaxed text-ink-2">{open.about}</p>
                 {([["What you do", open.does], ["What you bring", open.needs]] as const).map(([title, items]) => (
-                  <section key={title} className="grid gap-3"><h2 className="text-lg font-semibold">{title}</h2><ul className="grid list-disc gap-2 pl-6 text-ink-2 marker:text-muted">{items.map((x) => <li key={x}>{x}</li>)}</ul></section>
+                  <section key={title} className="grid gap-3"><h2 className="text-lg font-semibold">{title}</h2><ul className="grid list-disc gap-2 ps-6 text-ink-2 marker:text-muted">{items.map((x) => <li key={x}>{x}</li>)}</ul></section>
                 ))}
               </article>
               {sent.includes(open.id) ? (
@@ -119,7 +119,7 @@ export default function JobBoardTemplate({ hideNav = false }: { hideNav?: boolea
               <ul className="grid gap-3">
                 {shown.map((j) => (
                   <li key={j.id}>
-                    <button type="button" onClick={() => go(j)} className="grid w-full gap-3 rounded-card border border-card-border bg-card p-6 text-left shadow-card hover:border-rule-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus @2xl:grid-cols-[minmax(0,1fr)_auto] @2xl:items-center">
+                    <button type="button" onClick={() => go(j)} className="grid w-full gap-3 rounded-card border border-card-border bg-card p-6 text-start shadow-card hover:border-rule-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus @2xl:grid-cols-[minmax(0,1fr)_auto] @2xl:items-center">
                       <span className="grid gap-2"><span className="flex flex-wrap items-center gap-3 text-lg font-semibold">{j.title}{sent.includes(j.id) && <Badge variant="success">Applied</Badge>}</span><Facts job={j} /></span>
                       <span className="text-sm font-medium tabular-nums">{j.pay}</span>
                     </button>

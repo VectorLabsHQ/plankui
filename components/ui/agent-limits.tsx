@@ -44,7 +44,7 @@ export function AgentLimits({ plan = "Free", limits, resets, onUpgrade, classNam
                 <span className="tabular-nums text-muted"><b className="font-medium text-ink">{l.used.toLocaleString()}</b> / {l.max.toLocaleString()}{l.unit && ` ${l.unit}`}</span>
               </div>
               <div className="h-1.5 overflow-hidden rounded-full bg-[color:var(--track-off)]" role="meter" aria-label={l.label} aria-valuenow={l.used} aria-valuemin={0} aria-valuemax={l.max}>
-                <div className={cn("h-full origin-left rounded-full transition-transform duration-[var(--dur-short)]", tone(pct))} style={{ transform: `scaleX(${pct})` }} />
+                <div className={cn("h-full origin-left rtl:origin-right rounded-full transition-transform duration-[var(--dur-short)]", tone(pct))} style={{ transform: `scaleX(${pct})` }} />
               </div>
             </li>
           );

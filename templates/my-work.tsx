@@ -75,7 +75,7 @@ export default function MyWorkTemplate({ hideNav = false }: { hideNav?: boolean 
                           <Checkbox id={`task-${t.id}`} checked={!!t.done} onCheckedChange={() => flip(t.id)} />
                           <label htmlFor={`task-${t.id}`} className={cn("min-w-0 flex-1 text-sm", t.done && "text-muted line-through")}>{t.name}</label>
                           <span className="hidden items-center gap-2 text-sm text-muted @xl:flex"><span aria-hidden className="size-2 rounded-full" style={{ background: projects.find((p) => p.name === t.project)?.hue }} />{t.project}</span>
-                          <Badge aria-label={`${t.points} points`}>{t.points}</Badge>
+                          <Badge>{t.points}<span className="sr-only"> points</span></Badge>
                         </li>
                       ))}
                     </ul>
@@ -105,7 +105,7 @@ export default function MyWorkTemplate({ hideNav = false }: { hideNav?: boolean 
                   <div className="flex items-start justify-between gap-2"><ClickableCardLink aria-pressed={project === p.name} onClick={() => setProject(project === p.name ? null : p.name)} className="font-semibold">{p.name}</ClickableCardLink><Badge variant={tone[p.health]}>{p.health}</Badge></div>
                   <p className="text-sm text-muted">{p.why}</p>
                   <Progress value={(done / list.length) * 100} aria-label={`${done} of ${list.length} of your tasks done`} />
-                  <div className="flex items-center justify-between text-sm text-muted"><span className="flex items-center gap-2"><Avatar size="sm" className="size-6 text-xs" fallback={initials(people[p.lead])} alt={people[p.lead]} />Due {p.due}</span><ArrowRightIcon aria-hidden className="size-4" /></div>
+                  <div className="flex items-center justify-between text-sm text-muted"><span className="flex items-center gap-2"><Avatar size="sm" className="size-6 text-xs" fallback={initials(people[p.lead])} alt={people[p.lead]} />Due {p.due}</span><ArrowRightIcon aria-hidden className="size-4 rtl:rotate-180" /></div>
                 </ClickableCard>
               );
             })}

@@ -49,7 +49,7 @@ export function BillingHistory({ invoices, title = "Billing history", emptyText 
                 <TableHead>Date</TableHead>
                 <TableHead>Invoice</TableHead>
                 <TableHead>Status</TableHead>
-                <TableHead className="text-right">Amount</TableHead>
+                <TableHead className="text-end">Amount</TableHead>
                 <TableHead><span className="sr-only">Download</span></TableHead>
               </TableRow>
             </TableHeader>
@@ -64,8 +64,8 @@ export function BillingHistory({ invoices, title = "Billing history", emptyText 
                     </span>
                   </TableCell>
                   <TableCell><Badge variant={tone[v.status]}>{word[v.status]}</Badge></TableCell>
-                  <TableCell className="text-right tabular-nums">{v.amount}</TableCell>
-                  <TableCell className="text-right">
+                  <TableCell className="text-end tabular-nums">{v.amount}</TableCell>
+                  <TableCell className="text-end">
                     {v.href && (
                       <a
                         href={v.href}

@@ -43,7 +43,7 @@ export function TeamSection({ title, description, people, className }: TeamSecti
             </div>
             {p.bio && <p className="text-sm text-ink-2">{p.bio}</p>}
             {p.links && (
-              <ul className="-ml-2 flex gap-1">
+              <ul className="-ms-2 flex gap-1">
                 {p.links.map((l) => (
                   <li key={l.href}>
                     <a href={l.href} aria-label={`${p.name}: ${l.label}`} className="grid size-8 place-items-center rounded-input text-muted hover:bg-paper-3 hover:text-ink focus-visible:outline-2 focus-visible:outline-focus [&_svg]:size-4">{l.icon}</a>

@@ -87,7 +87,7 @@ export function NavigationMenu({ items, label = "Main", className, ...props }: N
                 <div
                   id={`${id}-${i}`}
                   hidden={open !== i}
-                  className={cn("vx-glass absolute left-0 top-full z-[300] mt-2 rounded-panel border border-pop-border bg-pop p-2 shadow-pop", item.panel ? "w-full" : "w-[min(30rem,calc(100vw-2rem))]")}
+                  className={cn("vx-glass absolute start-0 top-full z-[300] mt-2 rounded-panel border border-pop-border bg-pop p-2 shadow-pop", item.panel ? "w-full" : "w-[min(30rem,calc(100vw-2rem))]")}
                 >
                   {item.panel ?? <ul className="grid gap-1 sm:grid-cols-2">
                     {item.links!.map((l) => (

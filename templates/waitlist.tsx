@@ -42,7 +42,7 @@ export default function WaitlistTemplate({ hideNav = false }: { hideNav?: boolea
               <CheckCircleIcon className="size-4 shrink-0" /> You are on the list. We will write to {joined} when your place opens.
             </p>
           ) : (
-            <form noValidate onSubmit={(e) => { e.preventDefault(); submit(); }} className="grid w-full max-w-md gap-2 text-left @lg:grid-cols-[minmax(0,1fr)_auto] @lg:items-start">
+            <form noValidate onSubmit={(e) => { e.preventDefault(); submit(); }} className="grid w-full max-w-md gap-2 text-start @lg:grid-cols-[minmax(0,1fr)_auto] @lg:items-start">
               <Field label="Work email" error={error} className="@lg:[&>label]:sr-only">
                 <Input type="email" autoComplete="email" inputSize="lg" placeholder="you@company.example" value={email} onChange={(e) => { setEmail(e.target.value); if (error) setError(undefined); }} />
               </Field>

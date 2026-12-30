@@ -33,7 +33,7 @@ export function ChartMarks({ marks, top, format }: { marks: ChartMark[]; top: nu
       <span key={i} role="note" aria-label={`${m.label ?? "Mark"}: ${format(m.value)}${m.to === undefined ? "" : ` to ${format(m.to)}`}`} className="pointer-events-none absolute inset-x-0" style={{ bottom: `${low}%`, height: `${high - low}%` }}>
         {m.to !== undefined && <span className="absolute inset-0 opacity-15" style={{ background: color }} />}
         <span className="absolute inset-x-0 top-0 border-t border-dashed" style={{ borderColor: color }} />
-        {m.label && <span className={cn("absolute right-0 rounded-sm bg-card px-1 text-xs font-medium text-ink", high > 88 ? "top-1" : "bottom-full mb-1")}>{m.label}</span>}
+        {m.label && <span className={cn("absolute end-0 rounded-sm bg-card px-1 text-xs font-medium text-ink", high > 88 ? "top-1" : "bottom-full mb-1")}>{m.label}</span>}
       </span>
     );
   });
@@ -71,15 +71,15 @@ export function BarChart({ data, height = 200, format = (n) => n.toLocaleString(
   const max = Math.max(...data.map((d) => Math.max(d.value, compare ? d.compare ?? 0 : 0, d.range?.[1] ?? 0)), ...marks.map((m) => Math.max(m.value, m.to ?? 0)), 1);
   const top = niceMax(max);
   const mean = data.reduce((a, d) => a + d.value, 0) / (data.length || 1);
+  // The axis is as wide as its longest number, which is not always the top one: 12.5 is wider than 50.
+  const names = Array.from({ length: ticks + 1 }, (_, i) => format(Math.round((top - (top / ticks) * i) * 100) / 100));
   const [hover, setHover] = React.useState<number | null>(null);
   return (
     <div className={cn("grid gap-x-3 gap-y-2", axis ? "grid-cols-[auto_minmax(0,1fr)]" : "grid-cols-[0_minmax(0,1fr)] gap-x-0", className)} role="group" aria-label={rest["aria-label"] ?? "Bar chart"}>
-      <div className={cn("relative text-right text-xs tabular-nums text-muted", !axis && "invisible")} style={{ height }}>
-        {axis && <span aria-hidden className="invisible">{format(top)}</span>}
-        {Array.from({ length: ticks + 1 }, (_, i) => (
-          <span key={i} className="absolute right-0 -translate-y-1/2" style={{ top: `${(i / ticks) * 100}%` }}>
-            {format(Math.round((top - (top / ticks) * i) * 100) / 100)}
-          </span>
+      <div className={cn("relative text-end text-xs tabular-nums text-muted", !axis && "invisible")} style={{ height }}>
+        {axis && <span aria-hidden className="invisible">{names.reduce((a, b) => (b.length > a.length ? b : a))}</span>}
+        {axis && names.map((name, i) => (
+          <span key={i} className="absolute end-0 -translate-y-1/2" style={{ top: `${(i / ticks) * 100}%` }}>{name}</span>
         ))}
       </div>
       <div className="relative" style={{ height }}>
@@ -104,20 +104,20 @@ export function BarChart({ data, height = 200, format = (n) => n.toLocaleString(
               >
                 {other !== undefined && (
                   <span
-                    className={cn("vx-bar absolute bottom-0 left-0 right-[54%] rounded-[calc(4px*var(--radius-factor))] transition-[height,opacity] duration-[var(--dur-spring)] ease-[var(--spring)]", hover !== null && hover !== i && "opacity-35")}
+                    className={cn("vx-bar absolute bottom-0 start-0 end-[54%] rounded-[calc(4px*var(--radius-factor))] transition-[height,opacity] duration-[var(--dur-spring)] ease-[var(--spring)]", hover !== null && hover !== i && "opacity-35")}
                     style={{ height: `${(other / top) * 100}%`, animationDelay: `${i * 35}ms`, background: compare!.color ?? "color-mix(in oklab, var(--accent) 50%, var(--card))" }}
                   />
                 )}
                 <span
                   className={cn(
                     "vx-bar absolute inset-0 rounded-[calc(var(--chart-bar-radius,6px)*var(--radius-factor))] transition-[clip-path,opacity] duration-[var(--dur-spring)] ease-[var(--spring)]",
-                    other !== undefined && "left-[54%]",
+                    other !== undefined && "start-[54%]",
                     on ? "opacity-100" : hover !== null ? "opacity-35" : highlight === undefined ? "opacity-100" : "opacity-80",
                   )}
                   style={{ backgroundImage: barFill(d.color ?? (colorful ? SERIES[i % 5] : SERIES[0])), backgroundSize: `100% ${Math.max(pct, 1)}%`, backgroundPosition: "bottom", backgroundRepeat: "no-repeat", clipPath: `inset(${100 - pct}% 0 0 0 round calc(var(--chart-bar-radius, 6px) * var(--radius-factor)))`, animationDelay: `${i * 35}ms` }}
                 />
                 {d.range && (
-                  <span aria-hidden className={cn("absolute w-3 -translate-x-1/2 border-y-2 border-ink", other === undefined ? "left-1/2" : "left-[77%]")} style={{ bottom: `${(d.range[0] / top) * 100}%`, height: `${((d.range[1] - d.range[0]) / top) * 100}%` }}>
+                  <span aria-hidden className={cn("absolute w-3 -translate-x-1/2 border-y-2 border-ink rtl:translate-x-1/2", other === undefined ? "start-1/2" : "start-[77%]")} style={{ bottom: `${(d.range[0] / top) * 100}%`, height: `${((d.range[1] - d.range[0]) / top) * 100}%` }}>
                     <span className="absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 bg-ink" />
                   </span>
                 )}

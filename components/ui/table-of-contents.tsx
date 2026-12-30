@@ -50,20 +50,22 @@ export function TableOfContents({ items, title = "On this page", root, className
   return (
     <nav aria-labelledby={id} className={cn("grid content-start gap-3 text-sm", className)}>
       <p id={id} className="font-medium text-ink">{title}</p>
-      <ul ref={list} className="relative grid border-l border-rule">
-        {mark && <span aria-hidden className="absolute -left-px w-0.5 rounded-full bg-accent transition-[transform,height] duration-[var(--dur-spring)] ease-[var(--spring)]" style={{ height: mark.height, transform: `translateY(${mark.top}px)` }} />}
-        {items.map((i) => (
-          <li key={i.id}>
-            <a
-              href={`#${i.id}`}
-              aria-current={active === i.id ? "true" : undefined}
-              className={cn("block rounded-r-sm py-1 pr-2 leading-6 transition-colors duration-[var(--dur-micro)] focus-visible:outline-2 focus-visible:outline-focus", i.level === 3 ? "pl-8" : "pl-4", active === i.id ? "font-medium text-ink" : "text-muted hover:text-ink")}
-            >
-              {i.title}
-            </a>
-          </li>
-        ))}
-      </ul>
+      <div className="relative">
+        <ul ref={list} className="relative grid border-s border-rule">
+          {items.map((i) => (
+            <li key={i.id}>
+              <a
+                href={`#${i.id}`}
+                aria-current={active === i.id ? "true" : undefined}
+                className={cn("block rounded-e-sm py-1 pe-2 leading-6 transition-colors duration-[var(--dur-micro)] focus-visible:outline-2 focus-visible:outline-focus", i.level === 3 ? "ps-8" : "ps-4", active === i.id ? "font-medium text-ink" : "text-muted hover:text-ink")}
+              >
+                {i.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+        {mark && <span aria-hidden className="absolute start-0 top-0 w-0.5 rounded-full bg-accent transition-[transform,height] duration-[var(--dur-spring)] ease-[var(--spring)]" style={{ height: mark.height, transform: `translateY(${mark.top}px)` }} />}
+      </div>
     </nav>
   );
 }

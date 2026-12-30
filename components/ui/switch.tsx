@@ -22,7 +22,7 @@ export const Switch = React.forwardRef<
       className={cn(
         "pointer-events-none grid place-items-center rounded-full bg-key-face [background-image:var(--thumb-image)] shadow-[var(--elev-thumb)]",
         "transition-[translate,width] duration-[var(--dur-spring)] ease-[var(--spring)] data-[state=unchecked]:translate-x-0",
-        size === "md" ? "size-[18px] data-[state=checked]:translate-x-[18px] group-active/switch:w-[22px] group-active/switch:data-[state=checked]:translate-x-[14px]" : "size-2.5 data-[state=checked]:translate-x-3 group-active/switch:w-3 group-active/switch:data-[state=checked]:translate-x-2.5",
+        size === "md" ? "size-[18px] data-[state=checked]:translate-x-[calc(18px*var(--vx-dir,1))] group-active/switch:w-[22px] group-active/switch:data-[state=checked]:translate-x-[calc(14px*var(--vx-dir,1))]" : "size-2.5 data-[state=checked]:translate-x-[calc(12px*var(--vx-dir,1))] group-active/switch:w-3 group-active/switch:data-[state=checked]:translate-x-[calc(10px*var(--vx-dir,1))]",
       )}
     />
   </SwitchPrimitive.Root>

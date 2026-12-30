@@ -44,12 +44,12 @@ export function AppShell({ header, sidebar, banner, children, height = "fill", m
         {banner}
         {(header || sidebar) && (
           <header className={cn("flex h-14 shrink-0 items-center gap-3 border-b border-rule bg-paper px-4", !header && "@3xl:hidden", !fill && "sticky top-0 z-[200]")}>
-            {sidebar && <IconButton label={menuLabel} aria-haspopup="dialog" icon={<MenuIcon />} onClick={() => setOpen(true)} className="-ml-2 @3xl:hidden" />}
+            {sidebar && <IconButton label={menuLabel} aria-haspopup="dialog" icon={<MenuIcon />} onClick={() => setOpen(true)} className="-ms-2 @3xl:hidden" />}
             <div className="flex min-w-0 flex-1 items-center gap-3">{header}</div>
           </header>
         )}
         <div className="flex min-h-0 flex-1">
-          {sidebar && <div className={cn("hidden shrink-0 border-r border-rule @3xl:block [&>*]:rounded-none [&>*]:border-0 [&>*]:bg-transparent [&>*]:shadow-none", fill ? "overflow-y-auto" : "sticky top-14 h-[calc(100svh-3.5rem)] overflow-y-auto")}>{sidebar}</div>}
+          {sidebar && <div className={cn("hidden shrink-0 border-e border-rule @3xl:block [&>*]:rounded-none [&>*]:border-0 [&>*]:bg-transparent [&>*]:shadow-none", fill ? "overflow-y-auto" : "sticky top-14 h-[calc(100svh-3.5rem)] overflow-y-auto")}>{sidebar}</div>}
           <main id={id} tabIndex={-1} className={cn("min-w-0 flex-1 p-4 outline-none @3xl:p-6", fill && "overflow-y-auto", contentClassName)}>{children}</main>
         </div>
       </div>

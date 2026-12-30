@@ -121,7 +121,7 @@ export function PhoneField({ defaultValue = "", defaultCountry = "US", onValueCh
 
   return (
     <div className={cn("relative flex w-full", className)}>
-      <span className="group absolute inset-y-1 left-1 z-10 flex items-center">
+      <span className="group absolute inset-y-1 start-1 z-10 flex items-center">
         <span aria-hidden className="pointer-events-none flex h-full w-20 items-center justify-between gap-1 rounded-sm px-2 text-sm group-hover:bg-paper-3 group-has-focus-visible:outline-2 group-has-focus-visible:outline-focus">
           <span className="tabular-nums text-ink-2">+{country.dial}</span>
           <ChevronDownIcon className="size-4 text-muted" />
@@ -150,7 +150,7 @@ export function PhoneField({ defaultValue = "", defaultCountry = "US", onValueCh
           caret.current = el.selectionStart === el.value.length ? null : digits(el.value.slice(0, el.selectionStart ?? 0)).length;
           update(el.value, country);
         }}
-        className={cn(fieldBase, "h-9 pl-24 pr-3 tabular-nums")}
+        className={cn(fieldBase, "h-9 ps-24 pe-3 tabular-nums")}
       />
       {name && <input type="hidden" name={name} value={toE164(text, country)} />}
     </div>

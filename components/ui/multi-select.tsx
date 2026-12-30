@@ -67,9 +67,9 @@ export function MultiSelect({ options, value, defaultValue = [], onValueChange, 
           disabled={disabled}
           aria-label={`${rest["aria-label"] ?? placeholder}${chosen.length ? `, ${chosen.map((o) => o.label).join(", ")}` : ""}`}
           className={cn(
-            "vx-glass flex h-9 w-full items-center gap-2 rounded-input border border-field-border bg-field pl-3 text-left text-sm shadow-field",
+            "vx-glass flex h-9 w-full items-center gap-2 rounded-input border border-field-border bg-field ps-3 text-start text-sm shadow-field",
             "hover:field-hover focus-visible:field-focus focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50",
-            chosen.length ? "pr-16 pl-1.5" : "pr-10", // plankui-allow S1: equal gap around the chips inside a 36 px field
+            chosen.length ? "pe-16 ps-1.5" : "pe-10", // plankui-allow S1: equal gap around the chips inside a 36 px field
           )}
         >
           {chosen.length === 0 && <span className="truncate text-muted">{placeholder}</span>}
@@ -77,11 +77,11 @@ export function MultiSelect({ options, value, defaultValue = [], onValueChange, 
           {chosen.length > maxShown && <span className="shrink-0 tabular-nums text-muted">+{chosen.length - maxShown}</span>}
         </PopoverTrigger>
         {chosen.length > 0 && !disabled && (
-          <button type="button" aria-label="Clear selection" onClick={() => commit([])} className="absolute right-9 top-1/2 grid size-6 -translate-y-1/2 place-items-center rounded-sm text-muted hover:bg-paper-3 hover:text-ink focus-visible:outline-2 focus-visible:outline-focus">
+          <button type="button" aria-label="Clear selection" onClick={() => commit([])} className="absolute end-9 top-1/2 grid size-6 -translate-y-1/2 place-items-center rounded-sm text-muted hover:bg-paper-3 hover:text-ink focus-visible:outline-2 focus-visible:outline-focus">
             <XIcon className="size-3.5" />
           </button>
         )}
-        <ChevronsUpDownIcon aria-hidden className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted" />
+        <ChevronsUpDownIcon aria-hidden className="pointer-events-none absolute end-3 top-1/2 size-4 -translate-y-1/2 text-muted" />
       </div>
       <PopoverContent align="start" sideOffset={6} className={cn(menuPanel, "max-w-[calc(100vw-2rem)] p-0")} style={{ width: Math.max(256, field.current?.offsetWidth ?? 0) }}>
         <div className="flex items-center gap-2 border-b border-rule px-4">

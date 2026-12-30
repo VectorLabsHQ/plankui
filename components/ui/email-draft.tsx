@@ -84,7 +84,7 @@ export function EmailDraft({ to, subject, versions, undoSeconds = 5, onSend, onR
               {versions.length > 1 && <Segmented size="sm" aria-label="Tone" value={tone} onValueChange={setTone} options={versions.map((v) => ({ value: v.tone, label: v.tone }))} />}
               {onRewrite && <Button size="sm" variant="ghost" loading={writing} onClick={rewrite}><RefreshIcon />Rewrite</Button>}
             </div>
-            <Button size="sm" className="ml-auto" disabled={!line.trim() || !body.trim()} onClick={() => { setState("edit"); setLeft(undoSeconds); }}><SendIcon />Send</Button>
+            <Button size="sm" className="ms-auto" disabled={!line.trim() || !body.trim()} onClick={() => { setState("edit"); setLeft(undoSeconds); }}><SendIcon />Send</Button>
             {state === "failed" && <p role="alert" className="w-full text-danger">The email did not send. Try again.</p>}
           </>
         )}

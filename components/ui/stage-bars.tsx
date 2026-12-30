@@ -41,10 +41,10 @@ export function StageBars({ rows, format = (n) => n.toLocaleString(), legend = t
                 role="img"
                 aria-label={`${r.label}: ${r.stages.map((s) => `${s.label} ${format(s.value)}`).join(", ")}`}
               >
-                {r.stages.map((s, i) => <span key={s.label} title={`${s.label}: ${format(s.value)}`} className="h-full first:rounded-l-full last:rounded-r-full" style={{ flexGrow: s.value, background: s.color ?? palette[i % 5] }} />)}
+                {r.stages.map((s, i) => <span key={s.label} title={`${s.label}: ${format(s.value)}`} className="h-full first:rounded-s-full last:rounded-e-full" style={{ flexGrow: s.value, background: s.color ?? palette[i % 5] }} />)}
               </span>
               </span>
-              <span className="min-w-12 text-right tabular-nums text-ink">{format(total)}</span>
+              <span className="min-w-12 text-end tabular-nums text-ink">{format(total)}</span>
             </li>
           );
         })}

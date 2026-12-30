@@ -31,7 +31,8 @@ export function Resizable({ children, direction = "horizontal", defaultSize = 50
     const box = root.current?.getBoundingClientRect();
     if (!box) return;
     e.currentTarget.setPointerCapture(e.pointerId);
-    const move = (ev: PointerEvent) => set(across ? ((ev.clientX - box.left) / box.width) * 100 : ((ev.clientY - box.top) / box.height) * 100);
+    const rtl = getComputedStyle(e.currentTarget).direction === "rtl";
+    const move = (ev: PointerEvent) => set(across ? ((rtl ? box.right - ev.clientX : ev.clientX - box.left) / box.width) * 100 : ((ev.clientY - box.top) / box.height) * 100);
     const up = () => {
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerup", up);
@@ -41,8 +42,9 @@ export function Resizable({ children, direction = "horizontal", defaultSize = 50
   };
   const key = (e: React.KeyboardEvent) => {
     const step = e.shiftKey ? 10 : 2;
-    const less = across ? "ArrowLeft" : "ArrowUp";
-    const more = across ? "ArrowRight" : "ArrowDown";
+    const rtl = getComputedStyle(e.currentTarget).direction === "rtl";
+    const less = !across ? "ArrowUp" : rtl ? "ArrowRight" : "ArrowLeft";
+    const more = !across ? "ArrowDown" : rtl ? "ArrowLeft" : "ArrowRight";
     const to = e.key === less ? size - step : e.key === more ? size + step : e.key === "Home" ? min : e.key === "End" ? max : null;
     if (to === null) return;
     e.preventDefault();

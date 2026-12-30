@@ -5,7 +5,7 @@ import { cn } from "@/lib/cn";
 export function Table({ className, ...props }: React.ComponentProps<"table">) {
   return (
     <div className="vx-glass w-full overflow-x-auto rounded-card border border-card-border bg-card">
-      <table className={cn("w-full caption-bottom text-left text-sm", className)} {...props} />
+      <table className={cn("w-full caption-bottom text-start text-sm", className)} {...props} />
     </div>
   );
 }
@@ -19,13 +19,13 @@ export function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
   return <tr className={cn("transition-[background-color] duration-[var(--dur-micro)] hover:bg-paper-2/60 data-[state=selected]:bg-accent-wash/50", className)} {...props} />;
 }
 export function TableHead({ className, ...props }: React.ComponentProps<"th">) {
-  return <th className={cn("h-11 whitespace-nowrap px-3 font-medium text-muted", className)} {...props} />;
+  return <th className={cn("h-11 whitespace-nowrap px-3 text-start font-medium text-muted", className)} {...props} />;
 }
 export function TableCell({ className, ...props }: React.ComponentProps<"td">) {
   return <td className={cn("px-3 py-3 align-middle font-medium text-ink", className)} {...props} />;
 }
 export function TableCaption({ className, ...props }: React.ComponentProps<"caption">) {
-  return <caption className={cn("border-t border-rule px-4 py-3 text-left text-sm text-muted", className)} {...props} />;
+  return <caption className={cn("border-t border-rule px-4 py-3 text-start text-sm text-muted", className)} {...props} />;
 }
 
 /** The `aria-sort` value for a sortable column. Put it on the `TableHead`, which is where screen readers read it. */

@@ -50,8 +50,9 @@ export function Rating({ value, defaultValue = 0, onValueChange, max = 5, readOn
           onMouseEnter={() => !readOnly && setHover(n)}
           onClick={() => set(current === n ? 0 : n)}
           onKeyDown={(e) => {
-            if (e.key === "ArrowRight" || e.key === "ArrowUp") { e.preventDefault(); set(Math.min(max, current + 1)); }
-            if (e.key === "ArrowLeft" || e.key === "ArrowDown") { e.preventDefault(); set(Math.max(0, current - 1)); }
+            const [more, less] = getComputedStyle(e.currentTarget).direction === "rtl" ? ["ArrowLeft", "ArrowRight"] : ["ArrowRight", "ArrowLeft"];
+            if (e.key === more || e.key === "ArrowUp") { e.preventDefault(); set(Math.min(max, current + 1)); }
+            if (e.key === less || e.key === "ArrowDown") { e.preventDefault(); set(Math.max(0, current - 1)); }
           }}
           className="rounded-sm p-1 vx-press [--press-scale:0.8] enabled:hover:scale-110 focus-visible:outline-2 focus-visible:outline-focus disabled:cursor-default"
         >

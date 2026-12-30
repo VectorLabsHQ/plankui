@@ -1,6 +1,6 @@
 # PlankUI Icons for React Native
 
-6,349 icons for [PlankUI](https://plankui.com) on a 24 px grid, as outlines and as solids, drawn with
+6,521 icons for [PlankUI](https://plankui.com) on a 24 px grid, as outlines and as solids, drawn with
 `react-native-svg`. The same
 icons and names as the web package [`@plankui/icons`](https://www.npmjs.com/package/@plankui/icons). MIT licence,
 by Vector Labs.
@@ -42,7 +42,7 @@ Named imports work too, and read the same as on the web:
 import { SearchIcon } from "@plankui/icons-native";
 ```
 
-Metro keeps every export of a file it loads, so this form puts all 6,349 icons (about 4 MB) in the app unless
+Metro keeps every export of a file it loads, so this form puts all 6,521 icons (about 4 MB) in the app unless
 your bundler removes unused exports. Use the per-icon import for apps you ship.
 
 ### Styles
@@ -56,8 +56,8 @@ import HomeSolid from "@plankui/icons-native/solid/home";
 
 | Style | Import | Icons | What it looks like |
 | --- | --- | --- | --- |
-| Outline | `@plankui/icons-native/icons/<name>` | 6,349 | Lines with round ends, the default |
-| Solid | `@plankui/icons-native/solid/<name>` | 6,349 | Filled, details cut out; plain strokes are drawn heavier |
+| Outline | `@plankui/icons-native/icons/<name>` | 6,521 | Lines with round ends, the default |
+| Solid | `@plankui/icons-native/solid/<name>` | 6,521 | Filled, details cut out; plain strokes are drawn heavier |
 
 `strokeWidth` does nothing on solids.
 

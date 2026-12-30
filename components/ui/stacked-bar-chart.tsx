@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { cn } from "@/lib/cn";
-import { blendFrom, ChartLegend, niceMax } from "./bar-chart";
+import { blendFrom, ChartLegend, ChartMarks, niceMax, type ChartMark } from "./bar-chart";
 
 export interface StackedBarDatum {
   label: string;
@@ -28,6 +28,8 @@ export interface StackedBarChartProps {
   percent?: boolean;
   /** Show the value axis. Turn off in tight cards. */
   axis?: boolean;
+  /** Target lines and bands, on the same scale as the axis. */
+  marks?: ChartMark[];
   /** Show each series with its total. */
   legend?: boolean;
   className?: string;
@@ -49,14 +51,14 @@ export function wholeShares(values: readonly number[]): number[] {
 }
 
 /** Bars split into parts that add up to a total. Hover or focus a bar for its numbers. */
-export function StackedBarChart({ data, series, height = 200, format = (n) => n.toLocaleString(), ticks = 4, percent = false, axis = true, legend = true, className, ...rest }: StackedBarChartProps) {
+export function StackedBarChart({ data, series, height = 200, format = (n) => n.toLocaleString(), ticks = 4, percent = false, axis = true, marks = [], legend = true, className, ...rest }: StackedBarChartProps) {
   const [hover, setHover] = React.useState<number | null>(null);
   const [part, setPart] = React.useState<number | null>(null);
   const bars = data.map((d) => {
     const values = series.map((_, i) => Math.max(0, d.values[i] || 0));
     return { label: d.label, values, shares: percent ? wholeShares(values) : [], total: values.reduce((a, v) => a + v, 0) };
   });
-  const top = percent ? 100 : niceMax(Math.max(...bars.map((b) => b.total), 1));
+  const top = percent ? 100 : niceMax(Math.max(...bars.map((b) => b.total), ...marks.map((m) => Math.max(m.value, m.to ?? 0)), 1));
   const color = (i: number) => series[i].color ?? COLORS[i % 5];
   const tick = percent ? (n: number) => `${n}%` : format;
   const read = (b: (typeof bars)[number], i: number) => (percent ? `${format(b.values[i])} (${b.shares[i]}%)` : format(b.values[i]));
@@ -122,6 +124,7 @@ export function StackedBarChart({ data, series, height = 200, format = (n) => n.
               </button>
             ))}
           </div>
+          <ChartMarks marks={marks} top={top} format={tick} />
         </div>
         <span />
         <div aria-hidden className="flex gap-[6%] px-[2%] text-center text-xs text-muted">

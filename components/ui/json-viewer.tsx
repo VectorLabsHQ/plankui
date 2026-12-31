@@ -89,7 +89,7 @@ export function JsonViewer({ data, defaultDepth = 2, label = "JSON", className }
           value={q}
           onChange={(e) => { setQ(e.target.value); setAt(0); }}
           onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); step(e.shiftKey ? -1 : 1); } }}
-          className="h-8 min-w-0 flex-1 bg-transparent text-sm outline-none focus-visible:outline-none placeholder:text-muted"
+          className="h-8 min-w-0 flex-1 rounded-sm bg-transparent text-sm placeholder:text-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus"
         />
         <span role="status" className="shrink-0 text-xs tabular-nums text-muted">{q.trim() ? (hits.length ? `${(at % hits.length) + 1} of ${hits.length}` : "No match") : ""}</span>
         <Button type="button" size="sm" variant="ghost" onClick={() => copy("all", JSON.stringify(data, null, 2) ?? "")}>{copied === "all" ? <CheckIcon /> : <CopyIcon />} {copied === "all" ? "Copied" : "Copy all"}</Button>

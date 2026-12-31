@@ -58,7 +58,7 @@ export function Command({ groups, placeholder = "Type a command or search", empt
 
   return (
     <div className={cn("vx-glass flex flex-col overflow-hidden rounded-card border border-pop-border bg-pop text-ink", className)}>
-      <div className="flex items-center gap-2 border-b border-rule px-3">
+      <div className="flex items-center gap-2 border-b border-rule px-3 has-[input:focus-visible]:border-accent">
         <SearchIcon className="size-4 shrink-0 text-muted" />
         <input
           autoFocus={autoFocus}

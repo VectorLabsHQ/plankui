@@ -46,7 +46,7 @@ function Pane({ title, items, ticked, onTick, empty }: { title: string; items: T
         {shown.length === 0 && <li className="px-3 py-10 text-center text-sm text-muted">{items.length ? "Nothing found." : empty}</li>}
         {shown.map((i) => (
           <li key={i.id}>
-            <label className={cn("flex min-h-9 cursor-pointer items-center gap-3 rounded-sm px-2 py-1 text-sm hover:bg-paper-3", i.disabled && "pointer-events-none opacity-50")}>
+            <label data-disabled={i.disabled || undefined} className={cn("flex min-h-9 cursor-pointer items-center gap-3 rounded-sm px-2 py-1 text-sm hover:bg-paper-3", i.disabled && "pointer-events-none opacity-50")}>
               <Checkbox disabled={i.disabled} checked={ticked.has(i.id)} onCheckedChange={(v) => onTick([i.id], v === true)} />
               <span className="grid min-w-0">
                 <span className="truncate font-medium">{i.label}</span>

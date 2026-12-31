@@ -97,7 +97,7 @@ export default function PageEditorTemplate({ hideNav = false }: { hideNav?: bool
             <div className={cn("mx-auto grid gap-1 rounded-card border border-card-border bg-paper p-4 shadow-card transition-[max-width] duration-[var(--dur-short)] @3xl:p-6", size === "phone" ? "max-w-[375px]" : "max-w-3xl")}>
               {blocks.length === 0 && <p className="py-16 text-center text-muted">An empty page. Add a block to start.</p>}
               {blocks.map((b) => (
-                <button key={b.id} type="button" aria-label={`${b.kind}${b.text ? `: ${b.text}` : ""}`} aria-pressed={b.id === at} onClick={() => { setAt(b.id); setTab("edit"); }} className={cn("block w-full cursor-pointer rounded-input p-3 outline-2 -outline-offset-2", b.id === at ? "outline-accent" : "outline-transparent hover:outline-rule-2 focus-visible:outline-focus")}>
+                <button key={b.id} type="button" aria-label={`${b.kind}${b.text ? `: ${b.text}` : ""}`} aria-pressed={b.id === at} onClick={() => { setAt(b.id); setTab("edit"); }} className={cn("block w-full cursor-pointer rounded-input p-3 outline-2 -outline-offset-2", b.id === at ? "outline-accent focus-visible:outline-4" : "outline-transparent hover:outline-rule-2 focus-visible:outline-focus")}>
                   <View block={b} />
                 </button>
               ))}

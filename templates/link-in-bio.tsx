@@ -38,7 +38,7 @@ export default function LinkInBioTemplate({ hideNav = false }: { hideNav?: boole
       <main className="mx-auto grid max-w-md gap-8 px-4 pb-16 pt-6">
         <div className="flex h-9 items-center justify-between">
           <div role="radiogroup" aria-label="Colours" className="flex gap-1">
-            {grounds.map((x, i) => <label key={x.id} className="relative grid size-8 cursor-pointer place-items-center rounded-full has-checked:outline-2 has-focus-visible:outline-2 has-focus-visible:outline-offset-2" style={{ outlineColor: "currentColor" }}><input type="radio" name="ground" aria-label={x.name} checked={i === at} onChange={() => setAt(i)} className="absolute inset-0 cursor-pointer opacity-0" /><span className="size-6 rounded-full border border-current/20" style={{ background: x.mark }} /></label>)}
+            {grounds.map((x, i) => <label key={x.id} className="relative grid size-8 cursor-pointer place-items-center rounded-full has-checked:outline-2 has-focus-visible:outline-4 has-focus-visible:outline-offset-2" style={{ outlineColor: "currentColor" }}><input type="radio" name="ground" aria-label={x.name} checked={i === at} onChange={() => setAt(i)} className="absolute inset-0 cursor-pointer opacity-0" /><span className="size-6 rounded-full border border-current/20" style={{ background: x.mark }} /></label>)}
           </div>
           {!hideNav && <button type="button" onClick={share} className="flex h-9 items-center gap-2 rounded-full px-4 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current [&_svg]:size-4" style={{ background: g.card }}>{shared ? <CheckIcon aria-hidden /> : <LinkIcon aria-hidden />}<span aria-live="polite">{shared ? "Copied" : "Share"}</span></button>}
         </div>

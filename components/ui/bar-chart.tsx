@@ -39,6 +39,29 @@ export function ChartMarks({ marks, top, format }: { marks: ChartMark[]; top: nu
   });
 }
 
+/** A note about one value. Numbered on the chart and explained under it. */
+export interface ChartNote {
+  /** Index of the label it belongs to. */
+  at: number;
+  text: string;
+  /** Which line, when a chart has several. The first one unless you say so. */
+  series?: number;
+}
+
+const noteDot = "grid size-5 place-items-center rounded-full bg-graphite text-xs font-semibold tabular-nums text-graphite-ink";
+/** The number that sits on the chart. Place it with `style`. */
+export function ChartPin({ n, style }: { n: number; style: React.CSSProperties }) {
+  return <span aria-hidden className={cn("pointer-events-none absolute -translate-x-1/2", noteDot)} style={style}>{n}</span>;
+}
+/** What each number means, under the chart. */
+export function ChartNotes({ notes, labels, className }: { notes: ChartNote[]; labels: string[]; className?: string }) {
+  return (
+    <ol className={cn("grid gap-2 text-xs text-ink-2", className)}>
+      {notes.map((n, i) => <li key={i} className="flex gap-2"><span aria-hidden className={cn("shrink-0", noteDot)}>{i + 1}</span><span className="pt-px"><span className="font-medium text-ink">{labels[n.at]}</span> {n.text}</span></li>)}
+    </ol>
+  );
+}
+
 export interface BarChartProps {
   data: BarDatum[];
   height?: number;
@@ -58,6 +81,8 @@ export interface BarChartProps {
   average?: boolean;
   /** Target lines and bands. */
   marks?: ChartMark[];
+  /** Numbered notes over the bars, explained in a list under the chart. */
+  notes?: ChartNote[];
   className?: string;
   "aria-label"?: string;
 }
@@ -67,7 +92,8 @@ const barFill = (c: string) => `linear-gradient(to top, ${blendFrom(c)}, ${c})`;
 const SERIES = ["var(--accent)", "var(--chart-2)", "var(--chart-3)", "var(--chart-4)", "var(--chart-5)"];
 
 /** Rounded bars on a track. Bars grow in one after another; hover or focus a bar for its value. */
-export function BarChart({ data, height = 200, format = (n) => n.toLocaleString(), ticks = 4, highlight, axis = true, colorful = false, compare, average = false, marks = [], className, ...rest }: BarChartProps) {
+export function BarChart({ data, height = 200, format = (n) => n.toLocaleString(), ticks = 4, highlight, axis = true, colorful = false, compare, average = false, marks = [], notes = [], className, ...rest }: BarChartProps) {
+  const pins = notes.filter((n) => data[n.at]).sort((a, b) => a.at - b.at);
   const max = Math.max(...data.map((d) => Math.max(d.value, compare ? d.compare ?? 0 : 0, d.range?.[1] ?? 0)), ...marks.map((m) => Math.max(m.value, m.to ?? 0)), 1);
   const top = niceMax(max);
   const mean = data.reduce((a, d) => a + d.value, 0) / (data.length || 1);
@@ -121,6 +147,7 @@ export function BarChart({ data, height = 200, format = (n) => n.toLocaleString(
                     <span className="absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 bg-ink" />
                   </span>
                 )}
+                {pins.map((n, k) => n.at === i && <ChartPin key={k} n={k + 1} style={{ left: "50%", bottom: high > 88 ? `calc(${high}% - 28px)` : `calc(${high}% + 8px)` }} />)}
                 {hover === i && (
                   <span className="vx-fade-up pointer-events-none absolute left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-input bg-graphite px-2 py-1 text-xs font-medium text-graphite-ink shadow-pop" style={{ bottom: `calc(${high}% + 8px)` }}>
                     {d.label} · {format(d.value)}{other !== undefined && `, ${compare!.name} ${format(other)}`}{d.range && ` (${format(d.range[0])} to ${format(d.range[1])})`}
@@ -138,6 +165,7 @@ export function BarChart({ data, height = 200, format = (n) => n.toLocaleString(
       <div className="flex gap-[6%] px-[2%] text-center text-xs text-muted">
         {data.map((d, i) => <span key={i} className="-mx-[3%] flex-1 truncate">{d.label}</span>)}
       </div>
+      {pins.length > 0 && <ChartNotes notes={pins} labels={data.map((d) => d.label)} className="col-span-full pt-1" />}
     </div>
   );
 }

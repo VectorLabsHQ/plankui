@@ -57,7 +57,7 @@ export function TicketPicker({ tiers, max = 8, currency = "USD", onCheckout, cla
           const gone = t.left === 0;
           return (
             <li key={t.id} className="grid items-center gap-x-4 gap-y-3 py-4 @md:grid-cols-[minmax(0,1fr)_auto]">
-              <div className={cn("grid min-w-0 gap-1", gone && "opacity-60")}>
+              <div className={cn("grid min-w-0 gap-1", gone && "text-muted")}>
                 <p className="flex flex-wrap items-center gap-2 font-medium">{t.name}{t.left !== undefined && t.left > 0 && t.left <= 20 && <Badge variant="warning">{t.left} left</Badge>}</p>
                 <p className="text-muted">{t.description}</p>
               </div>

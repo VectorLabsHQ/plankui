@@ -13,7 +13,7 @@
 
 <a href="https://www.producthunt.com/products/plankui?utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-plankui"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1324147&theme=light" alt="PlankUI on Product Hunt" width="250" height="54"></a>
 
-**168 free React components and 66 ready-made blocks for Tailwind CSS v4.** Choose Radix UI or Base UI and copy the components into your project. Shared CSS variables power six themes, five styles, and light and dark mode.
+**194 free React components and 75 ready-made blocks for Tailwind CSS v4.** Choose Radix UI or Base UI and copy the components into your project. Shared CSS variables power six themes, five styles, and light and dark mode.
 
 [Website](https://plankui.com) · [Docs](https://plankui.com/docs) · [Component playground](https://plankui.com/docs/components) · [MCP setup](https://plankui.com/docs/mcp)
 
@@ -110,6 +110,9 @@ Select a component to see its live preview and usage examples. Run its CLI comma
 | [Slide to confirm](https://plankui.com/docs/components/slide-confirm) | A handle dragged across a track to confirm a payment or another big step, with busy, done and failed states. | `npx plankui@latest add slide-confirm` |
 | [Reaction bar](https://plankui.com/docs/components/reaction-bar) | Emoji reactions under a message or post: tap one to add yours, tap again to take it back. | `npx plankui@latest add reaction-bar` |
 | [Split button](https://plankui.com/docs/components/split-button) | The usual action on the left and its variations behind the arrow. | `npx plankui@latest add split-button` |
+| [Share button](https://plankui.com/docs/components/share-button) | Opens the phone's own share sheet, or a small menu with the link on a computer. | `npx plankui@latest add share-button` |
+| [Like and save](https://plankui.com/docs/components/like-button) | A heart with a count, and a bookmark. Both answer at once and go back if saving fails. | `npx plankui@latest add like-button` |
+| [Full screen](https://plankui.com/docs/components/fullscreen) | A button that makes one part of the page fill the screen. | `npx plankui@latest add fullscreen` |
 
 ### Forms
 
@@ -167,6 +170,11 @@ Select a component to see its live preview and usage examples. Run its CLI comma
 | [Input group](https://plankui.com/docs/components/input-group) | Text, a select, an input and a button in one border, with one focus ring. | `npx plankui@latest add input-group` |
 | [Repeating rows](https://plankui.com/docs/components/list-input) | Rows of the same fields that people add, remove and put in order. | `npx plankui@latest add list-input` |
 | [Content picker](https://plankui.com/docs/components/content-picker) | Looks and works like a select, but opens anything: seats, swatches or a map. | `npx plankui@latest add content-picker` |
+| [Credit card input](https://plankui.com/docs/components/credit-card-input) | Card number, expiry and security code in one field, checked as people type. | `npx plankui@latest add credit-card-input` |
+| [Listbox](https://plankui.com/docs/components/listbox) | A list of choices that stays open on the page, for one pick or several. | `npx plankui@latest add listbox` |
+| [Date field](https://plankui.com/docs/components/date-field) | A date typed in parts, in the order people write it where they live. | `npx plankui@latest add date-field` |
+| [Year picker](https://plankui.com/docs/components/year-picker) | Picks a year from pages of twelve. | `npx plankui@latest add year-picker` |
+| [Conditional fields](https://plankui.com/docs/components/conditional-fields) | Fields that appear once an earlier answer calls for them. Hidden ones are never sent. | `npx plankui@latest add conditional-fields` |
 
 ### Overlays
 
@@ -205,6 +213,9 @@ Select a component to see its live preview and usage examples. Run its CLI comma
 | [State view](https://plankui.com/docs/components/state-view) | One frame for loading, empty, error and ready. It glides between their heights, so the page below never jumps. | `npx plankui@latest add state-view` |
 | [Comment pin](https://plankui.com/docs/components/comment-pin) | Comments pinned to a spot on a picture or page, each with its own thread. | `npx plankui@latest add comment-pin` |
 | [Pull to refresh](https://plankui.com/docs/components/pull-to-refresh) | Pull a list down on a touch screen to fetch it again. A button does the same from the keyboard. | `npx plankui@latest add pull-to-refresh` |
+| [Autosave](https://plankui.com/docs/components/autosave-indicator) | Saves once people stop typing, and says in one quiet line whether it worked. | `npx plankui@latest add autosave-indicator` |
+| [Feedback widget](https://plankui.com/docs/components/feedback-widget) | A small button that asks how things are going, wherever people are in your app. | `npx plankui@latest add feedback-widget` |
+| [Loading overlay](https://plankui.com/docs/components/loading-overlay) | Covers one part of a page while it saves or loads, and keeps it from being used. | `npx plankui@latest add loading-overlay` |
 
 ### Display
 
@@ -257,6 +268,15 @@ Select a component to see its live preview and usage examples. Run its CLI comma
 | [Swipe actions](https://plankui.com/docs/components/swipe-actions) | A list row with buttons behind it. Swipe, drag with a mouse, or press Tab. | `npx plankui@latest add swipe-actions` |
 | [Ruby text](https://plankui.com/docs/components/ruby-text) | Japanese or Chinese with small readings over it: furigana, bopomofo or pinyin. | `npx plankui@latest add ruby-text` |
 | [Video player](https://plankui.com/docs/components/video-player) | Plays a video with captions, chapters, speed and full screen. Every control has a key. | `npx plankui@latest add video-player` |
+| [Masonry](https://plankui.com/docs/components/masonry) | Items of different heights, packed without holes, in an order that still reads. | `npx plankui@latest add masonry` |
+| [Number ticker](https://plankui.com/docs/components/number-ticker) | A number whose digits roll to their new place, like a meter. | `npx plankui@latest add number-ticker` |
+| [Animated list](https://plankui.com/docs/components/animated-list) | A list whose rows glide when something is added, removed or put in another order. | `npx plankui@latest add animated-list` |
+| [Heading](https://plankui.com/docs/components/heading) | A heading whose level and size are set apart. | `npx plankui@latest add heading` |
+| [Text](https://plankui.com/docs/components/text) | Body text in the theme's sizes and tones. | `npx plankui@latest add text` |
+| [Truncate](https://plankui.com/docs/components/truncate) | Cuts long text and shows all of it on hover or focus, but only when something is missing. | `npx plankui@latest add truncate` |
+| [Highlight](https://plankui.com/docs/components/highlight) | Marks the words someone searched for inside a piece of text. | `npx plankui@latest add highlight` |
+| [Visually hidden](https://plankui.com/docs/components/visually-hidden) | Text only for screen readers. | `npx plankui@latest add visually-hidden` |
+| [Empty state art](https://plankui.com/docs/components/empty-art) | Eight quiet line drawings for lists and pages with nothing on them, in your theme's own colours. | `npx plankui@latest add empty-art` |
 
 ### Navigation
 
@@ -275,6 +295,17 @@ Select a component to see its live preview and usage examples. Run its CLI comma
 | [App shell](https://plankui.com/docs/components/app-shell) | The frame of an app: top bar, sidebar and page, with a menu on phones and a skip link. | `npx plankui@latest add app-shell` |
 | [Mega menu](https://plankui.com/docs/components/mega-menu) | A top bar with wide panels: columns of links and one featured card. On phones it becomes a menu with sections. | `npx plankui@latest add mega-menu` |
 | [Page stack](https://plankui.com/docs/components/page-stack) | Pages that open over each other, as on a phone, with a way back. | `npx plankui@latest add page-stack` |
+| [Back to top](https://plankui.com/docs/components/back-to-top) | A button in the corner that takes people back to the top of a long page. | `npx plankui@latest add back-to-top` |
+| [Step progress](https://plankui.com/docs/components/step-progress) | Where people are in a few steps, on two slim lines. | `npx plankui@latest add step-progress` |
+| [Link](https://plankui.com/docs/components/link) | A text link that keeps its underline and says when it opens a new tab. | `npx plankui@latest add link` |
+
+### Utilities
+
+| Component | Description | CLI command |
+| --- | --- | --- |
+| [Hooks](https://plankui.com/docs/components/hooks) | Six small hooks for things every app needs: media queries, breakpoints, the clipboard, storage, waiting and clicks outside. | `npx plankui@latest add hooks` |
+| [Formatting](https://plankui.com/docs/components/format) | Numbers, money, dates, file sizes and lists written the way people in each country write them. | `npx plankui@latest add format` |
+| [Keyboard shortcuts](https://plankui.com/docs/components/shortcuts) | One listener for the whole app, shortcuts that come and go with the screen, and a list of them behind the ? key. | `npx plankui@latest add shortcuts` |
 
 ### Charts
 
@@ -339,6 +370,11 @@ Select a component to see its live preview and usage examples. Run its CLI comma
 | [Two-factor setup](https://plankui.com/docs/components/two-factor-setup) | Two-step sign-in in three steps: scan, check a code, save the recovery codes. | `npx plankui@latest add two-factor-setup` |
 | [Share access](https://plankui.com/docs/components/share-access) | Who can open something: invite by email, change roles, and open or close the link. | `npx plankui@latest add share-access` |
 | [Ticket picker](https://plankui.com/docs/components/ticket-picker) | Ticket types with quantities, what is left and a running total. | `npx plankui@latest add ticket-picker` |
+| [Export data](https://plankui.com/docs/components/export-data) | Which rows, which columns and what kind of file, before a list leaves your app. | `npx plankui@latest add export-data` |
+| [What's new](https://plankui.com/docs/components/whats-new) | A button in the header with a dot when there is news, and the news behind it. | `npx plankui@latest add whats-new` |
+| [Help article](https://plankui.com/docs/components/help-article) | One page of help: the short answer, the steps, whether it helped, and where to go next. | `npx plankui@latest add help-article` |
+| [Support thread](https://plankui.com/docs/components/support-thread) | One support request from start to end, with replies people see and notes they do not. | `npx plankui@latest add support-thread` |
+| [Inbox with reading pane](https://plankui.com/docs/components/inbox-pane) | A list beside what is open. In a narrow place they take turns, with a way back. | `npx plankui@latest add inbox-pane` |
 
 ### AI
 
@@ -374,7 +410,11 @@ Select a component to see its live preview and usage examples. Run its CLI comma
 | [Blog section](https://plankui.com/docs/components/blog-section) | A page section of blog post cards with a topic filter, each with cover, tag, title link, excerpt, author, date and read time. | `npx plankui@latest add blog-section` |
 | [Contact section](https://plankui.com/docs/components/contact-section) | A page section with a short contact form, with field errors and sending and sent states, beside the email, office area and hours. | `npx plankui@latest add contact-section` |
 | [Pattern background](https://plankui.com/docs/components/pattern-background) | A quiet drawn pattern behind a section: grid, dots, lines, crosses, contours or planks. One small SVG that follows the theme. | `npx plankui@latest add pattern-background` |
+| [Careers list](https://plankui.com/docs/components/careers-list) | Open jobs by team, with a filter for team and place once the list is long. | `npx plankui@latest add careers-list` |
+| [Press strip](https://plankui.com/docs/components/press-strip) | What papers and shows wrote about you, with a link to check each one. | `npx plankui@latest add press-strip` |
+| [Download the app](https://plankui.com/docs/components/app-download) | Sends people to the app stores, with a code to scan for those on a computer. | `npx plankui@latest add app-download` |
+| [Case study](https://plankui.com/docs/components/case-study) | One customer's story: what changed, the numbers, how it went and what they say about it. | `npx plankui@latest add case-study` |
 
-**Templates** · [People](https://plankui.com/docs/templates/people) · [Calendar](https://plankui.com/docs/templates/calendar) · [Contact form](https://plankui.com/docs/templates/contact-form) · [Card grid](https://plankui.com/docs/templates/card-grid) · [Chat landing](https://plankui.com/docs/templates/chat-landing) · [Sign in](https://plankui.com/docs/templates/sign-in) · [Pricing](https://plankui.com/docs/templates/pricing) · [Inbox](https://plankui.com/docs/templates/inbox) · [Blog](https://plankui.com/docs/templates/blog) · [Docs page](https://plankui.com/docs/templates/docs-page) · [Waitlist](https://plankui.com/docs/templates/waitlist) · [Status page](https://plankui.com/docs/templates/status-page) · [Changelog](https://plankui.com/docs/templates/changelog-page) · [Store](https://plankui.com/docs/templates/store) · [Event page](https://plankui.com/docs/templates/event-page) · [Portfolio](https://plankui.com/docs/templates/portfolio-page) · [Product detail](https://plankui.com/docs/templates/product-detail) · [Order detail](https://plankui.com/docs/templates/order-detail) · [Work item](https://plankui.com/docs/templates/work-item) · [Incident console](https://plankui.com/docs/templates/incident-console) · [Service monitoring](https://plankui.com/docs/templates/service-monitoring) · [Page editor](https://plankui.com/docs/templates/page-editor) · [Help center](https://plankui.com/docs/templates/help-center) · [Job board](https://plankui.com/docs/templates/job-board) · [Knowledge base](https://plankui.com/docs/templates/knowledge-base) · [Account pages](https://plankui.com/docs/templates/account-pages) · [Photo gallery](https://plankui.com/docs/templates/photo-gallery) · [Team messaging](https://plankui.com/docs/templates/team-messaging) · [Two-column form](https://plankui.com/docs/templates/split-form) · [Grouped table](https://plankui.com/docs/templates/grouped-table) · [My work](https://plankui.com/docs/templates/my-work) · [Link in bio](https://plankui.com/docs/templates/link-in-bio) · [Recipe site](https://plankui.com/docs/templates/recipe-site) · [API reference](https://plankui.com/docs/templates/api-reference)
+**Templates** · [People](https://plankui.com/docs/templates/people) · [Calendar](https://plankui.com/docs/templates/calendar) · [Contact form](https://plankui.com/docs/templates/contact-form) · [Card grid](https://plankui.com/docs/templates/card-grid) · [Chat landing](https://plankui.com/docs/templates/chat-landing) · [Sign in](https://plankui.com/docs/templates/sign-in) · [Pricing](https://plankui.com/docs/templates/pricing) · [Inbox](https://plankui.com/docs/templates/inbox) · [Blog](https://plankui.com/docs/templates/blog) · [Docs page](https://plankui.com/docs/templates/docs-page) · [Waitlist](https://plankui.com/docs/templates/waitlist) · [Status page](https://plankui.com/docs/templates/status-page) · [Changelog](https://plankui.com/docs/templates/changelog-page) · [Store](https://plankui.com/docs/templates/store) · [Event page](https://plankui.com/docs/templates/event-page) · [Portfolio](https://plankui.com/docs/templates/portfolio-page) · [Product detail](https://plankui.com/docs/templates/product-detail) · [Order detail](https://plankui.com/docs/templates/order-detail) · [Work item](https://plankui.com/docs/templates/work-item) · [Incident console](https://plankui.com/docs/templates/incident-console) · [Service monitoring](https://plankui.com/docs/templates/service-monitoring) · [Page editor](https://plankui.com/docs/templates/page-editor) · [Help center](https://plankui.com/docs/templates/help-center) · [Job board](https://plankui.com/docs/templates/job-board) · [Knowledge base](https://plankui.com/docs/templates/knowledge-base) · [Account pages](https://plankui.com/docs/templates/account-pages) · [Photo gallery](https://plankui.com/docs/templates/photo-gallery) · [Team messaging](https://plankui.com/docs/templates/team-messaging) · [Two-column form](https://plankui.com/docs/templates/split-form) · [Grouped table](https://plankui.com/docs/templates/grouped-table) · [My work](https://plankui.com/docs/templates/my-work) · [Link in bio](https://plankui.com/docs/templates/link-in-bio) · [Recipe site](https://plankui.com/docs/templates/recipe-site) · [API reference](https://plankui.com/docs/templates/api-reference) · [Coming soon](https://plankui.com/docs/templates/coming-soon) · [Careers](https://plankui.com/docs/templates/careers-page) · [Error pages](https://plankui.com/docs/templates/error-set)
 
 [MIT license](LICENSE) · Built by Vector Labs

@@ -46,7 +46,7 @@ export function useSlidingPill(list: React.RefObject<HTMLElement | null>, select
 
 /** The pill itself: a raised key that slides between options. */
 export const pillClass =
-  "pointer-events-none absolute left-0 top-0 origin-left rounded-[var(--pill-radius)] bg-key-face opacity-0 shadow-key transition-transform duration-[var(--dur-spring)] ease-[var(--spring-bounce)]";
+  "vx-pill pointer-events-none absolute left-0 top-0 origin-left rounded-[var(--pill-radius)] bg-key-face opacity-0 shadow-key transition-transform duration-[var(--dur-spring)] ease-[var(--spring-bounce)]";
 
 export interface SegmentedProps {
   value?: string;

@@ -840,3 +840,67 @@
   --holo-ink: oklch(24% 0.06 285);
   --holo-edge: oklch(100% 0 0);
 }
+
+/* ───────── 9. Density ─────────
+ * data-density on <html> or any part of a page: compact, default or comfortable. It changes the step every space and
+ * control height is counted in, never the text. Touch screens stay at the default, so targets keep their size. */
+[data-density="default"] { --spacing: 0.25rem; }
+[data-density="comfortable"] { --spacing: 0.28125rem; }
+@media (pointer: fine) { [data-density="compact"] { --spacing: 0.21875rem; } }
+
+/* ───────── 10. More contrast ─────────
+ * For people who ask their system for more contrast, and wherever data-contrast="more" is set. data-contrast="standard"
+ * on <html> opts out. The two lists are the same: CSS cannot share one between a media query and an attribute. */
+[data-contrast="more"], [data-contrast="more"] :where([data-theme], [data-style], .dark) {
+  --ink-2: color-mix(in oklab, var(--ink) 92%, var(--paper)) !important;
+  --muted: color-mix(in oklab, var(--ink) 82%, var(--paper)) !important;
+  --rule: color-mix(in oklab, var(--ink) 45%, var(--paper)) !important;
+  --rule-2: color-mix(in oklab, var(--ink) 58%, var(--paper)) !important;
+  --field-edge: color-mix(in oklab, var(--ink) 80%, var(--paper)) !important;
+  --card-border: var(--rule-2) !important;
+  --pop-border: var(--rule-2) !important;
+  --field-border: var(--field-edge) !important;
+  --accent-text: color-mix(in oklab, var(--accent) 60%, var(--ink)) !important;
+  --accent-wash-ink: var(--ink) !important;
+  --danger-wash-ink: color-mix(in oklab, var(--danger) 55%, var(--ink)) !important;
+  --success-wash-ink: color-mix(in oklab, var(--success) 45%, var(--ink)) !important;
+  --warning-wash-ink: color-mix(in oklab, var(--warning) 40%, var(--ink)) !important;
+  --focus: var(--ink) !important;
+}
+@media (prefers-contrast: more) {
+  :root:not([data-contrast="standard"]), :root:not([data-contrast="standard"]) :where([data-theme], [data-style], .dark) {
+    --ink-2: color-mix(in oklab, var(--ink) 92%, var(--paper)) !important;
+    --muted: color-mix(in oklab, var(--ink) 82%, var(--paper)) !important;
+    --rule: color-mix(in oklab, var(--ink) 45%, var(--paper)) !important;
+    --rule-2: color-mix(in oklab, var(--ink) 58%, var(--paper)) !important;
+    --field-edge: color-mix(in oklab, var(--ink) 80%, var(--paper)) !important;
+    --card-border: var(--rule-2) !important;
+    --pop-border: var(--rule-2) !important;
+    --field-border: var(--field-edge) !important;
+    --accent-text: color-mix(in oklab, var(--accent) 60%, var(--ink)) !important;
+    --accent-wash-ink: var(--ink) !important;
+    --danger-wash-ink: color-mix(in oklab, var(--danger) 55%, var(--ink)) !important;
+    --success-wash-ink: color-mix(in oklab, var(--success) 45%, var(--ink)) !important;
+    --warning-wash-ink: color-mix(in oklab, var(--warning) 40%, var(--ink)) !important;
+    --focus: var(--ink) !important;
+  }
+}
+/* Windows contrast themes replace every colour with the reader's own. Fills that carry meaning, such as a switch that is
+ * on or how full a bar is, would vanish, so those parts keep their fill and take it from the system's palette. */
+@media (forced-colors: active) {
+  :root, :root :where([data-theme], [data-style], [data-accent], .dark) {
+    --accent: Highlight !important;
+    --accent-ink: HighlightText !important;
+    --danger: Highlight !important;
+    --success: Highlight !important;
+    --warning: Highlight !important;
+    --chart-2: CanvasText !important;
+    --chart-3: GrayText !important;
+    --paper-3: GrayText !important;
+    --focus: Highlight !important;
+  }
+  :is([role="switch"], [role="checkbox"], [role="radio"][aria-checked="true"], [role="progressbar"], [role="meter"], [role="slider"]):is(*, * *), .vx-bar, .vx-fill, .vx-pill { forced-color-adjust: none; }
+  /* The chosen tab or segment: its pill in the system's highlight, its words in the colour made for it. */
+  .vx-pill { background: Highlight !important; }
+  :has(> .vx-pill) > :is([aria-selected="true"], [aria-checked="true"], [aria-pressed="true"]) { forced-color-adjust: none; color: HighlightText !important; }
+}

@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { cn } from "@/lib/cn";
-import { blendFrom, ChartMarks, niceMax, smoothPath, type ChartMark, type Point } from "./bar-chart";
+import { blendFrom, ChartMarks, niceMax, smoothPath, type ChartMark, type Point, ChartNotes, ChartPin, type ChartNote } from "./bar-chart";
 
 export interface LineSeries {
   name: string;
@@ -26,6 +26,8 @@ export interface LineChartProps {
   maxLabels?: number;
   /** Target lines and bands. */
   marks?: ChartMark[];
+  /** Numbered notes on the line, explained in a list under the chart. */
+  notes?: ChartNote[];
   format?: (n: number) => string;
   className?: string;
   "aria-label"?: string;
@@ -38,7 +40,7 @@ function toPath(pts: Point[], curved: boolean) {
 }
 
 /** Lines with a y axis, a legend and dashed comparison series. Hover or arrow through points. */
-export function LineChart({ labels, series, height = 240, curved = true, legend = true, maxLabels = 12, marks = [], format = (n) => n.toLocaleString(), className, ...rest }: LineChartProps) {
+export function LineChart({ labels, series, height = 240, curved = true, legend = true, maxLabels = 12, marks = [], notes = [], format = (n) => n.toLocaleString(), className, ...rest }: LineChartProps) {
   const W = 600;
   const H = height;
   const top = niceMax(Math.max(...series.flatMap((s) => [...s.values, ...(s.ranges ?? []).map((r) => r[1])]), ...marks.map((m) => Math.max(m.value, m.to ?? 0)), 1));
@@ -52,6 +54,7 @@ export function LineChart({ labels, series, height = 240, curved = true, legend 
     const r = ref.current!.getBoundingClientRect();
     setHover(Math.max(0, Math.min(labels.length - 1, Math.round((((clientX - r.left) / r.width) * W) / step))));
   };
+  const pins = notes.filter((n) => series[n.series ?? 0]?.values[n.at] !== undefined).sort((a, b) => a.at - b.at);
   const ticks = [1, 0.75, 0.5, 0.25, 0];
   return (
     <div className={cn("grid gap-3", className)}>
@@ -132,6 +135,11 @@ export function LineChart({ labels, series, height = 240, curved = true, legend 
               <span className="absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2" style={{ background: color(s, i) }} />
             </span>
           )))}
+          {pins.map((n, i) => {
+            const at = y(series[n.series ?? 0].values[n.at]);
+            // Above the line, or under it when there is no room.
+            return <ChartPin key={i} n={i + 1} style={{ left: `${(n.at / Math.max(1, labels.length - 1)) * 100}%`, top: at > 32 ? at - 28 : at + 8 }} />;
+          })}
           {hover !== null && (
             <>
               {series.map((s, i) => (
@@ -162,6 +170,7 @@ export function LineChart({ labels, series, height = 240, curved = true, legend 
           </div>
         </div>
       </div>
+      {pins.length > 0 && <ChartNotes notes={pins} labels={labels} />}
     </div>
   );
 }

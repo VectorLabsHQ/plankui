@@ -9,12 +9,12 @@
     "source": "github",
     "subfolder": "mcp"
   },
-  "version": "0.1.25",
+  "version": "0.1.26",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@plankui/mcp",
-      "version": "0.1.25",
+      "version": "0.1.26",
       "transport": {
         "type": "stdio"
       }
